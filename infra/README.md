@@ -1385,8 +1385,9 @@ antigo para consulta.
 Cada placa tem um **serial permanente** `snt-NNNN` (sequencial, nunca reaproveitado, nem depois de
 `baixado`), atribuído por MAC e guardado na tabela `dispositivos` do Supabase (registro apenas:
 painel e OTA não dependem dela). O serial é também o usuário MQTT. O firmware lê serial e senha da
-NVS (namespace `ident`); o `secrets.h` só tem os valores comuns da frota (`WIFI_*`, `MQTT_URI`,
-`OTA_URL_PREFIX`).
+NVS (namespace `ident`). Desde a 5.3.0 o Wi-Fi também fica na NVS (namespace `wifi`, comando `WIFI`,
+`provision-board.py wifi --port COMx`) e nada é compilado: `MQTT_URI` e `OTA_URL_PREFIX` estão em
+`config.h`, e o `secrets.h` deixou de existir.
 
 `infra/bin/provision-board.py` roda na **workstation com a placa no USB** e fala com a VM por
 `ssh umj-sentinela` (chave, sem prompt; a VM precisa de `sudo -n` e do `/usr/local/sbin/mqtt-user.sh`
@@ -1588,8 +1589,11 @@ SHA-256 válido e a bóia com `deviceId` no registro (`app_settings.map_buoys`).
    OTA_PUBLIC_BASE_URL=https://supabase.arthlabs.dev
    ```
 
-   `OTA_PUBLIC_BASE_URL` precisa gerar URLs que começam com o `OTA_URL_PREFIX` do firmware
-   (`https://supabase.arthlabs.dev/storage/v1/object/public/firmware/`).
+   O bucket `firmware` é privado (migration `20261128_firmware_bucket_private.sql`). A função assina
+   o objeto (`createSignedUrl`, 600 s) e troca a base por `OTA_PUBLIC_BASE_URL`. A URL resultante
+   precisa começar com o `OTA_URL_PREFIX` do firmware >= 5.3.0
+   (`https://supabase.arthlabs.dev/storage/v1/object/sign/firmware/`). Placas em 5.2.x ou anterior
+   recusam (`url_not_allowed`) e são atualizadas por USB.
 4. Recriar só o runtime de functions: `docker compose up -d --no-deps functions` (no diretório do compose
    do Supabase). `functions` é o nome do **serviço** (`supabase-edge-functions` é só o `container_name`;
    confirmar com `docker compose config --services`). `restart` não serve: não recria o container e as

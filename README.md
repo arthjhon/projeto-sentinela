@@ -121,7 +121,8 @@ no 3º boot ou com 15 min no ar
 Cada placa tem um **número de série permanente** `snt-NNNN` (sequencial, nunca reaproveitado) e uma **senha MQTT própria**, gravados na NVS por USB pelo `infra/bin/provision-board.py`.
 
 - O script reserva o serial pelo MAC na tabela `dispositivos`, cria o usuário no broker (`infra/bin/mqtt-user.sh`) e manda a senha direto para a placa. A senha não aparece em tela, log nem arquivo.
-- O firmware 5.1.x não tem identificador nem senha no código. O `secrets.h` só leva Wi-Fi, o endereço do broker (`wss://mqtt.arthlabs.dev:443/dev`) e o prefixo de download de firmware.
+- Desde a 5.3.0 o firmware não compila nenhum segredo. Wi-Fi, serial e senha MQTT ficam na NVS, gravados pelo Serial (`provision-board.py provision` e `provision-board.py wifi`). O endereço do broker e o prefixo de download ficam em `config.h`, e o `secrets.h` deixou de existir.
+- O bucket `firmware` é privado: a OTA baixa por um link assinado de 10 min que a função `ota-command` gera a cada envio.
 - As credenciais do broker vivem só no volume `sentinela-mosquitto-data`, com backup diário (03:40 UTC, 14 cópias).
 
 Passo a passo, rotação de senha e restauração: `infra/README.md` (seções "Broker MQTT", "Provisionar placa" e "15b").
