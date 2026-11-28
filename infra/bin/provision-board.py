@@ -5,6 +5,8 @@
   provision-board.py retire snt-NNNN [--host umj-sentinela]
   provision-board.py ident --port COM5
   provision-board.py unprov --port COM5     (clear the board's identity; registry/broker untouched)
+  provision-board.py wifi --port COM5       (firmware >= 5.3.0: store the Wi-Fi network in the board's
+                                             NVS; SSID and password are asked on the terminal)
 
 Runs on the workstation with the board on USB. Talks to the board over its serial console
 (Task 2 protocol) and to the VM over `ssh <host>` (key auth, no prompts). On the VM it calls
@@ -22,6 +24,11 @@ board or drop it into the bootloader. The deliberate reset happens only through 
 same port name with retries (up to 60 s) before asking IDENT? again. The control-line behaviour
 on open was verified on Windows only (the supported path); on Linux it was not verified.
 
+Wi-Fi (firmware >= 5.3.0 compiles no Wi-Fi): `wifi` asks the SSID and the password (twice, with
+getpass) on the terminal, never as arguments, checks them with the firmware's rules, writes them over
+the console (WIFI -> SSID? -> PASS? -> OK wifi), waits for the restart and confirms the board reports
+that SSID (WIFI?). The password is never printed; error messages are scrubbed.
+
 Exit: 0 ok; 1 failure: before the password could reach the board everything is undone; once it
 may have reached the board (accepted, unsure, interrupted) credential and reservation are KEPT
 and `provision` must be run again to reconcile; 2 usage / invalid argument.
@@ -29,6 +36,7 @@ and `provision` must be run again to reconcile; 2 usage / invalid argument.
 from __future__ import annotations
 
 import argparse
+import getpass
 import re
 import subprocess
 import sys
@@ -51,6 +59,21 @@ LINE_TIMEOUT_S = 5
 IDENT_TIMEOUT_S = 45.0
 REBOOT_TIMEOUT_S = 60.0
 EXPECT_TIMEOUT_S = 20.0
+
+
+WIFI_SSID_MAX = 32
+WIFI_PASS_MIN, WIFI_PASS_MAX = 8, 63
+
+
+def wifi_ssid_valid(ssid: str) -> bool:
+    """Same rule as the firmware (wifi_policy.h): 1..32 UTF-8 bytes, no control characters."""
+    raw = ssid.encode("utf-8")
+    return 1 <= len(raw) <= WIFI_SSID_MAX and all(b >= 0x20 and b != 0x7F for b in raw)
+
+
+def wifi_pass_valid(password: str) -> bool:
+    """WPA2 passphrase: 8..63 printable ASCII characters (space allowed)."""
+    return WIFI_PASS_MIN <= len(password) <= WIFI_PASS_MAX and all(0x20 <= ord(c) <= 0x7E for c in password)
 
 
 class BoardError(Exception):
@@ -210,10 +233,10 @@ class SerialBoard:
         raw = self._open().readline()
         if not raw:
             return None
-        return raw.decode("ascii", "replace").strip()
+        return raw.decode("utf-8", "replace").strip()
 
     def _send(self, text: str) -> None:
-        self._open().write((text + "\n").encode("ascii"))
+        self._open().write((text + "\n").encode("utf-8"))  # SSIDs may be UTF-8; the rest is ASCII
 
     def ident(self, timeout_s: float = IDENT_TIMEOUT_S) -> dict:
         deadline = time.monotonic() + timeout_s
@@ -264,6 +287,31 @@ class SerialBoard:
             raise BoardUnsure("I/O error after the password was sent") from None
         except KeyboardInterrupt:
             raise BoardUnsure("interrupted after the password was sent", interrupted=True) from None
+
+    def wifi_set(self, ssid: str, password: str) -> None:
+        self._send("WIFI")
+        self._expect("SSID?")
+        self._send(ssid)
+        self._expect("PASS?")
+        try:
+            self._send(password)  # only place the Wi-Fi password leaves this process
+            self._expect("OK wifi")
+        except BoardError as e:
+            raise BoardError(scrub(str(e), password)) from None
+
+    def wifi_get(self) -> str | None:
+        """SSID stored on the board (WIFI? -> "WIFI ssid=<ssid|none>"), None if none."""
+        self._open().reset_input_buffer()
+        self._send("WIFI?")
+        deadline = time.monotonic() + EXPECT_TIMEOUT_S
+        while time.monotonic() < deadline:
+            line = self._readline()
+            if line is None:
+                break
+            if line.startswith("WIFI ssid="):
+                v = line[len("WIFI ssid="):]
+                return None if v == "none" else v
+        raise BoardError("no WIFI reply from the board (firmware < 5.3.0?)")
 
     def unprov(self) -> None:
         self._send("UNPROV")
@@ -480,6 +528,42 @@ def do_unprov(board: Board) -> int:
     return 0
 
 
+def _ask_ssid() -> str:
+    return input("SSID da rede: ").strip("\r\n")
+
+
+def _ask_password(prompt: str) -> str:
+    return getpass.getpass(prompt)
+
+
+def do_wifi(board) -> int:
+    ssid = _ask_ssid()
+    if not wifi_ssid_valid(ssid):
+        print("error: SSID must be 1..32 bytes without control characters", file=sys.stderr)
+        return 2
+    pw = _ask_password("Senha do Wi-Fi: ")
+    if not wifi_pass_valid(pw):
+        print("error: password must be 8..63 printable ASCII characters (WPA2)", file=sys.stderr)
+        return 2
+    if _ask_password("Repita a senha: ") != pw:
+        print("error: passwords do not match; nothing was sent", file=sys.stderr)
+        return 2
+    try:
+        board.wifi_set(ssid, pw)
+        board.wait_reboot_ident(REBOOT_TIMEOUT_S)
+        got = board.wifi_get()
+    except (BoardError, OSError) as e:
+        print(f"error: {type(e).__name__}: {scrub(str(e), pw)}", file=sys.stderr)
+        return 1
+    finally:
+        pw = None  # noqa: F841 (drop the reference as soon as possible)
+    if got != ssid:
+        print(f"error: board reports ssid={got!r} after the restart, expected {ssid!r}", file=sys.stderr)
+        return 1
+    print(f"wifi gravado: ssid={ssid} (a placa reiniciou e vai conectar nessa rede)")
+    return 0
+
+
 def do_ident(board: Board) -> int:
     info = board.ident()
     print(" ".join(f"{k}={info[k]}" for k in ("serial", "mac", "fw", "state")))
@@ -507,6 +591,8 @@ def build_parser() -> argparse.ArgumentParser:
     i.add_argument("--port", required=True)
     u = sub.add_parser("unprov")
     u.add_argument("--port", required=True)
+    w = sub.add_parser("wifi")
+    w.add_argument("--port", required=True)
     return p
 
 
@@ -523,6 +609,8 @@ def main(argv: list[str] | None = None, board: Board | None = None, remote: Remo
             return do_ident(board or SerialBoard(args.port))
         if args.cmd == "unprov":
             return do_unprov(board or SerialBoard(args.port))
+        if args.cmd == "wifi":
+            return do_wifi(board or SerialBoard(args.port))
         if args.cmd == "retire":
             return do_retire(remote or SshRemote(args.host), args.serial)
         return do_provision(board or SerialBoard(args.port), remote or SshRemote(args.host), args.hardware)

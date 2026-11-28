@@ -636,3 +636,118 @@ def test_unprov_clear_failed_reports_actual_state(capsys):
     assert run(board, FakeRemote(calls), ("unprov", "--port", "COM5")) == 1
     assert calls == ["unprov", "reboot_ident"]
     assert "state=unprovisioned" in capsys.readouterr().out
+
+
+# ------------------------------------------------------------------ wifi (firmware 5.3.0)
+WPASS = "frase secreta do hotspot"
+
+
+def test_serial_board_wifi_set_and_get():
+    stored = {"ssid": None}
+
+    def script(line):
+        if line == "WIFI":
+            return ["SSID?"]
+        if line == "Rede do Arthur’s":
+            return ["PASS?"]
+        if line == WPASS:
+            stored["ssid"] = "Rede do Arthur’s"
+            return ["OK wifi"]
+        if line == "WIFI?":
+            return ["log qualquer", f"WIFI ssid={stored['ssid'] or 'none'}"]
+        return ["ERR bad_command"]
+    port = FakePort(script)
+    b = pb.SerialBoard("COM5", opener=lambda p: port)
+    assert b.wifi_get() is None
+    b.wifi_set("Rede do Arthur’s", WPASS)
+    assert (WPASS + "\n").encode() in port.written
+    assert ("Rede do Arthur’s\n").encode("utf-8") in port.written
+    assert b.wifi_get() == "Rede do Arthur’s"
+
+
+def test_serial_board_wifi_error_hides_password():
+    def script(line):
+        if line == "WIFI":
+            return ["SSID?"]
+        if line == "rede":
+            return ["PASS?"]
+        return ["ERR bad_wifi_password"]
+    b = pb.SerialBoard("COM5", opener=lambda p: FakePort(script))
+    with pytest.raises(pb.BoardError) as e:
+        b.wifi_set("rede", WPASS)
+    assert WPASS not in str(e.value) and "bad_wifi_password" in str(e.value)
+
+
+class FakeWifiBoard:
+    def __init__(self, calls, after_ssid="Hotspot", set_error=None, reboot_fails=False):
+        self.calls, self.after_ssid, self.set_error, self.reboot_fails = calls, after_ssid, set_error, reboot_fails
+        self.received = None
+
+    def wifi_set(self, ssid, password):
+        self.calls.append(f"wifi_set:{ssid}")
+        self.received = password
+        if self.set_error:
+            raise pb.BoardError(self.set_error)
+
+    def wait_reboot_ident(self, timeout_s):
+        self.calls.append("reboot_ident")
+        if self.reboot_fails:
+            raise pb.BoardError("board did not come back")
+        return {"serial": "snt-0001", "mac": MAC, "fw": "5.3.0", "state": "provisioned"}
+
+    def wifi_get(self):
+        self.calls.append("wifi_get")
+        return self.after_ssid
+
+
+def _answers(monkeypatch, ssid, p1, p2=None):
+    monkeypatch.setattr(pb, "_ask_ssid", lambda: ssid)
+    seq = iter([p1, p1 if p2 is None else p2])
+    monkeypatch.setattr(pb, "_ask_password", lambda prompt: next(seq))
+
+
+def test_wifi_cmd_happy_path(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    calls = []
+    b = FakeWifiBoard(calls)
+    assert pb.main(["wifi", "--port", "COM5"], board=b) == 0
+    assert calls == ["wifi_set:Hotspot", "reboot_ident", "wifi_get"]
+    assert b.received == WPASS
+    out = capsys.readouterr()
+    assert "Hotspot" in out.out and WPASS not in out.out + out.err
+
+
+def test_wifi_cmd_confirmation_mismatch_touches_nothing(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS, WPASS + "x")
+    calls = []
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard(calls)) == 2
+    assert calls == []
+    assert WPASS not in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("ssid,pw", [("", WPASS), ("x" * 33, WPASS), ("ok", "curta"), ("ok", "p" * 64),
+                                     ("ok", "senhação longa")])
+def test_wifi_cmd_rejects_invalid_locally(monkeypatch, ssid, pw):
+    _answers(monkeypatch, ssid, pw)
+    calls = []
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard(calls)) == 2
+    assert calls == []
+
+
+def test_wifi_cmd_fails_when_board_reports_other_ssid(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard([], after_ssid=None)) == 1
+    assert WPASS not in capsys.readouterr().err
+
+
+def test_wifi_cmd_board_error_hides_password(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    b = FakeWifiBoard([], set_error=f"ERR bad_wifi_password {WPASS}")
+    assert pb.main(["wifi", "--port", "COM5"], board=b) == 1
+    err = capsys.readouterr().err
+    assert WPASS not in err and "***" in err
+
+
+def test_wifi_cmd_has_no_password_argument():
+    with pytest.raises(SystemExit):
+        pb.build_parser().parse_args(["wifi", "--port", "COM5", "--password", "x"])
