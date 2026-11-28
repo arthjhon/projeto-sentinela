@@ -163,6 +163,9 @@ describe('deveRemoverBin', () => {
       expect(deveRemoverBin({ ok: false, status, code: 'broker_unavailable' })).toBe(false);
     }
     expect(deveRemoverBin({ ok: false, status: 502, code: 'http_error' })).toBe(false);
+    // signing failed before anything was published: the orphan .bin goes
+    expect(deveRemoverBin({ ok: false, status: 502, code: 'sign_failed' })).toBe(true);
+    expect(deveRemoverBin({ ok: false, status: 422, code: 'bad_signed_url' })).toBe(true);
     expect(deveRemoverBin({ ok: false, status: null, code: 'network_error' })).toBe(false);
     expect(deveRemoverBin({ ok: true })).toBe(false);
   });

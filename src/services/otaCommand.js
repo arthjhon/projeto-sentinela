@@ -140,6 +140,8 @@ const RECUSA_PRE_PUBLICACAO = new Set([
   'invalid_body', 'invalid_deploy_id', 'forbidden', 'deploy_not_found',
   'unauthenticated', 'invalid_session', 'not_configured',
   'not_pending', 'no_device', 'bad_device', 'bad_path', 'bad_sha', 'no_version', 'too_large',
+  // 502 mas antes de publicar: a função não conseguiu assinar o link, nada saiu para a placa.
+  'sign_failed', 'bad_signed_url',
 ]);
 
 /**
