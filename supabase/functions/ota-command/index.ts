@@ -7,7 +7,11 @@
 //
 //   deploy (body {deploy_id}): load the firmware_deploys row + the buoy's
 //     deviceId (app_settings.map_buoys); buildOtaCommand validates everything,
-//     nothing is published on failure. On success the deploy row is NOT changed:
+//     nothing is published on failure. The bucket `firmware` is private: the
+//     command carries a Storage signed URL (SIGNED_URL_TTL_S), rebased on
+//     OTA_PUBLIC_BASE_URL; firmware >= 5.3.0 accepts only that prefix. A signing
+//     failure is a 502 (sign_failed) and the deploy becomes `falha`, like a
+//     broker failure. On success the deploy row is NOT changed:
 //     the OTA page and the device's `ota/status` close the loop. On broker
 //     failure (502) the deploy becomes `falha`.
 //   reboot (body {action:'reboot', boia_id}): buildRebootCommand, no retain, no
@@ -24,7 +28,10 @@ import {
   buildOtaCommand,
   buildRebootCommand,
   findDeviceId,
+  isPlainBinPath,
   OtaCommandError,
+  SIGNED_URL_TTL_S,
+  toRelativeSignedPath,
 } from './command.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
@@ -225,6 +232,27 @@ Deno.serve(async (req: Request) => {
   if (lookup.response) return lookup.response;
   const deviceId = lookup.deviceId;
 
+  // Sign only what the builder could accept; otherwise it reports the real reason.
+  let signedPath = '';
+  if (deploy.status === 'pendente' && isPlainBinPath(deploy.arquivo_path)) {
+    const { data: signed, error: signError } = await admin.storage
+      .from('firmware')
+      .createSignedUrl(deploy.arquivo_path, SIGNED_URL_TTL_S);
+    const rel = signed?.signedUrl ? toRelativeSignedPath(signed.signedUrl) : null;
+    if (signError || !rel) {
+      // The token is never logged: only the library message or a fixed text.
+      console.error('ota-command: could not sign the firmware URL', signError?.message ?? 'no signed url');
+      const { error: markError } = await admin
+        .from('firmware_deploys')
+        .update({ status: 'falha', confirmado_em: new Date().toISOString() })
+        .eq('id', deployId)
+        .eq('status', 'pendente');
+      if (markError) console.error('ota-command: could not mark deploy as falha', markError.message);
+      return json({ error: 'sign_failed' }, 502);
+    }
+    signedPath = rel;
+  }
+
   let command: { topic: string; payload: string };
   try {
     command = buildOtaCommand(
@@ -236,6 +264,7 @@ Deno.serve(async (req: Request) => {
         device_id: deviceId,
       },
       OTA_PUBLIC_BASE_URL,
+      signedPath,
     );
   } catch (e) {
     if (e instanceof OtaCommandError) return json({ error: e.code }, 422);

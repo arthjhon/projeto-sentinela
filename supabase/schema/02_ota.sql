@@ -3,6 +3,9 @@
 -- Cole e execute no SQL Editor do Supabase
 -- ================================================
 
+-- ATENÇÃO: desde 2026-11-28 o bucket é PRIVADO (supabase/migrations/20261128_firmware_bucket_private.sql,
+-- rodar depois deste arquivo): a OTA baixa por link assinado gerado pela função ota-command.
+
 -- 1. Cria o bucket público para armazenar os binários
 INSERT INTO storage.buckets (id, name, public)
 VALUES ('firmware', 'firmware', true)

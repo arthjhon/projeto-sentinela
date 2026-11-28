@@ -6,6 +6,7 @@ export type OtaCommandCode =
   | 'no_device'
   | 'bad_device'
   | 'bad_path'
+  | 'bad_signed_url'
   | 'bad_sha'
   | 'no_version'
   | 'too_large'
@@ -31,14 +32,40 @@ export interface OtaDeploy {
 const DEVICE_RE = /^[A-Za-z0-9_-]{1,40}$/;
 const PATH_RE = /^[A-Za-z0-9._-]+\.bin$/;
 const SHA_RE = /^[0-9a-fA-F]{64}$/;
-// Firmware drops any MQTT message over MQTT_RX_MAX_PAYLOAD (config.h, 512
-// bytes) without a reply: refuse here instead of publishing a silent no-op.
-export const MAX_PAYLOAD_BYTES = 512;
+// Firmware drops any MQTT message over MQTT_RX_MAX_PAYLOAD (config.h; 768 bytes
+// since 5.3.0, for the signed URL) without a reply: refuse here instead of
+// publishing a silent no-op.
+export const MAX_PAYLOAD_BYTES = 768;
+// Bucket `firmware` is private (5.3.0): the device downloads through a signed
+// URL valid for this long. It only has to cover the time until the download starts.
+export const SIGNED_URL_TTL_S = 600;
+// The reboot command also goes to boards still on 5.2.x (512-byte limit).
+export const REBOOT_MAX_PAYLOAD_BYTES = 512;
+const TOKEN_RE = /^[A-Za-z0-9._-]+$/;
+
+/** Path + query of a Storage signed URL relative to `/storage/v1`, or null. */
+export function toRelativeSignedPath(signedUrl: string): string | null {
+  if (typeof signedUrl !== 'string') return null;
+  let u: URL;
+  try {
+    u = new URL(signedUrl);
+  } catch {
+    return null;
+  }
+  const prefix = '/storage/v1';
+  if (!u.pathname.startsWith(`${prefix}/object/sign/`) || !u.search) return null;
+  return `${u.pathname.slice(prefix.length)}${u.search}`;
+}
+
+export function isPlainBinPath(path: unknown): path is string {
+  return typeof path === 'string' && PATH_RE.test(path);
+}
 export const MAX_VERSION_CHARS = 32;
 
 export function buildOtaCommand(
   deploy: OtaDeploy,
   publicBase: string,
+  signedPath: string,
 ): { topic: string; payload: string } {
   if (deploy.status !== 'pendente') throw new OtaCommandError('not_pending');
   if (!deploy.device_id) throw new OtaCommandError('no_device');
@@ -54,9 +81,20 @@ export function buildOtaCommand(
   }
   if (deploy.versao.length > MAX_VERSION_CHARS) throw new OtaCommandError('too_large');
 
+  // Exactly `/object/sign/firmware/<this deploy's object>?token=<jwt>`: nothing else
+  // may ride along in the URL the device will fetch.
+  const expected = `/object/sign/firmware/${deploy.arquivo_path}?token=`;
+  if (
+    typeof signedPath !== 'string' ||
+    !signedPath.startsWith(expected) ||
+    !TOKEN_RE.test(signedPath.slice(expected.length))
+  ) {
+    throw new OtaCommandError('bad_signed_url');
+  }
+
   const base = publicBase.replace(/\/+$/, '');
   const payload = JSON.stringify({
-    url: `${base}/storage/v1/object/public/firmware/${deploy.arquivo_path}`,
+    url: `${base}/storage/v1${signedPath}`,
     version: deploy.versao,
     sha256: deploy.sha256,
   });
@@ -82,7 +120,7 @@ export function buildRebootCommand(
     throw new OtaCommandError('bad_ts');
   }
   const payload = JSON.stringify({ action: 'reboot', ts: nowEpochS, id });
-  if (new TextEncoder().encode(payload).length > MAX_PAYLOAD_BYTES) {
+  if (new TextEncoder().encode(payload).length > REBOOT_MAX_PAYLOAD_BYTES) {
     throw new OtaCommandError('too_large');
   }
   return { topic: `${deviceId}/ota/command`, payload };

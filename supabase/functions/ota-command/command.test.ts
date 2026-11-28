@@ -1,8 +1,17 @@
 import { describe, it, expect } from 'vitest';
-import { buildOtaCommand, buildRebootCommand, findDeviceId, OtaCommandError } from './command';
+import {
+  buildOtaCommand,
+  buildRebootCommand,
+  findDeviceId,
+  OtaCommandError,
+  toRelativeSignedPath,
+} from './command';
 
 const BASE = 'https://supabase.arthlabs.dev';
 const SHA = 'a'.repeat(64);
+// A Storage signed-URL token is a JWT (~300 chars of base64url and dots).
+const TOKEN = `eyJ${'a'.repeat(150)}.${'b'.repeat(100)}.${'c'.repeat(43)}`;
+const signedFor = (path: unknown) => `/object/sign/firmware/${path}?token=${TOKEN}`;
 const ok = {
   status: 'pendente',
   versao: '5.1.0',
@@ -11,9 +20,12 @@ const ok = {
   device_id: 'esp_sururu',
 };
 
-function codeOf(deploy: Parameters<typeof buildOtaCommand>[0]): string | null {
+function codeOf(
+  deploy: Parameters<typeof buildOtaCommand>[0],
+  signed: string = signedFor(deploy.arquivo_path),
+): string | null {
   try {
-    buildOtaCommand(deploy, BASE);
+    buildOtaCommand(deploy, BASE, signed);
     return null;
   } catch (e) {
     return e instanceof OtaCommandError ? e.code : 'other';
@@ -22,11 +34,12 @@ function codeOf(deploy: Parameters<typeof buildOtaCommand>[0]): string | null {
 
 describe('buildOtaCommand', () => {
   it('builds topic and payload for a pending deploy', () => {
-    const { topic, payload } = buildOtaCommand(ok, BASE);
+    const { topic, payload } = buildOtaCommand(ok, BASE, signedFor(ok.arquivo_path));
     expect(topic).toBe('esp_sururu/ota/command');
     const p = JSON.parse(payload);
-    expect(p.url).toBe(`${BASE}/storage/v1/object/public/firmware/sentinela-5.1.0.bin`);
-    expect(p.url.startsWith('https://supabase.arthlabs.dev/storage/v1/object/public/firmware/')).toBe(true);
+    expect(p.url).toBe(`${BASE}/storage/v1/object/sign/firmware/sentinela-5.1.0.bin?token=${TOKEN}`);
+    // firmware >= 5.3.0 OTA_URL_PREFIX (bucket is private: the public path is gone)
+    expect(p.url.startsWith('https://supabase.arthlabs.dev/storage/v1/object/sign/firmware/')).toBe(true);
     expect(p.version).toBe('5.1.0');
     expect(p.sha256).toBe(SHA);
     expect(Object.keys(p).sort()).toEqual(['sha256', 'url', 'version']);
@@ -71,7 +84,21 @@ describe('buildOtaCommand', () => {
     expect(codeOf({ ...ok, versao: 'v'.repeat(33) })).toBe('too_large');
   });
 
-  it('refuses a payload over 512 bytes (firmware MQTT_RX_MAX_PAYLOAD)', () => {
+  it('refuses a signed path for another object, without a token or with extra parts', () => {
+    for (const signed of [
+      signedFor('outro.bin'),
+      '/object/sign/firmware/sentinela-5.1.0.bin',
+      '/object/sign/firmware/sentinela-5.1.0.bin?token=',
+      `/object/public/firmware/sentinela-5.1.0.bin?token=${TOKEN}`,
+      `/object/sign/firmware/sentinela-5.1.0.bin?token=${TOKEN}&download=1`,
+      `/object/sign/firmware/sentinela-5.1.0.bin?token=${TOKEN}#x`,
+      '',
+    ]) {
+      expect(codeOf(ok, signed)).toBe('bad_signed_url');
+    }
+  });
+
+  it('refuses a payload over 768 bytes (firmware MQTT_RX_MAX_PAYLOAD)', () => {
     // A long object name pushes the url past the limit.
     const longPath = `${'x'.repeat(400)}.bin`;
     expect(codeOf({ ...ok, arquivo_path: longPath })).toBe('too_large');
@@ -80,8 +107,8 @@ describe('buildOtaCommand', () => {
   it('measures the payload in bytes, not characters', () => {
     // 32 two-byte characters: 32 chars (allowed) but 64 bytes in the payload.
     const versao = 'ç'.repeat(32);
-    const pathLen = 512 - Buffer.byteLength(
-      JSON.stringify({ url: `${BASE}/storage/v1/object/public/firmware/.bin`, version: versao, sha256: SHA }),
+    const pathLen = 768 - Buffer.byteLength(
+      JSON.stringify({ url: `${BASE}/storage/v1${signedFor('.bin')}`, version: versao, sha256: SHA }),
     );
     const arquivo_path = `${'x'.repeat(pathLen)}.bin`;
     expect(codeOf({ ...ok, versao, arquivo_path })).toBeNull();
@@ -91,12 +118,28 @@ describe('buildOtaCommand', () => {
   it('accepts the largest payload the OTA page produces', () => {
     // OtaPage names the object `<version sanitized>_<Date.now()>.bin`.
     const versao = 'v'.repeat(32);
-    const { payload } = buildOtaCommand({ ...ok, versao, arquivo_path: `${versao}_1763500000000.bin` }, BASE);
-    expect(Buffer.byteLength(payload)).toBeLessThanOrEqual(512);
+    const arquivo_path = `${versao}_1763500000000.bin`;
+    const { payload } = buildOtaCommand({ ...ok, versao, arquivo_path }, BASE, signedFor(arquivo_path));
+    expect(Buffer.byteLength(payload)).toBeLessThanOrEqual(768);
   });
 
   it('checks status before everything else', () => {
     expect(codeOf({ ...ok, status: 'sucesso', device_id: null })).toBe('not_pending');
+  });
+});
+
+describe('toRelativeSignedPath', () => {
+  it('keeps only the path after /storage/v1 and the query', () => {
+    expect(toRelativeSignedPath(`http://kong:8000/storage/v1/object/sign/firmware/x.bin?token=${TOKEN}`))
+      .toBe(`/object/sign/firmware/x.bin?token=${TOKEN}`);
+    expect(toRelativeSignedPath(`https://supabase.arthlabs.dev/storage/v1/object/sign/firmware/x.bin?token=t`))
+      .toBe('/object/sign/firmware/x.bin?token=t');
+  });
+
+  it('returns null for anything else', () => {
+    for (const v of ['', 'nada', 'http://kong:8000/rest/v1/x?token=t', null, 3]) {
+      expect(toRelativeSignedPath(v as string)).toBeNull();
+    }
   });
 });
 
