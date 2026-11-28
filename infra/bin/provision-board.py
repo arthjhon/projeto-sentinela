@@ -227,13 +227,15 @@ class SerialBoard:
                 pass
             self._port = None
 
-    def _readline(self) -> str | None:
+    def _readline(self, keep_spaces: bool = False) -> str | None:
         """None = read timeout (pyserial returns b""); "" = blank line (b"\\n"): the firmware
-        frames every reply as "\\n<line>\\n"."""
+        frames every reply as "\\n<line>\\n". keep_spaces: strip only the line terminator (an
+        SSID may end in spaces)."""
         raw = self._open().readline()
         if not raw:
             return None
-        return raw.decode("utf-8", "replace").strip()
+        text = raw.decode("utf-8", "replace")
+        return text.rstrip("\r\n") if keep_spaces else text.strip()
 
     def _send(self, text: str) -> None:
         self._open().write((text + "\n").encode("utf-8"))  # SSIDs may be UTF-8; the rest is ASCII
@@ -305,7 +307,7 @@ class SerialBoard:
         self._send("WIFI?")
         deadline = time.monotonic() + EXPECT_TIMEOUT_S
         while time.monotonic() < deadline:
-            line = self._readline()
+            line = self._readline(keep_spaces=True)
             if line is None:
                 break
             if line.startswith("WIFI ssid="):
@@ -536,7 +538,26 @@ def _ask_password(prompt: str) -> str:
     return getpass.getpass(prompt)
 
 
+WIFI_MIN_FW = (5, 3, 0)
+
+
+def _fw_at_least(fw: str, minimum: tuple) -> bool:
+    m = re.match(r"^(\d+)\.(\d+)\.(\d+)", fw or "")
+    return bool(m) and tuple(int(x) for x in m.groups()) >= minimum
+
+
 def do_wifi(board) -> int:
+    # Talk to the board before asking anything: IDENT? retries for 45 s (the board may be inside
+    # its ~30 s Wi-Fi attempt) and also cancels a stale WIFI flow left in the console.
+    try:
+        first = board.ident()
+    except (BoardError, OSError) as e:
+        print(f"error: {type(e).__name__}: {e}", file=sys.stderr)
+        return 1
+    if not _fw_at_least(first.get("fw", ""), WIFI_MIN_FW):
+        print(f"error: firmware {first.get('fw')!r} has no WIFI command (needs >= 5.3.0; flash it over USB first)",
+              file=sys.stderr)
+        return 1
     ssid = _ask_ssid()
     if not wifi_ssid_valid(ssid):
         print("error: SSID must be 1..32 bytes without control characters", file=sys.stderr)
@@ -550,10 +571,17 @@ def do_wifi(board) -> int:
         return 2
     try:
         board.wifi_set(ssid, pw)
-        board.wait_reboot_ident(REBOOT_TIMEOUT_S)
+        after = board.wait_reboot_ident(REBOOT_TIMEOUT_S)
+        if after.get("mac") != first.get("mac"):
+            print(f"error: another board answered after the restart (mac {after.get('mac')}, "
+                  f"expected {first.get('mac')})", file=sys.stderr)
+            return 1
         got = board.wifi_get()
     except (BoardError, OSError) as e:
-        print(f"error: {type(e).__name__}: {scrub(str(e), pw)}", file=sys.stderr)
+        msg = scrub(str(e), pw)
+        print(f"error: {type(e).__name__}: {msg}", file=sys.stderr)
+        if "save_failed" in msg:
+            print("the board restarts and may be left sem Wi-Fi gravado: run `wifi` again", file=sys.stderr)
         return 1
     finally:
         pw = None  # noqa: F841 (drop the reference as soon as possible)

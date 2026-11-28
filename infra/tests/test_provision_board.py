@@ -679,9 +679,15 @@ def test_serial_board_wifi_error_hides_password():
 
 
 class FakeWifiBoard:
-    def __init__(self, calls, after_ssid="Hotspot", set_error=None, reboot_fails=False):
+    def __init__(self, calls, after_ssid="Hotspot", set_error=None, reboot_fails=False, fw="5.3.0",
+                 reboot_mac=MAC):
         self.calls, self.after_ssid, self.set_error, self.reboot_fails = calls, after_ssid, set_error, reboot_fails
+        self.fw, self.reboot_mac = fw, reboot_mac
         self.received = None
+
+    def ident(self):
+        self.calls.append("ident")
+        return {"serial": "snt-0001", "mac": MAC, "fw": self.fw, "state": "provisioned"}
 
     def wifi_set(self, ssid, password):
         self.calls.append(f"wifi_set:{ssid}")
@@ -693,7 +699,7 @@ class FakeWifiBoard:
         self.calls.append("reboot_ident")
         if self.reboot_fails:
             raise pb.BoardError("board did not come back")
-        return {"serial": "snt-0001", "mac": MAC, "fw": "5.3.0", "state": "provisioned"}
+        return {"serial": "snt-0001", "mac": self.reboot_mac, "fw": self.fw, "state": "provisioned"}
 
     def wifi_get(self):
         self.calls.append("wifi_get")
@@ -711,7 +717,7 @@ def test_wifi_cmd_happy_path(monkeypatch, capsys):
     calls = []
     b = FakeWifiBoard(calls)
     assert pb.main(["wifi", "--port", "COM5"], board=b) == 0
-    assert calls == ["wifi_set:Hotspot", "reboot_ident", "wifi_get"]
+    assert calls == ["ident", "wifi_set:Hotspot", "reboot_ident", "wifi_get"]
     assert b.received == WPASS
     out = capsys.readouterr()
     assert "Hotspot" in out.out and WPASS not in out.out + out.err
@@ -721,7 +727,7 @@ def test_wifi_cmd_confirmation_mismatch_touches_nothing(monkeypatch, capsys):
     _answers(monkeypatch, "Hotspot", WPASS, WPASS + "x")
     calls = []
     assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard(calls)) == 2
-    assert calls == []
+    assert calls == ["ident"]
     assert WPASS not in capsys.readouterr().err
 
 
@@ -731,7 +737,39 @@ def test_wifi_cmd_rejects_invalid_locally(monkeypatch, ssid, pw):
     _answers(monkeypatch, ssid, pw)
     calls = []
     assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard(calls)) == 2
-    assert calls == []
+    assert calls == ["ident"]
+
+
+@pytest.mark.parametrize("fw", ["5.2.0", "5.2.1-teste", "4.9.9", "abc"])
+def test_wifi_cmd_refuses_old_firmware_before_asking(monkeypatch, fw):
+    asked = []
+    monkeypatch.setattr(pb, "_ask_ssid", lambda: asked.append("ssid") or "x")
+    calls = []
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard(calls, fw=fw)) == 1
+    assert calls == ["ident"] and asked == []
+
+
+def test_wifi_cmd_accepts_newer_firmware(monkeypatch):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard([], fw="5.10.0-teste")) == 0
+
+
+def test_wifi_cmd_fails_on_other_board_after_reboot(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    b = FakeWifiBoard([], reboot_mac="aa:bb:cc:dd:ee:99")
+    assert pb.main(["wifi", "--port", "COM5"], board=b) == 1
+    assert "aa:bb:cc:dd:ee:99" in capsys.readouterr().err
+
+
+def test_serial_board_wifi_get_keeps_trailing_spaces():
+    b = pb.SerialBoard("COM5", opener=lambda p: FakePort(lambda l: ["WIFI ssid=rede  "]))
+    assert b.wifi_get() == "rede  "
+
+
+def test_wifi_cmd_save_failed_says_board_may_have_no_wifi(monkeypatch, capsys):
+    _answers(monkeypatch, "Hotspot", WPASS)
+    assert pb.main(["wifi", "--port", "COM5"], board=FakeWifiBoard([], set_error="ERR save_failed")) == 1
+    assert "sem Wi-Fi" in capsys.readouterr().err
 
 
 def test_wifi_cmd_fails_when_board_reports_other_ssid(monkeypatch, capsys):
