@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assinatura de e-mail — Projeto Sentinela</title>
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<!--
+  Gerador da assinatura de e-mail da equipe. Página estática, sem dependência externa.
+  A assinatura gerada segue docs/marketing/identidade/componentes/Assinatura.md (cores inline,
+  Arial, imagens com URL absoluta). A faixa de apoio é apoio-centelha-v1.png nesta pasta; ao
+  trocar uma logo, publique -v2 e mude FAIXA abaixo (o Gmail guarda imagens em cache).
+-->
+<style>
+  :root {
+    --marinho: #0F3557; --oceano: #1D7FAE; --oceano-texto: #17668C; --pedra: #5E6E75;
+    --linha: #D5DEE4; --bruma: #F4F7F9; --lagoa-clara: #E3EEF4; --branco: #FFFFFF; --erro: #B42318;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bruma); color: var(--marinho);
+    font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+    font-size: 16px; line-height: 1.5;
+  }
+  header { background: var(--marinho); color: var(--branco); }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { display: flex; align-items: center; gap: 14px; padding-top: 18px; padding-bottom: 18px; }
+  header img { height: 44px; width: auto; display: block; }
+  header h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  header p { margin: 2px 0 0; font-size: 14px; color: #CFE3EE; }
+  main.wrap { padding-top: 28px; padding-bottom: 32px; }
+  .card { background: var(--branco); border: 1px solid var(--linha); padding: 22px; margin-bottom: 20px; }
+  h2 { margin: 0 0 14px; font-size: 18px; line-height: 1.3; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+  input {
+    width: 100%; font: inherit; color: var(--marinho); background: var(--branco);
+    border: 1px solid #9DB0BC; padding: 10px 12px; min-height: 44px;
+  }
+  input:focus { outline: 3px solid var(--oceano); outline-offset: 1px; border-color: var(--oceano); }
+  .hint { font-size: 13px; color: var(--pedra); margin-top: 4px; }
+  .preview {
+    border: 1px dashed var(--linha); padding: 20px; background: var(--branco);
+    overflow-x: auto;
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+  button {
+    font: inherit; font-weight: 600; min-height: 44px; padding: 10px 18px; cursor: pointer;
+    border: 1px solid var(--marinho);
+  }
+  button.primary { background: var(--marinho); color: var(--branco); }
+  button.primary:hover { background: #163F66; }
+  button.secondary { background: var(--branco); color: var(--marinho); }
+  button.secondary:hover { background: var(--lagoa-clara); }
+  button:focus-visible { outline: 3px solid var(--oceano); outline-offset: 2px; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .status { font-size: 14px; min-height: 21px; }
+  .status.ok { color: #1E6B3A; }
+  .status.err { color: var(--erro); }
+  ol { margin: 0; padding-left: 22px; }
+  ol li { margin-bottom: 8px; }
+  kbd {
+    font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: var(--bruma);
+    border: 1px solid var(--linha); padding: 1px 5px;
+  }
+  .note { background: var(--lagoa-clara); padding: 12px 14px; font-size: 14px; margin-top: 14px; }
+  .note p { margin: 0 0 6px; }
+  .note p:last-child { margin: 0; }
+  footer { font-size: 13px; color: var(--pedra); text-align: center; padding-bottom: 32px; }
+  footer a { color: var(--oceano-texto); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="/sentinela-logo-mark.png" alt="" width="31" height="44">
+    <div>
+      <h1>Assinatura de e-mail</h1>
+      <p>Projeto Sentinela · gerador para a equipe</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="t-dados">
+    <h2 id="t-dados">1. Seus dados</h2>
+    <div class="grid">
+      <div>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: Maria da Silva" required>
+        <div class="hint">Como você quer aparecer no e-mail.</div>
+      </div>
+      <div>
+        <label for="cargo">Cargo ou função no projeto</label>
+        <input id="cargo" name="cargo" type="text" autocomplete="organization-title" maxlength="60" placeholder="Ex.: Desenvolvedora de frontend" required>
+        <div class="hint">Aparece como "Cargo · Projeto Sentinela".</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-previa">
+    <h2 id="t-previa">2. Prévia e cópia</h2>
+    <div class="preview" id="preview" aria-live="polite"></div>
+    <div class="actions">
+      <button type="button" class="primary" id="copiar">Copiar assinatura</button>
+      <button type="button" class="secondary" id="copiar-texto">Copiar versão texto (celular)</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="t-tutorial">
+    <h2 id="t-tutorial">3. Como colar no Gmail</h2>
+    <ol>
+      <li>Preencha nome e cargo e clique em <strong>Copiar assinatura</strong>.</li>
+      <li>Abra o Gmail <strong>no computador</strong>, clique na engrenagem (canto superior direito) e em <strong>Ver todas as configurações</strong>.</li>
+      <li>Na aba <strong>Geral</strong>, desça até <strong>Assinatura</strong> e clique em <strong>+ Criar nova</strong>. Dê um nome, por exemplo "Sentinela".</li>
+      <li>Clique na caixa de texto da assinatura e cole com <kbd>Ctrl</kbd>+<kbd>V</kbd> (no Mac, <kbd>⌘</kbd>+<kbd>V</kbd>). Não use "colar sem formatação" (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>), que tira as imagens e as cores.</li>
+      <li>Logo abaixo, em <strong>Padrões de assinatura</strong>, escolha a nova assinatura em <strong>Para novos e-mails</strong> e em <strong>No responder/encaminhar</strong>.</li>
+      <li>Desça até o fim da página e clique em <strong>Salvar alterações</strong>.</li>
+    </ol>
+    <div class="note">
+      <p><strong>Celular:</strong> o app do Gmail não aceita assinatura com imagem. Para e-mails enviados pelo app, use o botão <strong>Copiar versão texto</strong> e cole em Configurações → sua conta → Assinatura para dispositivos móveis.</p>
+      <p><strong>Imagens quebradas no editor?</strong> Elas vêm de sentinela.arthlabs.dev. Recarregue a página do Gmail; se continuar, avise quem cuida do site.</p>
+      <p><strong>Outro programa (Outlook, Thunderbird):</strong> cole da mesma forma no editor de assinatura dele.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  A faixa de apoio é exigida pelo edital do Programa Centelha 3 Alagoas (FAPEAL 06/2026, item 18.4). Não a remova da assinatura.
+  · <a href="/">sentinela.arthlabs.dev</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var BASE = 'https://sentinela.arthlabs.dev';
+  var ESCUDO = BASE + '/sentinela-logo-mark.png';
+  var FAIXA = BASE + '/assinatura/apoio-centelha-v1.png';
+  var APOIO_TEXTO = 'Apoio: Programa Centelha 3 Alagoas · FAPEAL, SECTI-AL e SEBRAE-AL, com MCTI, FINEP, CNPq, CONFAP e Fundação CERTI';
+
+  var nome = document.getElementById('nome');
+  var cargo = document.getElementById('cargo');
+  var preview = document.getElementById('preview');
+  var status = document.getElementById('status');
+  var btnHtml = document.getElementById('copiar');
+  var btnTexto = document.getElementById('copiar-texto');
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function limpo(el) { return el.value.replace(/\s+/g, ' ').trim(); }
+  function valores() {
+    return { nome: limpo(nome) || 'Seu nome', cargo: limpo(cargo) || 'Seu cargo', completo: !!(limpo(nome) && limpo(cargo)) };
+  }
+
+  // Mesma estrutura de docs/marketing/identidade/assinatura-email.html: tabela, estilos inline.
+  function assinaturaHtml(v) {
+    return '' +
+      '<table cellpadding="0" cellspacing="0" border="0" width="440" style="font-family:Arial,Helvetica,sans-serif;border-collapse:collapse;max-width:440px">' +
+        '<tr>' +
+          '<td style="padding:0 14px 0 0;vertical-align:middle;border-right:2px solid #D5DEE4;width:40px">' +
+            '<img src="' + ESCUDO + '" alt="Projeto Sentinela" width="39" height="56" style="display:block;height:56px;width:39px;border:0">' +
+          '</td>' +
+          '<td style="padding:0 0 0 14px;vertical-align:middle">' +
+            '<div style="font-size:14px;line-height:1.4;font-weight:700;color:#0F3557">' + esc(v.nome) + '</div>' +
+            '<div style="font-size:13px;line-height:1.4;color:#5E6E75">' + esc(v.cargo) + ' · Projeto Sentinela</div>' +
+            '<div style="font-size:13px;line-height:1.4"><a href="' + BASE + '" style="color:#17668C;text-decoration:none">sentinela.arthlabs.dev</a> <span style="color:#5E6E75">· Maceió, AL</span></div>' +
+          '</td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td colspan="2" style="padding:14px 0 0 0">' +
+            '<div style="font-size:11px;line-height:1.4;color:#5E6E75;padding:0 0 6px 0">Apoio: Programa Centelha 3 Alagoas</div>' +
+            '<img src="' + FAIXA + '" alt="' + esc(APOIO_TEXTO) + '" width="440" height="64" style="display:block;width:440px;max-width:100%;height:auto;border:0">' +
+          '</td>' +
+        '</tr>' +
+      '</table>';
+  }
+
+  function assinaturaTexto(v) {
+    return v.nome + '\n' + v.cargo + ' · Projeto Sentinela\nsentinela.arthlabs.dev · Maceió, AL\n\n' + APOIO_TEXTO;
+  }
+
+  function avisar(msg, tipo) {
+    status.textContent = msg;
+    status.className = 'status ' + (tipo || '');
+  }
+
+  function render() {
+    var v = valores();
+    preview.innerHTML = assinaturaHtml(v);
+    btnHtml.disabled = btnTexto.disabled = !v.completo;
+    if (!v.completo) avisar('Preencha nome e cargo para copiar.', '');
+    else if (status.className.indexOf('ok') < 0) avisar('', '');
+  }
+
+  // Cópia "rica": text/html + text/plain. Sem ClipboardItem (navegador antigo ou página sem
+  // HTTPS), seleciona a prévia e usa o copiar do próprio navegador, que leva a formatação.
+  function copiarSelecao(el) {
+    var sel = window.getSelection();
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    sel.removeAllRanges();
+    sel.addRange(r);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    sel.removeAllRanges();
+    return ok;
+  }
+
+  btnHtml.addEventListener('click', function () {
+    var v = valores();
+    if (!v.completo) return;
+    var html = assinaturaHtml(v);
+    var texto = assinaturaTexto(v);
+    var feito = function () { avisar('Assinatura copiada. Agora cole no Gmail (passo 3).', 'ok'); };
+    var falhou = function () {
+      if (copiarSelecao(preview)) feito();
+      else avisar('Não consegui copiar. Selecione a prévia com o mouse e use Ctrl+C.', 'err');
+    };
+    if (navigator.clipboard && window.ClipboardItem) {
+      navigator.clipboard.write([new ClipboardItem({
+        'text/html': new Blob([html], { type: 'text/html' }),
+        'text/plain': new Blob([texto], { type: 'text/plain' })
+      })]).then(feito, falhou);
+    } else {
+      falhou();
+    }
+  });
+
+  btnTexto.addEventListener('click', function () {
+    var v = valores();
+    if (!v.completo) return;
+    var texto = assinaturaTexto(v);
+    var feito = function () { avisar('Versão texto copiada.', 'ok'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(feito, function () { avisar('Não consegui copiar o texto.', 'err'); });
+    } else {
+      avisar('Seu navegador não permite copiar automaticamente.', 'err');
+    }
+  });
+
+  nome.addEventListener('input', function () { status.className = 'status'; render(); });
+  cargo.addEventListener('input', function () { status.className = 'status'; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
