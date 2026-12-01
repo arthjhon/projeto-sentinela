@@ -21,6 +21,14 @@ const TeamPage = () => {
       socials: { linkedin: '', github: 'https://github.com/arthjhon', email: '' }
     },
     {
+      name: 'Maryana Silva',
+      role: 'Front-end, QA & Identidade Visual',
+      bio: 'Responsável pelo desenvolvimento das interfaces do site e do painel de monitoramento, pelos testes de qualidade (QA) e pela identidade visual do Projeto Sentinela.',
+      image: '/team/maryana-silva.jpg',
+      tag: 'Front-end',
+      socials: { linkedin: '', github: '', email: '' }
+    },
+    {
       name: 'Maycon Vinicius',
       role: 'Desenvolvedor de Firmware',
       bio: 'Responsável pela programação do microcontrolador ESP32 embarcado nas bóias, incluindo leitura de sensores, transmissão de dados e atualizações OTA.',
