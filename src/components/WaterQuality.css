@@ -97,12 +97,12 @@
 }
 
 /* Medido (desenho da Maryana): uma placa em degradê amarelo → ciano fica
-   atrás do card, deslocada 6px para a direita. O card arredonda por cima
+   atrás do card, deslocada 4px para a direita. O card arredonda por cima
    dela, então nas quinas da direita a cor "entra" em meia-lua. Duas camadas
    em pseudo-elementos (placa atrás, superfície na frente), ambas abaixo do
    conteúdo graças ao isolation. */
 .param-monitored {
-  --edge: 6px;
+  --edge: 4px;
   border: 0;
   background: none;
   overflow: visible;
