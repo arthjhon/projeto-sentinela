@@ -7,36 +7,36 @@ const MarineLife = () => {
     <section id="marine-life" className="marine-life-section section-container">
       <div className="marine-content">
         <div className="marine-text">
-          <h2 className="section-title">Impacto na Vida Marinha</h2>
+          <h2 className="marine-title">Impacto na Vida Marinha</h2>
           <p className="marine-description">
             O <strong>Sururu</strong> (<em>Mytella charruana</em>) é um molusco bivalve filtrador essencial. Ele atua como um verdadeiro 'termômetro' da saúde da lagoa. Quando a qualidade da água cai, a população de sururu é a primeira a sofrer, impactando toda a teia alimentar e a economia local.
           </p>
 
           <ul className="marine-impact-list">
             <li className="impact-item">
-              <div className="impact-icon-wrapper">
+              <div className="impact-icon-wrapper" aria-hidden="true">
                 <ShieldAlert className="impact-icon warning" />
               </div>
               <div>
-                <h4>Vulnerabilidade à Poluição</h4>
+                <h3>Vulnerabilidade à Poluição</h3>
                 <p>Sendo animais filtradores, eles acumulam toxinas, metais pesados e bactérias presentes na água contaminada.</p>
               </div>
             </li>
             <li className="impact-item">
-              <div className="impact-icon-wrapper">
+              <div className="impact-icon-wrapper" aria-hidden="true">
                 <Fish className="impact-icon" />
               </div>
               <div>
-                <h4>Desequilíbrio na Cadeia Alimentar</h4>
+                <h3>Desequilíbrio na Cadeia Alimentar</h3>
                 <p>A mortandade do sururu afeta peixes, crustáceos e aves que dependem dele como fonte primária de alimento.</p>
               </div>
             </li>
             <li className="impact-item">
-              <div className="impact-icon-wrapper">
+              <div className="impact-icon-wrapper" aria-hidden="true">
                 <HeartPulse className="impact-icon success" />
               </div>
               <div>
-                <h4>Nossa Esperança</h4>
+                <h3>Nossa Esperança</h3>
                 <p>Monitorando e agindo rapidamente, podemos promover o repovoamento e garantir o ciclo da vida marinha e do pescador.</p>
               </div>
             </li>
