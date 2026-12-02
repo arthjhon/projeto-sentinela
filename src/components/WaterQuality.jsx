@@ -1,22 +1,16 @@
 import React from 'react';
-import { Thermometer, Beaker, CloudFog, Wind, Waves, AlertTriangle } from 'lucide-react';
-import { WATER_PARAMS } from '../config/waterQuality';
+import { Thermometer, Beaker, CloudFog, Wind, Waves } from 'lucide-react';
 import './WaterQuality.css';
 
-// Secao explicativa: o que importa na saude do estuario e por que. Nao mostra
-// leitura nem status — a telemetria real fica em /monitoramento. As faixas e
-// as cores dos parametros monitorados vem de src/config/waterQuality.js
-// (CONAMA 357, aguas salobras), as mesmas do painel; os demais sao planejados.
-const paramColor = (key) => WATER_PARAMS.find(p => p.key === key)?.color;
-const PLANNED_COLOR = '#64748b';
-
+// Seção explicativa: o que importa na saúde do estuário e por quê. Não mostra
+// leitura nem status — a telemetria real fica em /monitoramento. Faixas de
+// referência: CONAMA 357 (águas salobras). Visual do protótipo de dez/2026:
+// medido = ciano com borda degradê; planejado = amarelo com borda tracejada.
 const WaterQuality = () => {
-  const parameters = [
+  const monitored = [
     {
       id: 'temperatura',
       title: 'Temperatura',
-      monitored: true,
-      color: paramColor('temperatura'),
       range: '22 – 30 °C',
       icon: <Thermometer />,
       desc: 'Regula o metabolismo do sururu e quanto oxigênio a água consegue reter. Acima de 30 °C, o estresse da fauna aumenta.'
@@ -24,8 +18,6 @@ const WaterQuality = () => {
     {
       id: 'ph',
       title: 'pH da Água',
-      monitored: true,
-      color: paramColor('ph'),
       range: '6,5 – 8,5',
       icon: <Beaker />,
       desc: 'Fora dessa faixa, a formação das conchas dos moluscos e o equilíbrio químico da água ficam comprometidos.'
@@ -33,63 +25,47 @@ const WaterQuality = () => {
     {
       id: 'turbidez',
       title: 'Turbidez',
-      monitored: true,
-      color: paramColor('turbidez'),
       range: 'até 40 NTU',
       icon: <CloudFog />,
       desc: 'Partículas em suspensão bloqueiam a luz e denunciam assoreamento, chuvas intensas ou despejos nas lagoas.'
     },
+  ];
+
+  // Sensores comprados no plano do Centelha (itens C1 e C2). Coliformes ficam
+  // de fora: é análise de laboratório, não sensor da boia.
+  const planned = [
     {
       id: 'od',
-      title: 'Oxigênio Dissolvido (OD)',
-      monitored: false,
-      color: PLANNED_COLOR,
+      title: 'Oxigênio Dissolvido',
       range: '≥ 5 mg/L',
       icon: <Wind />,
-      desc: 'Abaixo disso a fauna aquática sufoca. Quedas de oxigênio apontam poluição orgânica e eutrofização.'
+      desc: 'Sensor óptico. Abaixo disso a fauna aquática sufoca; quedas apontam poluição orgânica e eutrofização.'
     },
     {
       id: 'salinidade',
-      title: 'Salinidade',
-      monitored: false,
-      color: PLANNED_COLOR,
+      title: 'Condutividade e Salinidade',
       range: '0,5 – 30 ‰',
       icon: <Waves />,
-      desc: 'A mistura de água doce e do mar define o estuário; o sururu depende dessa faixa salobra para se desenvolver.'
+      desc: 'A mistura de água doce e do mar define o estuário; o sururu depende dessa faixa salobra.'
     },
-    {
-      id: 'contaminacao',
-      title: 'Contaminação',
-      monitored: false,
-      color: PLANNED_COLOR,
-      range: '≤ 43 coliformes/100 mL',
-      icon: <AlertTriangle />,
-      desc: 'Limite para cultivo de moluscos. Esgoto sem tratamento e indústria trazem coliformes e metais pesados que chegam ao sururu e a quem o consome.'
-    }
   ];
 
   return (
     <section id="water-quality" className="water-quality-section section-container">
       <div className="section-header">
-        <h2 className="section-title">O que observamos no estuário</h2>
-        <p className="section-subtitle">
+        <h2 className="wq-title">O que observamos no estuário</h2>
+        <p className="wq-subtitle">
           Os indicadores que definem a saúde das lagoas e do sururu. Três deles já são medidos pela bóia em tempo real;
           os demais estão planejados para as próximas etapas do projeto.
         </p>
       </div>
 
       <div className="parameters-grid">
-        {parameters.map((param) => (
-          <div
-            key={param.id}
-            className={`parameter-card glass ${param.monitored ? 'param-monitored' : 'param-planned'} animate-fade-in`}
-            style={{ '--c': param.color }}
-          >
+        {monitored.map((param) => (
+          <div key={param.id} className="parameter-card param-monitored animate-fade-in">
             <div className="param-header">
-              <div className="param-icon">{param.icon}</div>
-              <span className={`status-badge ${param.monitored ? 'badge-monitored' : 'badge-planned'}`}>
-                {param.monitored ? 'Monitorado pela bóia' : 'Planejado'}
-              </span>
+              <div className="param-icon" aria-hidden="true">{param.icon}</div>
+              <span className="status-badge badge-monitored">Monitorado pela bóia</span>
             </div>
 
             <div className="param-body">
@@ -99,6 +75,25 @@ const WaterQuality = () => {
                 <span className="param-range-value">{param.range}</span>
               </div>
               <p className="param-desc">{param.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="planned-heading">Próximos sensores</h3>
+      <div className="planned-grid">
+        {planned.map((param) => (
+          <div key={param.id} className="planned-card animate-fade-in">
+            <div className="param-icon" aria-hidden="true">{param.icon}</div>
+            <div className="planned-body">
+              <div className="planned-head">
+                <h4 className="planned-title">{param.title}</h4>
+                <span className="planned-badge">Planejado</span>
+              </div>
+              <p className="planned-range">
+                <span className="param-range-label">Faixa de referência</span> {param.range}
+              </p>
+              <p className="planned-desc">{param.desc}</p>
             </div>
           </div>
         ))}

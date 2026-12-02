@@ -24,7 +24,7 @@ O projeto tem foco especial no *Mytella charruana* (sururu) — molusco bivalve 
 ### Portal Público
 
 - **Landing Page imersiva** com design Dark Mode e estética Glassmorphism
-- **Seção "O que observamos no estuário"** — os indicadores que definem a saúde das lagoas com faixa de referência (CONAMA 357), marcando os três que a bóia já mede (temperatura, pH, turbidez) e os planejados (OD, salinidade, coliformes) — sem leituras inventadas
+- **Seção "O que observamos no estuário"** — os indicadores que definem a saúde das lagoas com faixa de referência (CONAMA 357), marcando os três que a bóia já mede (temperatura, pH, turbidez) e os dois sensores planejados no plano do Centelha (oxigênio dissolvido e condutividade/salinidade), em cards menores — sem leituras inventadas
 - **Painel de Monitoramento** com gráficos em tempo real via MQTT (temperatura, pH, turbidez)
 - **Mapa interativo** (CartoDB Dark Matter) com as bóias na posição cadastrada no painel, anéis de área de coleta e status **real** de cada bóia via LWT (`<deviceId>/availability`) — "Ao vivo" só quando a placa está de fato conectada, não quando o navegador está
 - **Seção "Vida Marinha"** com ilustração SVG animada do ecossistema da lagoa (bóia SM-01, peixes, leito de sururu, badges de dados)
@@ -86,7 +86,6 @@ O projeto tem foco especial no *Mytella charruana* (sururu) — molusco bivalve 
 | pH | — | Lagoas, aquicultura e coletas |
 | Oxigênio Dissolvido | mg/L | Lagoas e aquicultura *(planejado)* |
 | Salinidade / Condutividade | ppt / µS | Aquicultura *(planejado)* |
-| Coliformes termotolerantes | NMP/100 mL | Lagoas — cultivo de moluscos *(planejado)* |
 
 As faixas de referência usadas nos selos (Saudável / Atenção / Crítico) e na página pública seguem a **Resolução CONAMA 357/2005 (águas salobras)** e ficam em `src/config/waterQuality.js`.
 

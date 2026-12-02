@@ -1,7 +1,14 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700&display=swap');
 
 :root {
   --primary: #00f0ff;
+  /* Linguagem nova (protótipo dez/2026): fonte mono e fundo índigo, por ora
+     só na seção de indicadores da home e no rodapé. */
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --indigo: #0b062c;
+  --indigo-card: #231e41;
+  --mono-cyan: #22d3ee;
+  --mono-yellow: #facc15;
   --secondary: #0a498a;
   --background: #020815;
   --surface: rgba(10, 25, 47, 0.7);
