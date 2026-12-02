@@ -2,7 +2,7 @@ import React from 'react';
 import { Mail, Instagram, Github } from 'lucide-react';
 import './Footer.css';
 
-// Rodapé do protótipo de dez/2026: instituições e contato em cima; descrição,
+// Rodapé do protótipo de dez/2026: faixa de apoio e contato em cima; descrição,
 // escudo e direitos embaixo. Navegação fica só no menu do topo.
 const CONTATOS = [
   { label: 'E-mail: contato@projetosentinela.com.br', href: 'mailto:contato@projetosentinela.com.br', Icon: Mail },
@@ -16,15 +16,21 @@ const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <div className="footer-group">
-          <h2 className="footer-heading">Instituição</h2>
-          <div className="footer-logos">
-            <span className="footer-logo-kodelab">
-              <img src="/kodelab-white.png" alt="" width="40" height="40" />
-              <img src="/kodelab-text-white.png" alt="Kode.Lab" className="footer-logo-kodelab-text" />
-            </span>
-            <img src="/UMJ.svg" alt="UMJ — Centro Universitário Mário Pontes Jucá" className="footer-logo-umj" />
-          </div>
+        {/* Faixa de apoio exigida pelo edital FAPEAL 06/2026, item 18.4. Arte
+            fixa (docs/marketing/identidade/componentes/FaixaApoio.md): logos
+            sobre branco, sem recolorir nem recortar. Ao trocar uma logo, gerar
+            arquivo novo (-v2) em vez de sobrescrever. */}
+        <div className="footer-group footer-group-apoio">
+          <h2 className="footer-heading">Apoio</h2>
+          <img
+            src="/assinatura/apoio-centelha-v1.png"
+            alt="Apoio: Programa Centelha 3 Alagoas · FAPEAL, SECTI-AL e SEBRAE-AL, com MCTI, FINEP, CNPq, CONFAP e Fundação CERTI"
+            width="440"
+            height="64"
+            loading="lazy"
+            className="footer-apoio"
+          />
+          <p className="footer-apoio-texto">Programa Centelha 3 Alagoas</p>
         </div>
 
         <div className="footer-group footer-group-contato">

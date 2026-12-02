@@ -1,0 +1,147 @@
+/* "Como funciona" — mesma linguagem do protótipo (mono, ciano/amarelo,
+   gotas de vidro). Quatro passos ligados por um traço tracejado. */
+.how-section {
+  position: relative;
+  z-index: 10;
+  font-family: var(--font-mono);
+}
+
+.how-header {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+
+.how-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  font-weight: 700;
+  color: #fff;
+}
+
+.how-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.how-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Traço que liga os ícones (passa atrás deles). */
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 32px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.22);
+  z-index: 0;
+}
+
+.how-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.how-icon {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mono-cyan);
+  background:
+    linear-gradient(180deg, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0.06)),
+    var(--background);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+
+.how-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.how-num {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--indigo);
+  background: var(--mono-yellow);
+}
+
+.how-step-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.how-step-text {
+  max-width: 15rem;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Celular/tablet: passos na vertical, traço à esquerda. */
+@media (max-width: 760px) {
+  .how-steps {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    max-width: 26rem;
+  }
+
+  .how-steps::before {
+    top: 32px;
+    bottom: 32px;
+    left: 31px;
+    right: auto;
+    height: auto;
+    border-top: 0;
+    border-left: 2px dashed rgba(255, 255, 255, 0.22);
+  }
+
+  .how-step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    column-gap: 1.1rem;
+    align-items: start;
+    text-align: left;
+  }
+
+  .how-icon {
+    grid-row: span 2;
+    margin-bottom: 0;
+  }
+
+  .how-step-title { margin-top: 0.6rem; }
+  .how-step-text { max-width: none; }
+}

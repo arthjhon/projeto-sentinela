@@ -45,32 +45,19 @@
   margin-top: 0.75rem;
 }
 
-.footer-logos {
-  display: flex;
-  align-items: center;
-  gap: 2.5rem;
-  padding-left: 1.25rem;
+/* Faixa de apoio: placa clara (logos sobre branco) no rodapé escuro. */
+.footer-apoio {
+  display: block;
+  width: 440px;
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.footer-logo-kodelab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-.footer-logo-kodelab img:first-child {
-  width: 40px;
-  height: 40px;
-  object-fit: contain;
-}
-.footer-logo-kodelab-text {
-  height: 9px;
-  width: auto;
-}
-
-.footer-logo-umj {
-  height: 52px;
-  width: auto;
+.footer-apoio-texto {
+  margin: 0.6rem 0 0;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .footer-contatos {
@@ -145,8 +132,8 @@
   }
 
   .footer-group-contato .footer-heading { margin-top: 0; }
-  .footer-logos,
   .footer-contatos { padding-left: 0; justify-content: center; }
+  .footer-group-apoio { display: flex; flex-direction: column; align-items: center; }
 
   .footer-bottom-inner {
     grid-template-columns: 1fr;
