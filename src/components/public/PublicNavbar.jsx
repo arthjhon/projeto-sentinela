@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Shield, Users, HeartHandshake, Rocket, Activity } from 'lucide-react';
+import { Menu, X, LogIn, Users, HandHeart, Rocket, Activity } from 'lucide-react';
 import './PublicNavbar.css';
 
 // Menu público no estilo "liquid glass" do protótipo de dez/2026: transparente
@@ -58,14 +58,18 @@ const PublicNavbar = () => {
         </ul>
 
         <div className="nav-actions desktop-only">
-          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
+          <Link to="/apoie" className="nav-btn-apoie">
+            <HandHeart size={16} aria-hidden="true" /> Apoie a causa
+          </Link>
           <Link to="/login" className="nav-btn-admin glass-pill">
-            <Shield size={15} aria-hidden="true" /> Acesso Restrito
+            <LogIn size={15} aria-hidden="true" /> Área da equipe
           </Link>
         </div>
 
         <div className="nav-mobile-actions mobile-only">
-          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
+          <Link to="/apoie" className="nav-btn-apoie">
+            <HandHeart size={16} aria-hidden="true" /> Apoie
+          </Link>
           <button
             type="button"
             className="mobile-toggle glass-pill"
@@ -94,13 +98,13 @@ const PublicNavbar = () => {
             })}
             <li>
               <Link to="/apoie" className="nav-link" onClick={toggleMenu}>
-                <HeartHandshake size={18} aria-hidden="true" /> Apoie a Causa
+                <HandHeart size={18} aria-hidden="true" /> Apoie a causa
               </Link>
             </li>
             <li className="mobile-divider" aria-hidden="true"></li>
             <li>
               <Link to="/login" className="nav-link" onClick={toggleMenu}>
-                <Shield size={18} aria-hidden="true" /> Acesso Restrito
+                <LogIn size={18} aria-hidden="true" /> Área da equipe
               </Link>
             </li>
           </ul>
