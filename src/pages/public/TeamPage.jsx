@@ -37,7 +37,7 @@ const TeamPage = () => {
       width: 480, height: 480,
       tag: 'Front-end',
       Icon: Palette,
-      socials: { linkedin: '', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/maryanaraphaely6870/', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
     },
     {
       name: 'Maycon Vinicius',
@@ -47,7 +47,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Firmware',
       Icon: Cpu,
-      socials: { linkedin: '', github: 'https://github.com/Maycon-Fidelis', instagram: '', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/maycon-fidelis-66a757228/', github: 'https://github.com/Maycon-Fidelis', instagram: '', email: '' }
     },
     {
       name: 'Anwar Quirino',
@@ -57,7 +57,7 @@ const TeamPage = () => {
       width: 480, height: 480,
       tag: 'Firmware',
       Icon: Cpu,
-      socials: { linkedin: '', github: 'https://github.com/anwarquirino', instagram: 'https://www.instagram.com/anwarquirino/', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/anwar-quirino/', github: 'https://github.com/anwarquirino', instagram: 'https://www.instagram.com/anwarquirino/', email: '' }
     },
     {
       name: 'Luiz Henrique',
@@ -67,7 +67,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Hardware',
       Icon: CircuitBoard,
-      socials: { linkedin: '', github: 'https://github.com/RicoCarnauba', instagram: 'https://www.instagram.com/_ricomnd/', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/luiz-henrique-carnauba-lima-303270405/', github: 'https://github.com/RicoCarnauba', instagram: 'https://www.instagram.com/_ricomnd/', email: '' }
     },
     {
       name: 'Pedro Henrique',
@@ -77,7 +77,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Hardware',
       Icon: CircuitBoard,
-      socials: { linkedin: '', github: '', instagram: 'https://www.instagram.com/pedrohcirilo_/', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/pedro-oliveira-4656a4237/', github: '', instagram: 'https://www.instagram.com/pedrohcirilo_/', email: '' }
     },
     {
       name: 'Marcos Paulo',
@@ -87,7 +87,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Documentação',
       Icon: FileText,
-      socials: { linkedin: '', github: 'https://github.com/Marcos97-ops', instagram: 'https://www.instagram.com/_marcospaulomp_/', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/marcos-paulo-louren%C3%A7o-da-silva-84a6a22a7/', github: 'https://github.com/Marcos97-ops', instagram: 'https://www.instagram.com/_marcospaulomp_/', email: '' }
     },
   ];
 
