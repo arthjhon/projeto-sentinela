@@ -23,7 +23,7 @@ const Hero = () => {
         
         <div className="hero-actions animate-fade-in delay-300" style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>
           <Link to="/monitoramento" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1.1rem' }}>
-             <Activity size={20} /> Acessar Analytics
+             <Activity size={20} /> Acessar Monitoramento
           </Link>
           <a href="#about" className="btn btn-secondary">
             Conheça o Projeto

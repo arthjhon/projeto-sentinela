@@ -220,7 +220,7 @@
   .nav-btn-admin { padding: 0.45rem 0.8rem; }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   .desktop-only,
   .navbar-menu.desktop-only { display: none; }
   .mobile-only { display: flex; }

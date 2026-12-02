@@ -15,7 +15,7 @@ const PublicNavbar = () => {
 
   const navLinks = [
     { name: 'O Projeto', path: '/', icon: <Rocket size={18} /> },
-    { name: 'Analytics', path: '/monitoramento', icon: <Activity size={18} /> },
+    { name: 'Monitoramento', path: '/monitoramento', icon: <Activity size={18} /> },
     { name: 'A Equipe', path: '/equipe', icon: <Users size={18} /> },
   ];
 
