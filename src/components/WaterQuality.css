@@ -96,18 +96,43 @@
   transition: transform 0.3s ease;
 }
 
-/* Medido (desenho da Maryana): contorno fino claro e, à direita, uma faixa
-   grossa em degradê amarelo → ciano, como uma placa colorida atrás do card.
-   A camada clara cobre o degradê em todo o contorno, menos nos 6px da
-   direita. */
+/* Medido (desenho da Maryana): uma placa em degradê amarelo → ciano fica
+   atrás do card, deslocada 6px para a direita. O card arredonda por cima
+   dela, então nas quinas da direita a cor "entra" em meia-lua. Duas camadas
+   em pseudo-elementos (placa atrás, superfície na frente), ambas abaixo do
+   conteúdo graças ao isolation. */
 .param-monitored {
   --edge: 6px;
-  border: 1px solid transparent;
-  border-right-width: var(--edge);
-  background:
-    linear-gradient(var(--indigo-card), var(--indigo-card)) padding-box,
-    linear-gradient(to right, #6f6a8a calc(100% - var(--edge)), transparent calc(100% - var(--edge))) border-box,
-    linear-gradient(to bottom, var(--mono-yellow), var(--mono-cyan)) border-box;
+  border: 0;
+  background: none;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.param-monitored::before,
+.param-monitored::after {
+  content: '';
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* placa colorida */
+.param-monitored::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  right: calc(-1 * var(--edge));
+  z-index: -2;
+  background: linear-gradient(to bottom, var(--mono-yellow), var(--mono-cyan));
+}
+
+/* superfície do card, com o contorno fino claro */
+.param-monitored::after {
+  inset: 0;
+  z-index: -1;
+  background: var(--indigo-card);
+  border: 1px solid #6f6a8a;
 }
 
 .parameter-card:hover {
