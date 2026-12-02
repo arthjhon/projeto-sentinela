@@ -1,5 +1,5 @@
-import React from 'react';
-import { Linkedin, Github, Mail, Code } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Linkedin, Github, Mail, Network, Palette, Cpu, CircuitBoard, FileText } from 'lucide-react';
 import './TeamPage.css';
 
 // Redes de cada membro. Chave ausente/vazia = botão não aparece (nada de
@@ -11,29 +11,41 @@ const SOCIAL_LINKS = [
 ];
 
 const TeamPage = () => {
+  useEffect(() => {
+    const previous = document.title;
+    document.title = 'Equipe — Projeto Sentinela';
+    return () => { document.title = previous; };
+  }, []);
+
   const teamMembers = [
     {
       name: 'Arthur Jhonathas',
-      role: 'Engenheiro de Infraestrutura & IoT',
-      bio: 'Responsável pela hospedagem e manutenção da plataforma web, administração do banco de dados em nuvem e pela camada de comunicação MQTT das bóias de monitoramento.',
+      role: 'Coordenação, Infraestrutura & IoT',
+      bio: 'Coordena o projeto e responde pela infraestrutura: hospedagem e manutenção da plataforma web, do banco de dados no servidor próprio da UMJ e da comunicação MQTT das boias de monitoramento.',
       image: '/team/arthur-jhonathas.jpg',
-      tag: 'Infraestrutura',
-      socials: { linkedin: '', github: 'https://github.com/arthjhon', email: '' }
+      width: 480, height: 454,
+      tag: 'Coordenação',
+      Icon: Network,
+      socials: { linkedin: 'https://www.linkedin.com/in/arthurjhonathas', github: 'https://github.com/arthjhon', email: '' }
     },
     {
       name: 'Maryana Silva',
       role: 'Front-end, QA & Identidade Visual',
       bio: 'Responsável pelo desenvolvimento das interfaces do site e do painel de monitoramento, pelos testes de qualidade (QA) e pela identidade visual do Projeto Sentinela.',
       image: '/team/maryana-silva.jpg',
+      width: 480, height: 480,
       tag: 'Front-end',
+      Icon: Palette,
       socials: { linkedin: '', github: '', email: '' }
     },
     {
       name: 'Maycon Vinicius',
       role: 'Desenvolvedor de Firmware',
-      bio: 'Responsável pela programação do microcontrolador ESP32 embarcado nas bóias, incluindo leitura de sensores, transmissão de dados e atualizações OTA.',
+      bio: 'Responsável pela programação do microcontrolador ESP32 embarcado nas boias, incluindo leitura de sensores, transmissão de dados e atualizações OTA.',
       image: '/team/maycon-fidelis.jpg',
+      width: 400, height: 400,
       tag: 'Firmware',
+      Icon: Cpu,
       socials: { linkedin: '', github: '', email: '' }
     },
     {
@@ -41,23 +53,29 @@ const TeamPage = () => {
       role: 'Desenvolvedor de Firmware',
       bio: 'Atua no desenvolvimento e testes do firmware embarcado no ESP32, garantindo a confiabilidade da coleta e envio dos dados dos sensores.',
       image: '/team/anwar-quirino.jpg',
+      width: 480, height: 480,
       tag: 'Firmware',
+      Icon: Cpu,
       socials: { linkedin: '', github: '', email: '' }
     },
     {
       name: 'Luiz Henrique',
-      role: 'Engenheiro de Hardware',
-      bio: 'Responsável pela montagem e integração dos sensores nas bóias, garantindo a correta instalação dos componentes físicos do sistema de monitoramento.',
+      role: 'Integração de Hardware & Sensores',
+      bio: 'Responsável pela montagem e integração dos sensores nas boias, garantindo a correta instalação dos componentes físicos do sistema de monitoramento.',
       image: '/team/luiz-henrique.jpg',
+      width: 400, height: 400,
       tag: 'Hardware',
+      Icon: CircuitBoard,
       socials: { linkedin: '', github: '', email: '' }
     },
     {
       name: 'Pedro Henrique',
-      role: 'Engenheiro de Hardware',
-      bio: 'Atua na montagem dos sensores e na validação física dos componentes eletrônicos das bóias de monitoramento estuarino.',
+      role: 'Montagem & Validação de Hardware',
+      bio: 'Atua na montagem dos sensores e na validação física dos componentes eletrônicos das boias de monitoramento estuarino.',
       image: '/team/pedro-henrique.jpg',
+      width: 400, height: 400,
       tag: 'Hardware',
+      Icon: CircuitBoard,
       socials: { linkedin: '', github: '', email: '' }
     },
     {
@@ -65,7 +83,9 @@ const TeamPage = () => {
       role: 'Analista de Documentação Técnica',
       bio: 'Responsável pelo registro e organização de toda a documentação técnica do projeto, desde especificações de hardware até fluxos de software e relatórios acadêmicos.',
       image: '/team/marcos-paulo.jpg',
+      width: 400, height: 400,
       tag: 'Documentação',
+      Icon: FileText,
       socials: { linkedin: '', github: '', email: '' }
     },
   ];
@@ -75,21 +95,23 @@ const TeamPage = () => {
       <div className="team-header text-center mb-5">
         <h1 className="gradient-text mb-3">Pesquisadores do Projeto</h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '700px' }}>
-Formada por estudantes e pesquisadores de Engenharia da Computação da UMJ, nossa equipe combina hardware, software e sustentabilidade para criar soluções de alto impacto.       </p>
+          Formada por estudantes e pesquisadores da UMJ, nossa equipe combina hardware, software e sustentabilidade para criar soluções de alto impacto.
+        </p>
       </div>
 
       <div className="team-grid mt-5">
         {teamMembers.map((member, index) => (
-          <div key={index} className="team-card glass animate-fade-in" style={{ animationDelay: `${index * 0.15}s` }}>
+          <div key={member.name} className="team-card glass animate-fade-in" style={{ animationDelay: `${index * 0.15}s` }}>
             <div className="card-top-accent"></div>
             <div className="member-avatar">
-               <img src={member.image} alt={member.name} />
+              <img src={member.image} alt={member.name} width={member.width} height={member.height} loading="lazy" decoding="async" />
             </div>
             
             <span className="member-tag">{member.tag}</span>
-            <h3 className="member-name">{member.name}</h3>
+            <h2 className="member-name">{member.name}</h2>
             <p className="member-role text-primary mb-3">
-              <Code size={14} className="mr-1"/> {member.role}
+              <member.Icon size={16} aria-hidden="true" />
+              <span>{member.role}</span>
             </p>
             <p className="member-bio text-muted">{member.bio}</p>
             
@@ -122,7 +144,7 @@ Formada por estudantes e pesquisadores de Engenharia da Computação da UMJ, nos
         </div>
         <h2>Um projeto nascido na Academia</h2>
         <p className="text-muted mt-2">
-           Nascido no Centro Universitário Mário Pontes Jucá (UMJ) e impulsionado pelo Kode.Lab, este projeto une ciência e inovação para gerar impacto social e tecnológico na comunidade ribeirinha local.
+          Nascido no Centro Universitário Mário Pontes Jucá (UMJ) e impulsionado pelo Kode.Lab, este projeto une ciência e inovação para gerar impacto social e tecnológico nas comunidades do Complexo Estuarino-Lagunar Mundaú-Manguaba (CELMM).
         </p>
       </div>
     </div>
