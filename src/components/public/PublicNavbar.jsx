@@ -58,18 +58,14 @@ const PublicNavbar = () => {
         </ul>
 
         <div className="nav-actions desktop-only">
-          <Link to="/apoie" className="nav-btn-apoie">
-            <HandHeart size={16} aria-hidden="true" /> Apoie a causa
-          </Link>
+          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
           <Link to="/login" className="nav-btn-admin glass-pill">
             <LogIn size={15} aria-hidden="true" /> Área da equipe
           </Link>
         </div>
 
         <div className="nav-mobile-actions mobile-only">
-          <Link to="/apoie" className="nav-btn-apoie">
-            <HandHeart size={16} aria-hidden="true" /> Apoie
-          </Link>
+          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
           <button
             type="button"
             className="mobile-toggle glass-pill"
@@ -98,7 +94,7 @@ const PublicNavbar = () => {
             })}
             <li>
               <Link to="/apoie" className="nav-link" onClick={toggleMenu}>
-                <HandHeart size={18} aria-hidden="true" /> Apoie a causa
+                <HandHeart size={18} aria-hidden="true" /> Apoie a Causa
               </Link>
             </li>
             <li className="mobile-divider" aria-hidden="true"></li>
