@@ -1,39 +1,30 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Droplet, Activity } from 'lucide-react';
 import './Hero.css';
 
+// Hero do protótipo de dez/2026: ilustração do farol (a mesma do login) de
+// ponta a ponta, texto em fonte mono e o menu de vidro por cima.
 const Hero = () => {
   return (
     <section className="hero-section">
-      <div className="hero-content section-container">
-        <div className="hero-badge animate-fade-in">
-          <Droplet size={18} className="badge-icon" />
-          <span>Monitoramento Ambiental</span>
-        </div>
-        
-        <h1 className="hero-title animate-fade-in delay-100">
-          Projeto Sentinela
-          <span className="hero-title-highlight"> Conservação Mundaú & Manguaba</span>
-        </h1>
-        
+      <div className="hero-content">
+        <h1 className="hero-title animate-fade-in">Projeto Sentinela</h1>
+        <p className="hero-subtitle animate-fade-in delay-100">Conservação Mundaú &amp; Manguaba</p>
+
         <p className="hero-description animate-fade-in delay-200">
-          Analisando a qualidade da água e o impacto vital na vida marinha do complexo estuarino-lagunar. Dados precisos para preservar nossa biodiversidade e economia local.
+          Analisando a qualidade da água e o impacto vital na vida marinha do complexo estuarino-lagunar.
+          Dados precisos para preservar nossa biodiversidade e economia local.
         </p>
-        
-        <div className="hero-actions animate-fade-in delay-300" style={{ display: 'flex', gap: '1rem', marginTop: '2rem' }}>
-          <Link to="/monitoramento" className="btn btn-primary" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.8rem 2rem', fontSize: '1.1rem' }}>
-             <Activity size={20} /> Acessar Monitoramento
+
+        <div className="hero-actions animate-fade-in delay-300">
+          <Link to="/monitoramento" className="hero-btn hero-btn-primary">
+            Acessar monitoramento
           </Link>
-          <a href="#about" className="btn btn-secondary">
-            Conheça o Projeto
+          <a href="#about" className="hero-btn hero-btn-secondary">
+            Conheça o projeto
           </a>
         </div>
       </div>
-      
-      {/* Decorative Elements */}
-      <div className="hero-blob blob-1"></div>
-      <div className="hero-blob blob-2"></div>
     </section>
   );
 };

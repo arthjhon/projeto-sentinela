@@ -33,3 +33,11 @@
   color: var(--text-muted);
   font-size: 0.9rem;
 }
+
+/* Seções da home são filhas de um flex em coluna e usam margin: 0 auto
+   (.section-container): sem largura explícita encolhem ao conteúdo e podiam
+   passar da tela em celulares de 320px. */
+.landing-sections > section {
+  width: 100%;
+  min-width: 0;
+}

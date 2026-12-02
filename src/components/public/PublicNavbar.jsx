@@ -1,90 +1,106 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Shield, Users, HeartHandshake, Rocket, Activity } from 'lucide-react';
 import './PublicNavbar.css';
 
+// Menu público no estilo "liquid glass" do protótipo de dez/2026: transparente
+// sobre o hero, links numa cápsula de vidro no centro. No celular volta o
+// hambúrguer do protótipo.
+const NAV_LINKS = [
+  { name: 'O Projeto', path: '/', Icon: Rocket },
+  { name: 'Monitoramento', path: '/monitoramento', Icon: Activity },
+  { name: 'A Equipe', path: '/equipe', Icon: Users },
+];
+
 const PublicNavbar = () => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const location = useLocation();
 
-  const toggleMenu = () => setIsMobileOpen(!isMobileOpen);
+  // Ao rolar, a barra ganha um véu escuro atrás do vidro para manter o
+  // contraste sobre o conteúdo da página.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  const isActive = (path) => {
-    return location.pathname === path ? 'active' : '';
-  };
-
-  const navLinks = [
-    { name: 'O Projeto', path: '/', icon: <Rocket size={18} /> },
-    { name: 'Monitoramento', path: '/monitoramento', icon: <Activity size={18} /> },
-    { name: 'A Equipe', path: '/equipe', icon: <Users size={18} /> },
-  ];
+  const toggleMenu = () => setIsMobileOpen(open => !open);
+  const isActive = (path) => (location.pathname === path ? 'active' : '');
 
   return (
-    <nav className="public-navbar glass">
+    <nav className={`public-navbar ${scrolled || isMobileOpen ? 'is-scrolled' : ''}`}>
       <div className="navbar-container">
-        {/* LOGO */}
-        <Link to="/" className="navbar-brand">
-          <img src="/sentinela-escudo.svg" alt="" className="navbar-logo" />
-          <span className="navbar-wordmark">
-            Projeto <strong>Sentinela</strong>
+        <Link to="/" className="navbar-brand" aria-label="Projeto Sentinela — início">
+          <img src="/sentinela-escudo.svg" alt="" className="navbar-logo" width="32" height="40" />
+          <span className="navbar-wordmark" aria-hidden="true">
+            <span>Projeto</span>
+            <strong>Sentinela</strong>
           </span>
         </Link>
 
-        {/* DESKTOP MENU */}
-        <div className="navbar-menu desktop-only">
-          <ul className="nav-links">
-            {navLinks.map((link) => (
+        <ul className="nav-links glass-pill desktop-only">
+          {NAV_LINKS.map((link) => {
+            const Icon = link.Icon;
+            return (
               <li key={link.path}>
-                <Link to={link.path} className={`nav-link ${isActive(link.path)}`}>
-                  {link.icon}
+                <Link
+                  to={link.path}
+                  className={`nav-link ${isActive(link.path)}`}
+                  aria-current={isActive(link.path) ? 'page' : undefined}
+                >
+                  <Icon size={16} aria-hidden="true" />
                   {link.name}
                 </Link>
               </li>
-            ))}
-          </ul>
-          
-          <div className="nav-actions">
-            <Link to="/apoie" className="nav-btn-apoie">
-              Apoie a Causa
-            </Link>
-            <Link to="/login" className="nav-btn-admin">
-              <Shield size={16} /> Acesso Restrito
-            </Link>
-          </div>
+            );
+          })}
+        </ul>
+
+        <div className="nav-actions desktop-only">
+          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
+          <Link to="/login" className="nav-btn-admin glass-pill">
+            <Shield size={15} aria-hidden="true" /> Acesso Restrito
+          </Link>
         </div>
 
-        {/* MOBILE TOGGLE */}
-        <button
-          type="button"
-          className="mobile-toggle mobile-only"
-          onClick={toggleMenu}
-          aria-label={isMobileOpen ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={isMobileOpen}
-        >
-          {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        <div className="nav-mobile-actions mobile-only">
+          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
+          <button
+            type="button"
+            className="mobile-toggle glass-pill"
+            onClick={toggleMenu}
+            aria-label={isMobileOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={isMobileOpen}
+            aria-controls="public-mobile-menu"
+          >
+            {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
-      {/* MOBILE MENU PANEL */}
       {isMobileOpen && (
-        <div className="mobile-menu glass animate-fade-in">
+        <div id="public-mobile-menu" className="mobile-menu glass-pill">
           <ul className="mobile-nav-links">
-            {navLinks.map((link) => (
-              <li key={link.path}>
-                <Link to={link.path} className={`nav-link ${isActive(link.path)}`} onClick={toggleMenu}>
-                  {link.icon} {link.name}
-                </Link>
-              </li>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const Icon = link.Icon;
+              return (
+                <li key={link.path}>
+                  <Link to={link.path} className={`nav-link ${isActive(link.path)}`} onClick={toggleMenu}>
+                    <Icon size={18} aria-hidden="true" /> {link.name}
+                  </Link>
+                </li>
+              );
+            })}
             <li>
-              <Link to="/apoie" className="nav-link text-warning" onClick={toggleMenu}>
-                <HeartHandshake size={18} /> Apoie a Causa
+              <Link to="/apoie" className="nav-link" onClick={toggleMenu}>
+                <HeartHandshake size={18} aria-hidden="true" /> Apoie a Causa
               </Link>
             </li>
-            <li className="mobile-divider"></li>
+            <li className="mobile-divider" aria-hidden="true"></li>
             <li>
-              <Link to="/login" className="nav-link text-primary" onClick={toggleMenu}>
-                <Shield size={18} /> Acesso Restrito
+              <Link to="/login" className="nav-link" onClick={toggleMenu}>
+                <Shield size={18} aria-hidden="true" /> Acesso Restrito
               </Link>
             </li>
           </ul>

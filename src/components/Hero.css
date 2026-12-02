@@ -1,109 +1,117 @@
+/* Hero — protótipo de dez/2026. A imagem é a mesma do login
+   (public/login-background.jpg): farol à esquerda, escudo ao centro. */
 .hero-section {
   position: relative;
-  min-height: 90vh;
+  /* Sobe por baixo do menu fixo (o layout reserva 75px no topo). */
+  margin-top: -75px;
+  padding: calc(75px + 4rem) 1.5rem 6rem;
+  min-height: min(100vh, 820px);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-bottom: 16vh;
+  font-family: var(--font-mono);
+  background:
+    /* escurece o centro para o texto e funde a base com a página */
+    radial-gradient(ellipse 55% 45% at 50% 48%, rgba(4, 8, 30, 0.55), transparent 75%),
+    linear-gradient(to bottom, rgba(4, 6, 22, 0.35), transparent 30%, transparent 70%, var(--background) 100%),
+    url('/login-background.jpg') 30% center / cover no-repeat;
 }
 
 .hero-content {
-  text-align: center;
   position: relative;
-  z-index: 10;
-  max-width: 900px;
+  max-width: 760px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(0, 240, 255, 0.1);
-  color: var(--primary);
-  padding: 0.5rem 1.25rem;
-  border-radius: 99px;
-  border: 1px solid rgba(0, 240, 255, 0.2);
-  font-weight: 500;
-  font-size: 0.9rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
-}
-
-.badge-icon {
-  animation: float 3s ease-in-out infinite;
+  text-align: center;
 }
 
 .hero-title {
-  font-size: clamp(3rem, 6vw, 5rem);
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
   font-weight: 700;
   line-height: 1.1;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
 }
 
-.hero-title-highlight {
-  display: block;
-  background: linear-gradient(135deg, #00f0ff 0%, #10b981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.hero-subtitle {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  color: var(--mono-cyan);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
 .hero-description {
-  font-size: clamp(1.1rem, 2vw, 1.25rem);
-  color: var(--text-muted);
-  max-width: 700px;
-  margin-bottom: 3rem;
+  max-width: 34rem;
+  margin: 0 0 2.25rem;
+  font-size: clamp(0.8rem, 1.4vw, 0.9rem);
   line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
 }
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
-  justify-content: center;
   flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
 }
 
-/* .btn, .btn-primary e .btn-secondary vivem em styles/shared.css:
-   sao usados pelo login e pelo admin, que nao carregam este chunk. */
-
-/* Background effects */
-.hero-blob {
-  position: absolute;
-  filter: blur(120px);
-  border-radius: 50%;
-  z-index: 1;
-  opacity: 0.4;
-  animation: spin 20s linear infinite;
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.blob-1 {
-  width: 40vw;
-  height: 40vw;
-  background: rgba(0, 240, 255, 0.3);
-  top: -10%;
-  right: -5%;
+.hero-btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #2bb8e0, #1597c4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(34, 211, 238, 0.25);
+}
+.hero-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px rgba(34, 211, 238, 0.4);
 }
 
-.blob-2 {
-  width: 35vw;
-  height: 35vw;
-  background: rgba(16, 185, 129, 0.2);
-  bottom: -10%;
-  left: -10%;
-  animation-direction: reverse;
+/* Secundário em vidro, no mesmo idioma do menu. */
+.hero-btn-secondary {
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.hero-btn-secondary:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+.hero-btn:focus-visible {
+  outline: 2px solid var(--mono-cyan);
+  outline-offset: 3px;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+@media (max-width: 600px) {
+  .hero-section {
+    min-height: 88vh;
+    background-position: center, center, 22% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn { transition: none; }
+  .hero-btn-primary:hover { transform: none; }
 }

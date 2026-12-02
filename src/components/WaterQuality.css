@@ -6,11 +6,6 @@
   padding-top: 4rem;
   font-family: var(--font-mono);
   isolation: isolate;
-  /* Filha de um flex em coluna (.landing-sections) com margin auto: sem
-     largura explícita ela encolhe ao conteúdo e, com a grade de planejados,
-     passava da tela no celular. */
-  width: 100%;
-  min-width: 0;
 }
 
 /* Faixa índigo de ponta a ponta da tela, com as bordas esmaecendo no fundo
