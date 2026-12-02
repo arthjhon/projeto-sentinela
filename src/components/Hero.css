@@ -5,7 +5,11 @@
   /* Sobe por baixo do menu fixo (o layout reserva 75px no topo). */
   margin-top: -75px;
   padding: calc(75px + 4rem) 1.5rem 6rem;
-  min-height: min(100vh, 820px);
+  /* Ocupa a tela inteira para a faixa amarela da seção seguinte só aparecer
+     ao rolar. lvh = altura com as barras do navegador recolhidas, então o
+     hero nunca fica mais baixo que a área visível no celular. */
+  min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,7 +110,6 @@
 
 @media (max-width: 600px) {
   .hero-section {
-    min-height: 88vh;
     background-position: center, center, 22% center;
   }
 }
