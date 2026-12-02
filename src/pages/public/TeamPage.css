@@ -66,7 +66,13 @@
 }
 
 .member-tag {
+  /* Sem align-self o flex em coluna do card esticava a etiqueta na largura
+     toda. Largura mínima única para todas terem o mesmo tamanho (cabe a
+     maior, "DOCUMENTAÇÃO", com folga curta). */
+  align-self: center;
   display: inline-block;
+  min-width: 9.5rem;
+  text-align: center;
   padding: 0.3rem 0.8rem;
   border-radius: 12px;
   font-size: 0.75rem;
