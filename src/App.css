@@ -41,3 +41,64 @@
   width: 100%;
   min-width: 0;
 }
+
+/* ── Revelação ao rolar (home) ─────────────────────────────────────────
+   useReveal (src/hooks/useReveal.js) põe .reveal-on no container e
+   .is-revealed em cada [data-reveal] quando ele entra na tela. Só o estado
+   "ainda não revelado" é sobrescrito; depois da animação o elemento volta aos
+   próprios estilos (hover dos cards continua funcionando). --reveal-i
+   escalona irmãos (cards, itens). */
+.reveal-on [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+
+.reveal-on [data-reveal].is-revealed {
+  animation: reveal-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+.reveal-on [data-reveal='left'].is-revealed { animation-name: reveal-left; }
+.reveal-on [data-reveal='right'].is-revealed { animation-name: reveal-right; }
+.reveal-on [data-reveal='scale'].is-revealed { animation-name: reveal-scale; }
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-right {
+  from { opacity: 0; transform: translateX(32px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Filetes dos títulos "crescem" quando o cabeçalho aparece. */
+.reveal-on .about-header.is-revealed::before {
+  animation: rule-grow 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards;
+}
+.reveal-on .section-header.is-revealed .wq-title::before {
+  transform-origin: right center;
+  animation: rule-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+}
+.reveal-on .section-header.is-revealed .wq-title::after {
+  transform-origin: left center;
+  animation: rule-grow 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s backwards;
+}
+
+@keyframes rule-grow {
+  from { transform: scaleX(0); opacity: 0; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on [data-reveal]:not(.is-revealed) { opacity: 1; }
+  .reveal-on [data-reveal].is-revealed,
+  .reveal-on .about-header.is-revealed::before,
+  .reveal-on .section-header.is-revealed .wq-title::before,
+  .reveal-on .section-header.is-revealed .wq-title::after { animation: none; }
+}

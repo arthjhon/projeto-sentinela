@@ -52,7 +52,7 @@ const WaterQuality = () => {
 
   return (
     <section id="water-quality" className="water-quality-section section-container">
-      <div className="section-header">
+      <div className="section-header" data-reveal>
         <h2 className="wq-title">O que observamos no estuário</h2>
         <p className="wq-subtitle">
           Os indicadores que definem a saúde das lagoas e do sururu. Três deles já são medidos pela bóia em tempo real;
@@ -61,8 +61,8 @@ const WaterQuality = () => {
       </div>
 
       <div className="parameters-grid">
-        {monitored.map((param) => (
-          <div key={param.id} className="parameter-card param-monitored animate-fade-in">
+        {monitored.map((param, i) => (
+          <div key={param.id} className="parameter-card param-monitored" data-reveal style={{ '--reveal-i': i }}>
             <div className="param-header">
               <div className="param-icon" aria-hidden="true">{param.icon}</div>
               <span className="status-badge badge-monitored">Monitorado pela bóia</span>
@@ -80,10 +80,10 @@ const WaterQuality = () => {
         ))}
       </div>
 
-      <h3 className="planned-heading">Próximos sensores</h3>
+      <h3 className="planned-heading" data-reveal>Próximos sensores</h3>
       <div className="planned-grid">
-        {planned.map((param) => (
-          <div key={param.id} className="planned-card animate-fade-in">
+        {planned.map((param, i) => (
+          <div key={param.id} className="planned-card" data-reveal style={{ '--reveal-i': i }}>
             <div className="param-icon" aria-hidden="true">{param.icon}</div>
             <div className="planned-body">
               <div className="planned-head">
