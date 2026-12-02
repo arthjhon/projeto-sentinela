@@ -30,22 +30,85 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
-  max-width: 1040px;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* Traço que liga os ícones (passa atrás deles). */
-.how-steps::before {
-  content: '';
+/* ── Traço + pacote de dados ───────────────────────── */
+.how-track {
+  position: relative;
+  max-width: 1040px;
+  margin: 0 auto;
+  --cycle: 5s;
+  --start: 1.1s;
+}
+
+/* Traço que liga os ícones (passa atrás deles), do centro do 1º ao do 4º. */
+.how-line {
   position: absolute;
   top: 32px;
-  left: 12.5%;
-  right: 12.5%;
+  left: var(--line-left, 12.5%);
+  right: var(--line-right, 12.5%);
   height: 0;
   border-top: 2px dashed rgba(255, 255, 255, 0.22);
   z-index: 0;
+  transform-origin: left center;
+}
+
+/* Pacote: ponto ciano que percorre o traço em loop, depois que ele se
+   desenha. */
+.how-line::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--mono-cyan);
+  box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.8), 0 0 22px 6px rgba(34, 211, 238, 0.35);
+  opacity: 0;
+}
+
+.how-line.is-revealed::after {
+  /* linear: o pacote chega a cada passo no instante em que o ícone acende */
+  animation: how-packet var(--cycle) linear var(--start) infinite;
+}
+
+/* 0–80% do ciclo = viagem do 1º ao 4º passo; o resto é pausa. */
+@keyframes how-packet {
+  0%   { left: 0;    opacity: 0; }
+  4%   {             opacity: 1; }
+  76%  {             opacity: 1; }
+  80%  { left: 100%; opacity: 0; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* Cada ícone acende quando o pacote passa: passo k chega em (k-1)/3 da
+   viagem (80% do ciclo). Mesmo gatilho do pacote, então ficam em sincronia. */
+.how-line.is-revealed ~ .how-steps .how-icon {
+  animation: how-node var(--cycle) ease-out infinite;
+}
+.how-line.is-revealed ~ .how-steps .how-step:nth-child(1) .how-icon { animation-delay: var(--start); }
+.how-line.is-revealed ~ .how-steps .how-step:nth-child(2) .how-icon { animation-delay: calc(var(--start) + var(--cycle) * 0.2667); }
+.how-line.is-revealed ~ .how-steps .how-step:nth-child(3) .how-icon { animation-delay: calc(var(--start) + var(--cycle) * 0.5333); }
+.how-line.is-revealed ~ .how-steps .how-step:nth-child(4) .how-icon { animation-delay: calc(var(--start) + var(--cycle) * 0.8); }
+
+@keyframes how-node {
+  0% {
+    border-color: rgba(34, 211, 238, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 0 rgba(34, 211, 238, 0.55), 0 0 24px rgba(34, 211, 238, 0.5);
+  }
+  14% {
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 14px rgba(34, 211, 238, 0), 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 0 0 14px rgba(34, 211, 238, 0), 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
 }
 
 .how-step {
@@ -116,17 +179,30 @@
   .how-steps {
     grid-template-columns: 1fr;
     gap: 1.75rem;
-    max-width: 26rem;
   }
 
-  .how-steps::before {
+  .how-track { max-width: 26rem; }
+
+  .how-line {
     top: 32px;
-    bottom: 32px;
+    bottom: var(--line-bottom, 32px);
     left: 31px;
     right: auto;
     height: auto;
     border-top: 0;
     border-left: 2px dashed rgba(255, 255, 255, 0.22);
+    transform-origin: center top;
+  }
+
+  .how-line::after {
+    top: 0;
+    left: -6px;
+    margin-left: 0;
+    margin-top: -5px;
+  }
+
+  .how-line.is-revealed::after {
+    animation-name: how-packet-v;
   }
 
   .how-step {
@@ -144,4 +220,17 @@
 
   .how-step-title { margin-top: 0.6rem; }
   .how-step-text { max-width: none; }
+}
+
+@keyframes how-packet-v {
+  0%   { top: 0;    opacity: 0; }
+  4%   {            opacity: 1; }
+  76%  {            opacity: 1; }
+  80%  { top: 100%; opacity: 0; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .how-line.is-revealed::after,
+  .how-line.is-revealed ~ .how-steps .how-icon { animation: none; }
 }
