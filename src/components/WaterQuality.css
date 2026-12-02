@@ -88,22 +88,25 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.75rem 0 1.75rem 1.75rem;
-  border-radius: 16px;
+  padding: 2.25rem 0 2.25rem 2.25rem;
+  border-radius: 22px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: var(--indigo-card);
   overflow: hidden;
   transition: transform 0.3s ease;
 }
 
-/* Medido: borda direita em degradê amarelo → ciano, que some ao longo das
-   bordas de cima e de baixo (camada de cima cobre o degradê à esquerda). */
+/* Medido (desenho da Maryana): contorno fino claro e, à direita, uma faixa
+   grossa em degradê amarelo → ciano, como uma placa colorida atrás do card.
+   A camada clara cobre o degradê em todo o contorno, menos nos 6px da
+   direita. */
 .param-monitored {
+  --edge: 6px;
   border: 1px solid transparent;
-  border-right-width: 3px;
+  border-right-width: var(--edge);
   background:
     linear-gradient(var(--indigo-card), var(--indigo-card)) padding-box,
-    linear-gradient(to right, rgba(255, 255, 255, 0.08) 55%, transparent 90%) border-box,
+    linear-gradient(to right, #6f6a8a calc(100% - var(--edge)), transparent calc(100% - var(--edge))) border-box,
     linear-gradient(to bottom, var(--mono-yellow), var(--mono-cyan)) border-box;
 }
 
@@ -114,13 +117,13 @@
 .param-header {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .param-icon {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   flex-shrink: 0;
   border-radius: 50%;
   display: flex;
@@ -128,8 +131,8 @@
   justify-content: center;
 }
 .param-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
 }
 
 .param-monitored .param-icon {
@@ -141,9 +144,9 @@
 .status-badge {
   flex: 1;
   min-width: 0;
-  padding: 0.6rem 0.75rem;
+  padding: 0.85rem 0.75rem;
   border-radius: 99px 0 0 99px;
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   text-align: center;
   white-space: nowrap;
@@ -158,13 +161,13 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding-right: 1.75rem;
+  padding-right: 2.25rem;
 }
 
 .param-title {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.2rem;
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: #fff;
 }
@@ -172,24 +175,28 @@
 .param-range {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
 }
 
+/* Rótulo e descrição levemente recuados em relação ao título. */
 .param-range-label {
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.7);
+  padding-left: 0.4rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
 }
 
+/* Valor alinhado à direita, como no desenho. */
 .param-range-value {
-  font-size: 1.6rem;
+  font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
   color: var(--mono-cyan);
-  text-align: center;
+  text-align: right;
 }
 
 .param-desc {
+  padding-left: 0.4rem;
   margin-top: auto;
   font-size: 0.75rem;
   line-height: 1.6;

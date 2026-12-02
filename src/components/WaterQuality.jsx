@@ -65,7 +65,7 @@ const WaterQuality = () => {
           <div key={param.id} className="parameter-card param-monitored" data-reveal style={{ '--reveal-i': i }}>
             <div className="param-header">
               <div className="param-icon" aria-hidden="true">{param.icon}</div>
-              <span className="status-badge badge-monitored">Monitorado pela bóia</span>
+              <span className="status-badge badge-monitored">Monitorado pela Bóia</span>
             </div>
 
             <div className="param-body">
