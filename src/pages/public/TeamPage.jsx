@@ -1,12 +1,13 @@
 import React, { useEffect } from 'react';
-import { Linkedin, Github, Mail, Network, Palette, Cpu, CircuitBoard, FileText } from 'lucide-react';
+import { Linkedin, Github, Instagram, Mail, Network, Palette, Cpu, CircuitBoard, FileText } from 'lucide-react';
 import './TeamPage.css';
 
 // Redes de cada membro. Chave ausente/vazia = botão não aparece (nada de
-// link morto). linkedin/github: URL completa; email: só o endereço.
+// link morto). linkedin/github/instagram: URL completa; email: só o endereço.
 const SOCIAL_LINKS = [
   { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin, href: v => v },
   { key: 'github',   label: 'GitHub',   Icon: Github,   href: v => v },
+  { key: 'instagram', label: 'Instagram', Icon: Instagram, href: v => v },
   { key: 'email',    label: 'E-mail',   Icon: Mail,     href: v => `mailto:${v}` },
 ];
 
@@ -26,7 +27,7 @@ const TeamPage = () => {
       width: 480, height: 454,
       tag: 'Coordenação',
       Icon: Network,
-      socials: { linkedin: 'https://www.linkedin.com/in/arthurjhonathas', github: 'https://github.com/arthjhon', email: '' }
+      socials: { linkedin: 'https://www.linkedin.com/in/arthurjhonathas', github: 'https://github.com/arthjhon', instagram: 'https://www.instagram.com/arthjhon_/', email: '' }
     },
     {
       name: 'Maryana Silva',
@@ -36,7 +37,7 @@ const TeamPage = () => {
       width: 480, height: 480,
       tag: 'Front-end',
       Icon: Palette,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
     },
     {
       name: 'Maycon Vinicius',
@@ -46,7 +47,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Firmware',
       Icon: Cpu,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: 'https://github.com/Maycon-Fidelis', instagram: '', email: '' }
     },
     {
       name: 'Anwar Quirino',
@@ -56,7 +57,7 @@ const TeamPage = () => {
       width: 480, height: 480,
       tag: 'Firmware',
       Icon: Cpu,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: 'https://github.com/anwarquirino', instagram: 'https://www.instagram.com/anwarquirino/', email: '' }
     },
     {
       name: 'Luiz Henrique',
@@ -66,7 +67,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Hardware',
       Icon: CircuitBoard,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: 'https://github.com/RicoCarnauba', instagram: 'https://www.instagram.com/_ricomnd/', email: '' }
     },
     {
       name: 'Pedro Henrique',
@@ -76,7 +77,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Hardware',
       Icon: CircuitBoard,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: '', instagram: 'https://www.instagram.com/pedrohcirilo_/', email: '' }
     },
     {
       name: 'Marcos Paulo',
@@ -86,7 +87,7 @@ const TeamPage = () => {
       width: 400, height: 400,
       tag: 'Documentação',
       Icon: FileText,
-      socials: { linkedin: '', github: '', email: '' }
+      socials: { linkedin: '', github: 'https://github.com/Marcos97-ops', instagram: 'https://www.instagram.com/_marcospaulomp_/', email: '' }
     },
   ];
 
