@@ -7,10 +7,8 @@ import './App.css';
 const PublicLayout = lazy(() => import('./pages/public/PublicLayout'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const TeamPage = lazy(() => import('./pages/public/TeamPage'));
-const SupportersPage = lazy(() => import('./pages/public/SupportersPage'));
 const SupportUsPage = lazy(() => import('./pages/public/SupportUsPage'));
 const MonitoringPage = lazy(() => import('./pages/public/MonitoringPage'));
-const EvolucaoPage = lazy(() => import('./pages/public/EvolucaoPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 
 const AdminProviders = lazy(() => import('./components/AdminProviders'));
@@ -58,9 +56,11 @@ function App() {
           <Route path="/" element={lazyElement(LandingPage)} />
           <Route path="/monitoramento" element={lazyElement(MonitoringPage)} />
           <Route path="/equipe" element={lazyElement(TeamPage)} />
-          <Route path="/apoiadores" element={lazyElement(SupportersPage)} />
           <Route path="/apoie" element={lazyElement(SupportUsPage)} />
-          <Route path="/evolucao" element={lazyElement(EvolucaoPage)} />
+          {/* /apoiadores e /evolucao fora do ar temporariamente (2026-12-02):
+              SupportersPage e EvolucaoPage continuam no repositório; para voltar,
+              restaurar o lazy import, a rota e os links em PublicNavbar e Footer.
+              Endereço antigo cai no catch-all e vai para a home. */}
         </Route>
 
         {/* Auth and Admin Routes */}

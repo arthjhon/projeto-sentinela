@@ -41,20 +41,9 @@ const SupportersPage = () => {
           </div>
         </div>
 
-        {/* Teranex — parceiro tecnológico */}
-        <div className="supporter-card glass animate-fade-in" style={{ animationDelay: '0.15s' }}>
-          <div className="supporter-logo-wrapper teranex-logo">
-            <img src="/teranex.svg" alt="Logotipo da Teranex" className="supporter-logo" />
-          </div>
-          <div className="supporter-info">
-            <h2>TeraNex Tecnologia</h2>
-            <p>Parceira tecnológica no fornecimento de infraestrutura, soluções de conectividade e suporte ao desenvolvimento de hardware embarcado para as bóias de monitoramento.</p>
-          </div>
-        </div>
-
         {/* KodeLab UMJ — laboratório de desenvolvimento */}
         {SHOW_KODELAB && (
-          <div className="supporter-card glass animate-fade-in" style={{ animationDelay: '0.3s' }}>
+          <div className="supporter-card glass animate-fade-in" style={{ animationDelay: '0.15s' }}>
             <div className="supporter-logo-wrapper kodelab-logo-wrap">
               <img src="/kodelab-white.png" alt="Ícone do KodeLab UMJ" className="kodelab-icon-img" />
               <img src="/kodelab-text-white.png" alt="Nome do KodeLab UMJ" className="kodelab-text-img" />

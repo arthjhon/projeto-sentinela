@@ -187,7 +187,7 @@ const SupportUsPage = () => {
                 <TrendingUp size={18} />
               </div>
               <div>
-                <strong>Logo na página de Apoiadores</strong>
+                <strong>Logo no site do projeto</strong>
                 <p>Visibilidade permanente na plataforma pública do projeto.</p>
               </div>
             </li>

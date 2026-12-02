@@ -24,8 +24,6 @@ const Footer = () => {
             <li><Link to="/">Início</Link></li>
             <li><Link to="/monitoramento">Monitoramento</Link></li>
             <li><Link to="/equipe">Equipe</Link></li>
-            <li><Link to="/apoiadores">Apoiadores</Link></li>
-            <li><Link to="/evolucao">Evolução</Link></li>
             <li><Link to="/apoie">Apoie o Projeto</Link></li>
           </ul>
         </div>
@@ -57,7 +55,6 @@ const Footer = () => {
           <h5>Instituição</h5>
           <div className="footer-partners-row">
             <img src="/kodelab-white.png" alt="Kode.Lab" className="footer-partner-logo footer-partner-kodelab" />
-            <img src="/teranex.svg" alt="TeraNex" className="footer-partner-logo footer-partner-teranex" />
             <img src="/UMJ.svg" alt="UMJ" className="footer-partner-logo footer-partner-umj" />
           </div>
         </div>
