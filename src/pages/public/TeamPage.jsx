@@ -103,18 +103,17 @@ const TeamPage = () => {
       <div className="team-grid mt-5">
         {teamMembers.map((member, index) => (
           <div key={member.name} className="team-card glass animate-fade-in" style={{ animationDelay: `${index * 0.15}s` }}>
-            <div className="card-top-accent"></div>
             <div className="member-avatar">
               <img src={member.image} alt={member.name} width={member.width} height={member.height} loading="lazy" decoding="async" />
             </div>
             
             <span className="member-tag">{member.tag}</span>
             <h2 className="member-name">{member.name}</h2>
-            <p className="member-role text-primary mb-3">
+            <p className="member-role mb-3">
               <member.Icon size={16} aria-hidden="true" />
               <span>{member.role}</span>
             </p>
-            <p className="member-bio text-muted">{member.bio}</p>
+            <p className="member-bio">{member.bio}</p>
             
             <div className="member-socials">
               {SOCIAL_LINKS.filter(s => member.socials?.[s.key]).map(s => {
