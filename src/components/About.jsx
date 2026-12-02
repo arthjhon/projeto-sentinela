@@ -5,47 +5,51 @@ import './About.css';
 const About = () => {
   return (
     <section id="about" className="about-section section-container">
-      <div className="section-header">
-        <h2 className="section-title">O Coração de Alagoas</h2>
-        <p className="section-subtitle">
+      <div className="section-header about-header">
+        <h2 className="about-title">O coração de Alagoas</h2>
+        <p className="about-subtitle">
           Entenda a importância vital do complexo estuarino-lagunar Mundaú-Manguaba.
         </p>
       </div>
 
       <div className="about-grid">
-        <div className="about-card glass animate-fade-in">
-          <div className="card-icon-wrapper">
-            <Info className="card-icon" />
+        <div className="about-card animate-fade-in">
+          <div className="about-card-head">
+            <div className="card-icon-wrapper" aria-hidden="true">
+              <Info className="card-icon" />
+            </div>
+            <h3>Nossa Missão</h3>
           </div>
-          <h3>Nossa Missão</h3>
           <p>
             O Projeto Sentinela dedica-se a monitorar, analisar e relatar a qualidade da água das lagoas Mundaú e Manguaba, protegendo o ecossistema e assegurando o sustento de milhares de famílias que dependem da pesca e da cata do sururu.
           </p>
         </div>
 
-        <div className="about-card glass animate-fade-in delay-100">
-          <div className="card-icon-wrapper map-icon">
-            <Map className="card-icon" />
+        <div className="about-card animate-fade-in delay-100">
+          <div className="about-card-head">
+            <div className="card-icon-wrapper" aria-hidden="true">
+              <Map className="card-icon" />
+            </div>
+            <h3>O Complexo Estuarino</h3>
           </div>
-          <h3>O Complexo Estuarino</h3>
           <p>
             Localizado no litoral de Alagoas, este ecossistema abriga uma biodiversidade única. A interação entre as águas doces dos rios e a água salgada do oceano cria o habitat perfeito para o desenvolvimento do sururu (Mytella charruana).
           </p>
         </div>
       </div>
 
-      <div className="about-stats glass">
-        <div className="stat-item">
-          <span className="stat-value">P&D</span>
-          <span className="stat-label">Fase Atual</span>
-        </div>
+      <div className="about-stats">
         <div className="stat-item">
           <span className="stat-value">1</span>
-          <span className="stat-label">Bóia Protótipo</span>
+          <span className="stat-label">Bóia protótipo</span>
+        </div>
+        <div className="stat-item">
+          <span className="stat-value">P&amp;D</span>
+          <span className="stat-label">Fase atual</span>
         </div>
         <div className="stat-item">
           <span className="stat-value">5</span>
-          <span className="stat-label">Parâmetros Planejados</span>
+          <span className="stat-label">Parâmetros planejados</span>
         </div>
       </div>
     </section>
