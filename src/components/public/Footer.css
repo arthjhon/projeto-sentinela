@@ -20,7 +20,7 @@
 /* ── Top row ─────────────────────────────── */
 .footer-top {
   display: grid;
-  grid-template-columns: 1.3fr 0.9fr 1fr 1fr;
+  grid-template-columns: 1.3fr 0.9fr 1fr;
   gap: 2.5rem;
   max-width: 1100px;
   margin: 0 auto;
@@ -84,46 +84,6 @@
   gap: 0.5rem;
 }
 
-/* Credit column */
-.footer-credit-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.footer-credit-col h5 {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.25rem;
-  font-weight: 600;
-}
-
-.footer-partners-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
-}
-
-.footer-partner-logo {
-  height: 32px;
-  width: auto;
-  max-width: 72px;
-  object-fit: contain;
-  opacity: 0.8;
-  transition: opacity 0.2s;
-}
-
-.footer-partner-logo:hover {
-  opacity: 1;
-}
-
-.footer-partner-umj {
-  border-radius: 4px;
-}
-
 /* ── Bottom bar ──────────────────────────── */
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -157,8 +117,7 @@
     gap: 2rem;
   }
 
-  .footer-brand,
-  .footer-credit-col {
+  .footer-brand {
     grid-column: 1 / -1;
   }
 
@@ -173,8 +132,7 @@
     padding: 2rem 1.25rem 1.5rem;
   }
 
-  .footer-brand,
-  .footer-credit-col {
+  .footer-brand {
     grid-column: unset;
   }
 

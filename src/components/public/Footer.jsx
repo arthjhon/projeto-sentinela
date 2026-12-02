@@ -49,15 +49,6 @@ const Footer = () => {
             </li>
           </ul>
         </div>
-
-        {/* Instituição */}
-        <div className="footer-credit-col">
-          <h5>Instituição</h5>
-          <div className="footer-partners-row">
-            <img src="/kodelab-white.png" alt="Kode.Lab" className="footer-partner-logo footer-partner-kodelab" />
-            <img src="/UMJ.svg" alt="UMJ" className="footer-partner-logo footer-partner-umj" />
-          </div>
-        </div>
       </div>
 
       <div className="footer-bottom">
