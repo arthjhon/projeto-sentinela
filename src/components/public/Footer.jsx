@@ -1,13 +1,14 @@
 import React from 'react';
 import { Mail, Instagram, Github } from 'lucide-react';
+import { CONTACT_EMAIL, INSTAGRAM, GITHUB_URL } from '../../config/contact';
 import './Footer.css';
 
 // Rodapé do protótipo de dez/2026: faixa de apoio e contato em cima; descrição,
 // escudo e direitos embaixo. Navegação fica só no menu do topo.
 const CONTATOS = [
-  { label: 'E-mail: contato@projetosentinela.com.br', href: 'mailto:contato@projetosentinela.com.br', Icon: Mail },
-  { label: 'Instagram: @proj.sentinela', href: 'https://instagram.com/proj.sentinela', Icon: Instagram, external: true },
-  { label: 'GitHub do Projeto Sentinela', href: 'https://github.com/arthjhon/projeto-sentinela', Icon: Github, external: true },
+  ...(CONTACT_EMAIL ? [{ label: `E-mail: ${CONTACT_EMAIL}`, href: `mailto:${CONTACT_EMAIL}`, Icon: Mail }] : []),
+  { label: `Instagram: ${INSTAGRAM.handle}`, href: INSTAGRAM.url, Icon: Instagram, external: true },
+  { label: 'GitHub do Projeto Sentinela', href: GITHUB_URL, Icon: Github, external: true },
 ];
 
 const Footer = () => {

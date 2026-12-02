@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Mail, TrendingUp, Cpu, Cloud, Wrench, Copy, CheckCircle2, Waves, Wifi, Building2, ArrowRight } from 'lucide-react';
+import { Heart, Mail, Instagram, TrendingUp, Cpu, Cloud, Wrench, Wifi, Building2, ArrowRight, Handshake, FlaskConical, Users, Megaphone } from 'lucide-react';
+import { CONTACT_EMAIL, INSTAGRAM } from '../../config/contact';
 import { getSetting, FUNDING_GOAL_KEY } from '../../services/settings';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import './SupportUsPage.css';
 
 const IMPACT_STATS = [
@@ -9,6 +11,11 @@ const IMPACT_STATS = [
   { value: '1',    label: 'Bóia Protótipo' },
   { value: '5',    label: 'Parâmetros Planejados' },
 ];
+
+// Sem canal oficial de doação (conta da empresa), a barra de meta não aparece,
+// mesmo com meta configurada no painel: "R$ 0 de R$ 80.000" ao lado do aviso
+// "ainda não recebemos doações" se contradiz. Ligar junto com o canal.
+const DOACOES_ABERTAS = false;
 
 const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
@@ -40,15 +47,17 @@ const FUNDING_ITEMS = [
 ];
 
 const SupportUsPage = () => {
-  const [copied, setCopied] = useState(false);
-  const pixKey = 'apoio@projetosentinela.com.br';
-
+  usePageMeta(
+    'Apoie — Projeto Sentinela',
+    'Como empresas, laboratórios, comunidades e órgãos públicos podem apoiar o monitoramento das lagoas Mundaú e Manguaba.',
+  );
   // 5.3 — dias monitorados (sempre dado real do Influx)
   const { dias } = useDiasMonitorados();
 
   // 5.4 — meta de financiamento, configurada no painel admin
   const [funding, setFunding] = useState(null);
   useEffect(() => {
+    if (!DOACOES_ABERTAS) return undefined;
     let ativo = true;
     (async () => {
       try {
@@ -75,12 +84,6 @@ const SupportUsPage = () => {
     },
   ];
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(pixKey);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
-  };
-
   return (
     <div className="support-page">
 
@@ -91,8 +94,8 @@ const SupportUsPage = () => {
         </div>
         <h1 className="gradient-text">Apoie a Proteção das Lagoas</h1>
         <p className="support-subtitle">
-          O Projeto Sentinela é mantido por pesquisadores acadêmicos com recursos limitados.
-          Cada contribuição é convertida diretamente em mais sensores, conectividade e presença nas lagoas Mundaú e Manguaba.
+          O Projeto Sentinela é feito por estudantes da UMJ, com apoio do Programa Centelha 3 Alagoas.
+          Parcerias com empresas, instituições e comunidades do estuário ajudam a levar mais sensores e mais presença às lagoas Mundaú e Manguaba.
         </p>
 
         <div className="impact-stats">
@@ -104,8 +107,8 @@ const SupportUsPage = () => {
           ))}
         </div>
 
-        {/* 5.4 — barra de meta; só aparece quando o admin definiu uma meta > 0 */}
-        {funding?.meta > 0 && (
+        {/* 5.4 — barra de meta: com doações abertas e meta > 0 definida no painel */}
+        {DOACOES_ABERTAS && funding?.meta > 0 && (
           <div className="funding-goal glass">
             <div className="funding-goal-head">
               <span className="funding-goal-raised">{brl(funding.arrecadado)}</span>
@@ -140,36 +143,48 @@ const SupportUsPage = () => {
       {/* ── Formas de apoiar ─────────────────── */}
       <div className="support-ways">
 
-        {/* PIX */}
+        {/* Colaboração (sem doação em dinheiro até existir conta oficial do projeto) */}
         <div className="support-panel glass animate-fade-in">
-          <div className="panel-badge pix-badge">Contribuição Direta</div>
-          <Waves size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
-          <h2>Doação via PIX</h2>
+          <div className="panel-badge collab-badge">Colaboração</div>
+          <Handshake size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
+          <h2>Colabore com o projeto</h2>
           <p className="panel-desc">
-            Ajude a custear sensores, chips de dados e manutenções mecânicas nas bóias.
-            Qualquer valor faz diferença.
+            Quem conhece as lagoas, faz análises de água ou trabalha com dados ambientais pode ajudar a bóia a medir melhor.
           </p>
 
-          <div className="pix-qr-placeholder">
-            <div className="qr-corners">
-              <span className="qr-corner tl" /><span className="qr-corner tr" />
-              <span className="qr-corner bl" /><span className="qr-corner br" />
-            </div>
-            <div className="qr-inner">
-              <Waves size={48} color="rgba(0,240,255,0.25)" />
-              <span>QR Code em breve</span>
-            </div>
-          </div>
+          <ul className="benefits-list">
+            <li>
+              <div className="benefit-icon" style={{ color: 'var(--primary)', background: 'rgba(0,240,255,0.1)' }}>
+                <FlaskConical size={18} />
+              </div>
+              <div>
+                <strong>Laboratórios e universidades</strong>
+                <p>Análises de referência para calibrar os sensores e validar as leituras da bóia.</p>
+              </div>
+            </li>
+            <li>
+              <div className="benefit-icon" style={{ color: 'var(--success)', background: 'rgba(16,185,129,0.1)' }}>
+                <Users size={18} />
+              </div>
+              <div>
+                <strong>Comunidades e órgãos públicos</strong>
+                <p>Conhecimento do território, pontos de instalação e uso dos dados no dia a dia do estuário.</p>
+              </div>
+            </li>
+            <li>
+              <div className="benefit-icon" style={{ color: 'var(--warning)', background: 'rgba(245,158,11,0.1)' }}>
+                <Megaphone size={18} />
+              </div>
+              <div>
+                <strong>Divulgação</strong>
+                <p>Seguir e compartilhar o projeto faz os dados chegarem a mais gente.</p>
+              </div>
+            </li>
+          </ul>
 
-          <div className="copy-pix-box">
-            <span className="pix-key-text">{pixKey}</span>
-            <button className="btn-copy" onClick={handleCopy} title="Copiar chave PIX">
-              {copied
-                ? <CheckCircle2 size={17} color="var(--success)" />
-                : <Copy size={17} />}
-            </button>
-          </div>
-          {copied && <p className="copy-feedback">Chave copiada!</p>}
+          <p className="support-note">
+            O projeto ainda não recebe doações em dinheiro. Quando houver um canal oficial, ele será publicado aqui.
+          </p>
         </div>
 
         {/* Parceria */}
@@ -202,14 +217,19 @@ const SupportUsPage = () => {
             </li>
           </ul>
 
-          <a
-            href="mailto:contato@projetosentinela.com.br"
-            className="contact-cta"
-          >
-            <Mail size={16} />
-            contato@projetosentinela.com.br
-            <ArrowRight size={15} />
-          </a>
+          {CONTACT_EMAIL ? (
+            <a href={`mailto:${CONTACT_EMAIL}`} className="contact-cta">
+              <Mail size={16} aria-hidden="true" />
+              {CONTACT_EMAIL}
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          ) : (
+            <a href={INSTAGRAM.url} className="contact-cta" target="_blank" rel="noopener noreferrer">
+              <Instagram size={16} aria-hidden="true" />
+              Fale com a gente no Instagram
+              <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          )}
         </div>
 
       </div>
