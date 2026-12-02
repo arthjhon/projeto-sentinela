@@ -54,9 +54,15 @@ const PublicNavbar = () => {
         </div>
 
         {/* MOBILE TOGGLE */}
-        <div className="mobile-toggle mobile-only" onClick={toggleMenu}>
+        <button
+          type="button"
+          className="mobile-toggle mobile-only"
+          onClick={toggleMenu}
+          aria-label={isMobileOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={isMobileOpen}
+        >
           {isMobileOpen ? <X size={28} /> : <Menu size={28} />}
-        </div>
+        </button>
       </div>
 
       {/* MOBILE MENU PANEL */}
