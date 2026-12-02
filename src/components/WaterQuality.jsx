@@ -1,10 +1,12 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Thermometer, Beaker, CloudFog, Wind, Waves } from 'lucide-react';
 import './WaterQuality.css';
 
 // Seção explicativa: o que importa na saúde do estuário e por quê. Não mostra
 // leitura nem status — a telemetria real fica em /monitoramento. Faixas de
-// referência: CONAMA 357 (águas salobras). Visual do protótipo de dez/2026:
+// referência: pH, OD e salinidade da CONAMA 357 (águas salobras); temperatura
+// e turbidez são critério do projeto (fontes em /entenda). Visual do protótipo de dez/2026:
 // medido = ciano com borda degradê; planejado = amarelo com borda tracejada.
 const WaterQuality = () => {
   const monitored = [
@@ -100,7 +102,8 @@ const WaterQuality = () => {
       </div>
 
       <p className="param-source">
-        Faixas de referência: Resolução CONAMA 357/2005, águas salobras.
+        Faixas de referência: Resolução CONAMA 357/2005 e critérios do projeto.{' '}
+        <Link to="/entenda">Veja de onde vem cada uma →</Link>
       </p>
     </section>
   );

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, LogIn, Users, HandHeart, Rocket, Activity } from 'lucide-react';
+import { Menu, X, LogIn, Users, HandHeart, Rocket, Activity, BookOpen } from 'lucide-react';
 import './PublicNavbar.css';
 
 // Menu público no estilo "liquid glass" do protótipo de dez/2026: transparente
@@ -9,6 +9,7 @@ import './PublicNavbar.css';
 const NAV_LINKS = [
   { name: 'O Projeto', path: '/', Icon: Rocket },
   { name: 'Monitoramento', path: '/monitoramento', Icon: Activity },
+  { name: 'Entenda os dados', path: '/entenda', Icon: BookOpen },
   { name: 'A Equipe', path: '/equipe', Icon: Users },
 ];
 

@@ -34,6 +34,11 @@
   top: 0;
   height: 115%;
   background: url('/login-background.jpg') 30% center / cover no-repeat;
+  /* WebP (113 KB contra 187 KB do JPEG); o JPEG fica para quem não suporta. */
+  background-image: image-set(
+    url('/login-background.webp') type('image/webp'),
+    url('/login-background.jpg') type('image/jpeg')
+  );
 }
 
 .hero-section::after {

@@ -201,3 +201,11 @@
 
 .text-right { text-align: right; }
 .w-100 { width: 100%; }
+
+/* Contêiner das páginas públicas (Equipe, Entenda os dados, 404). Global: antes
+   vivia em TeamPage.css e só carregava junto daquela página. */
+.public-page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}

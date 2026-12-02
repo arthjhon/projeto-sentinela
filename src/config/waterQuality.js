@@ -1,6 +1,9 @@
 import { Thermometer, Droplet, Activity } from 'lucide-react';
 
-// Faixas saudáveis (CONAMA 357 — águas estuarinas, ajustáveis aqui).
+// Faixas saudáveis, ajustáveis aqui. pH: CONAMA 357 Art. 21 (águas salobras
+// classe 1); a CONAMA não fixa número para temperatura nem para turbidez em
+// águas salobras: 22–30 °C é critério do projeto e 40/100 NTU vêm das águas
+// doces classes 1/2 (Arts. 14/15). Fontes explicadas em /entenda.
 // ideal: [min, max] verde. warning: limites amarelos. abs: extremos do eixo p/ score.
 export const WATER_PARAMS = [
   { key: 'temperatura', label: 'Temperatura', unit: '°C', decimals: 1, icon: Thermometer, color: '#ff7043',

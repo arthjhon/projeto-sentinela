@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Linkedin, Github, Instagram, Mail, Network, Palette, Cpu, CircuitBoard, FileText } from 'lucide-react';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import './TeamPage.css';
 
 // Redes de cada membro. Chave ausente/vazia = botão não aparece (nada de
@@ -12,11 +13,10 @@ const SOCIAL_LINKS = [
 ];
 
 const TeamPage = () => {
-  useEffect(() => {
-    const previous = document.title;
-    document.title = 'Equipe — Projeto Sentinela';
-    return () => { document.title = previous; };
-  }, []);
+  usePageMeta(
+    'Equipe — Projeto Sentinela',
+    'Quem faz o Sentinela: estudantes da UMJ que unem eletrônica, software e design para monitorar a água das lagoas Mundaú e Manguaba.',
+  );
 
   const teamMembers = [
     {

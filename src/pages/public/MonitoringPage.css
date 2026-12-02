@@ -41,6 +41,15 @@
   margin: 0;
 }
 
+.mon-guide-link {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  color: var(--mono-cyan, #22d3ee);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-shadow: none;
+}
+
 .live-badge {
   display: inline-flex;
   align-items: center;

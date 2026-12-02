@@ -1,0 +1,47 @@
+.not-found-public {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 60vh;
+  text-align: center;
+}
+
+.not-found-icon {
+  color: var(--mono-cyan);
+}
+
+.not-found-code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  color: var(--mono-yellow);
+}
+
+.not-found-public h1 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  color: #fff;
+}
+
+.not-found-text {
+  max-width: 34rem;
+  margin: 0 0 1rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.not-found-text code {
+  font-family: var(--font-mono);
+  color: #fff;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}

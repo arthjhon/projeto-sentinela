@@ -329,6 +329,12 @@
   color: rgba(255, 255, 255, 0.6);
   text-align: center;
 }
+.param-source a {
+  color: var(--mono-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-shadow: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .parameter-card { transition: none; }

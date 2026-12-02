@@ -19,6 +19,9 @@
   background:
     linear-gradient(120deg, rgba(4, 10, 24, 0.35) 0%, rgba(4, 10, 24, 0.15) 45%, rgba(4, 10, 24, 0.55) 100%),
     url('/login-background.jpg') center center / cover no-repeat;
+  background-image:
+    linear-gradient(120deg, rgba(4, 10, 24, 0.35) 0%, rgba(4, 10, 24, 0.15) 45%, rgba(4, 10, 24, 0.55) 100%),
+    image-set(url('/login-background.webp') type('image/webp'), url('/login-background.jpg') type('image/jpeg'));
 }
 
 .login-card {

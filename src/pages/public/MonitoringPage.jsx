@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Wifi, WifiOff, Thermometer, Droplet, Activity, MapPin, Share2 } from 'lucide-react';
 import { useMqtt } from '../../hooks/useMqtt';
 import { useBuoyRegistry } from '../../hooks/useBuoyRegistry';
@@ -15,6 +16,7 @@ import InteractiveChart from '../../components/monitoring/InteractiveChart';
 import DeviceHealth from '../../components/monitoring/DeviceHealth';
 import MinMaxAvgBars from '../../components/monitoring/MinMaxAvgBars';
 import Histogram from '../../components/monitoring/Histogram';
+import { usePageMeta } from '../../hooks/usePageMeta';
 import './MonitoringPage.css';
 
 const ICONS = { temperatura: Thermometer, ph: Droplet, turbidez: Activity };
@@ -26,6 +28,10 @@ const MAX_HISTORY = 120;
 const TOPIC_SUFFIXES = ['sensores', 'status', 'availability'];
 
 const MonitoringPage = () => {
+  usePageMeta(
+    'Monitoramento — Projeto Sentinela',
+    'Leituras ao vivo de temperatura, pH e turbidez da bóia do Projeto Sentinela nas lagoas de Alagoas.',
+  );
   const [history, setHistory] = useState([]);
   const [paused, setPaused] = useState(false);
   const [mockEnabled] = useMockMode();
@@ -167,6 +173,7 @@ const MonitoringPage = () => {
           </div>
           <h1 className="mon-title">Monitoramento Estuarino</h1>
           <p className="mon-subtitle">{subtitle}</p>
+          <Link to="/entenda" className="mon-guide-link">Como ler estes dados →</Link>
         </div>
         <div className="mon-header-actions">
           <div className={`mqtt-status ${connected ? 'connected' : 'disconnected'}`}>

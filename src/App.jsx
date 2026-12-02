@@ -9,6 +9,8 @@ const LandingPage = lazy(() => import('./pages/LandingPage'));
 const TeamPage = lazy(() => import('./pages/public/TeamPage'));
 const SupportUsPage = lazy(() => import('./pages/public/SupportUsPage'));
 const MonitoringPage = lazy(() => import('./pages/public/MonitoringPage'));
+const DataGuidePage = lazy(() => import('./pages/public/DataGuidePage'));
+const PublicNotFoundPage = lazy(() => import('./pages/public/PublicNotFoundPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 
 const AdminProviders = lazy(() => import('./components/AdminProviders'));
@@ -56,11 +58,16 @@ function App() {
           <Route path="/" element={lazyElement(LandingPage)} />
           <Route path="/monitoramento" element={lazyElement(MonitoringPage)} />
           <Route path="/equipe" element={lazyElement(TeamPage)} />
+          <Route path="/entenda" element={lazyElement(DataGuidePage)} />
           <Route path="/apoie" element={lazyElement(SupportUsPage)} />
           {/* /apoiadores e /evolucao fora do ar temporariamente (2026-12-02):
               SupportersPage e EvolucaoPage continuam no repositório; para voltar,
               restaurar o lazy import, a rota e os links em PublicNavbar e Footer.
-              Endereço antigo cai no catch-all e vai para a home. */}
+              Enquanto isso, os endereços antigos levam para a home. */}
+          <Route path="/apoiadores" element={<Navigate to="/" replace />} />
+          <Route path="/evolucao" element={<Navigate to="/" replace />} />
+          {/* Endereço público desconhecido: 404 com links de volta */}
+          <Route path="*" element={lazyElement(PublicNotFoundPage)} />
         </Route>
 
         {/* Auth and Admin Routes */}
@@ -103,8 +110,6 @@ function App() {
           </Route>
         </Route>
 
-        {/* Fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );

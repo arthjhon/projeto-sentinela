@@ -1,0 +1,326 @@
+/* "Entenda os dados" — mesma linguagem da home de dez/2026: fonte mono nos
+   títulos, cards índigo, ciano/amarelo como destaque. Tokens em src/index.css. */
+.guide-page {
+  max-width: 1040px;
+}
+
+.guide-header {
+  margin-bottom: 3rem;
+}
+.guide-header .subtitle {
+  max-width: 640px;
+}
+
+.guide-section {
+  margin-bottom: 3.5rem;
+}
+
+.guide-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+.guide-title-left {
+  justify-content: flex-start;
+  text-align: left;
+}
+.guide-title svg {
+  color: var(--mono-yellow);
+  flex-shrink: 0;
+}
+
+.guide-subtitle {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.guide-lead {
+  max-width: 680px;
+  margin: -0.5rem auto 1.75rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Etapas ─────────────────────────────────── */
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  background: var(--indigo-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guide-step-icon,
+.guide-param-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--mono-cyan);
+  color: var(--indigo);
+}
+
+.guide-step h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: #fff;
+}
+.guide-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Parâmetros ─────────────────────────────── */
+.guide-params {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+.guide-param {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: var(--indigo-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 3px solid var(--mono-cyan);
+}
+
+.guide-param-planned {
+  background: color-mix(in srgb, var(--indigo-card) 70%, var(--indigo));
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+}
+.guide-param-planned .guide-param-icon {
+  background: #1b2547;
+  color: var(--mono-yellow);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.guide-param-head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+.guide-param-head h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: #fff;
+}
+
+.guide-planned-badge {
+  margin-left: auto;
+  padding: 0.15rem 0.6rem;
+  border-radius: 99px;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.guide-param-oque {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.guide-levels {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.2);
+}
+.guide-levels > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.guide-levels dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Selos: cor + texto (nunca só cor). Tons claros para contraste no índigo. */
+.lvl {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.lvl-good { color: #4ade80; }
+.lvl-warn { color: #facc15; }
+.lvl-crit { color: #f87171; }
+
+.guide-ref {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--mono-yellow);
+}
+.guide-ref span {
+  margin-right: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.guide-source {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.7);
+}
+.guide-source strong {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ── Limitações ─────────────────────────────── */
+.guide-limits {
+  padding: 1.75rem 2rem;
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  background: rgba(250, 204, 21, 0.05);
+}
+.guide-limits .guide-title {
+  margin-bottom: 1rem;
+}
+.guide-limits ul {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.guide-limits li {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+.guide-limits li::marker {
+  color: var(--mono-yellow);
+}
+
+/* ── Perguntas frequentes ───────────────────── */
+.guide-faq {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.guide-faq-item {
+  border-radius: 12px;
+  background: var(--indigo-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.guide-faq-item[open] {
+  border-color: rgba(34, 211, 238, 0.45);
+}
+
+.guide-faq-item summary {
+  position: relative;
+  display: block;
+  min-height: 44px;
+  padding: 1rem 3rem 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+  cursor: pointer;
+  list-style: none;
+}
+.guide-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+/* "+" que vira "−" ao abrir */
+.guide-faq-item summary::after {
+  content: '+';
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--mono-cyan);
+}
+.guide-faq-item[open] summary::after {
+  content: '−';
+}
+.guide-faq-item summary:focus-visible {
+  outline: 2px solid var(--mono-cyan);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+.guide-faq-answer {
+  padding: 0 1.25rem 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.82);
+}
+.guide-faq-answer a,
+.guide-refs a {
+  color: var(--mono-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-refs {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.guide-refs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+@media (max-width: 600px) {
+  .guide-limits {
+    padding: 1.4rem 1.25rem;
+  }
+}
