@@ -22,27 +22,27 @@ const TeamPage = () => {
     {
       name: 'Arthur Jhonathas',
       role: 'Coordenação, Infraestrutura & IoT',
-      bio: 'Coordena o projeto e responde pela infraestrutura: hospedagem e manutenção da plataforma web, do banco de dados no servidor próprio da UMJ e da comunicação MQTT das boias de monitoramento.',
+      bio: 'Coordena o projeto e cuida da plataforma web, do banco de dados e da comunicação MQTT das boias.',
       image: '/team/arthur-jhonathas.jpg',
       width: 480, height: 454,
-      tag: 'Coordenação',
+      tag: 'LIDERANÇA',
       Icon: Network,
       socials: { linkedin: 'https://www.linkedin.com/in/arthurjhonathas', github: 'https://github.com/arthjhon', instagram: 'https://www.instagram.com/arthjhon_/', email: '' }
     },
     {
       name: 'Maryana Silva',
-      role: 'Front-end, QA & Identidade Visual',
-      bio: 'Responsável pelo desenvolvimento das interfaces do site e do painel de monitoramento, pelos testes de qualidade (QA) e pela identidade visual do Projeto Sentinela.',
+      role: 'UI/UX, front-end e identidade visual',
+      bio: 'Desenha e desenvolve a interface da plataforma, testa o software e define a identidade visual do projeto.',
       image: '/team/maryana-silva.jpg',
       width: 480, height: 480,
-      tag: 'Front-end',
+      tag: 'DESIGN',
       Icon: Palette,
       socials: { linkedin: 'https://www.linkedin.com/in/maryanaraphaely6870/', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
     },
     {
       name: 'Maycon Vinicius',
       role: 'Desenvolvedor de Firmware',
-      bio: 'Responsável pela programação do microcontrolador ESP32 embarcado nas boias, incluindo leitura de sensores, transmissão de dados e atualizações OTA.',
+      bio: 'Programa o microcontrolador das boias: leitura dos sensores e envio dos dados.',
       image: '/team/maycon-fidelis.jpg',
       width: 400, height: 400,
       tag: 'Firmware',
@@ -52,7 +52,7 @@ const TeamPage = () => {
     {
       name: 'Anwar Quirino',
       role: 'Desenvolvedor de Firmware',
-      bio: 'Atua no desenvolvimento e testes do firmware embarcado no ESP32, garantindo a confiabilidade da coleta e envio dos dados dos sensores.',
+      bio: 'Depura e valida o firmware, incluindo testes em campo.',
       image: '/team/anwar-quirino.jpg',
       width: 480, height: 480,
       tag: 'Firmware',
@@ -61,8 +61,8 @@ const TeamPage = () => {
     },
     {
       name: 'Luiz Henrique',
-      role: 'Integração de Hardware & Sensores',
-      bio: 'Responsável pela montagem e integração dos sensores nas boias, garantindo a correta instalação dos componentes físicos do sistema de monitoramento.',
+      role: 'Eletrônica & Sensores',
+      bio: 'Projeta os circuitos e integra e calibra os sensores de qualidade da água.',
       image: '/team/luiz-henrique.jpg',
       width: 400, height: 400,
       tag: 'Hardware',
@@ -71,8 +71,8 @@ const TeamPage = () => {
     },
     {
       name: 'Pedro Henrique',
-      role: 'Montagem & Validação de Hardware',
-      bio: 'Atua na montagem dos sensores e na validação física dos componentes eletrônicos das boias de monitoramento estuarino.',
+      role: 'Montagem & Validação',
+      bio: 'Monta a eletrônica e valida o hardware em bancada antes da instalação.',
       image: '/team/pedro-henrique.jpg',
       width: 400, height: 400,
       tag: 'Hardware',
@@ -81,8 +81,8 @@ const TeamPage = () => {
     },
     {
       name: 'Marcos Paulo',
-      role: 'Analista de Documentação Técnica',
-      bio: 'Responsável pelo registro e organização de toda a documentação técnica do projeto, desde especificações de hardware até fluxos de software e relatórios acadêmicos.',
+      role: 'Documentação Técnica',
+      bio: 'Produz e organiza a documentação e os relatórios do projeto.',
       image: '/team/marcos-paulo.jpg',
       width: 400, height: 400,
       tag: 'Documentação',
@@ -94,9 +94,9 @@ const TeamPage = () => {
   return (
     <div className="public-page-container">
       <div className="team-header text-center mb-5">
-        <h1 className="gradient-text mb-3">Pesquisadores do Projeto</h1>
+        <h1 className="gradient-text mb-3">Quem faz o Sentinela</h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '700px' }}>
-          Formada por estudantes e pesquisadores da UMJ, nossa equipe combina hardware, software e sustentabilidade para criar soluções de alto impacto.
+          Estudantes da UMJ que unem eletrônica, software e design para monitorar a água das lagoas Mundaú e Manguaba.
         </p>
       </div>
 
