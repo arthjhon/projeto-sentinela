@@ -64,8 +64,12 @@
   gap: clamp(1.25rem, 3.5vw, 51px);
 }
 
-/* "Apoie a Causa": linha reta em degradê amarelo → ciano que pulsa de brilho,
-   com uma bolinha ciano percorrendo-a do início ao fim. */
+/* "Apoie a Causa": linha em degradê amarelo → ciano com um ponto de luz na
+   ponta, como no Figma. Movimento só com propósito (o menu é fixo e fica
+   sempre na visão periférica; animação contínua ali vira ruído e passa a ser
+   ignorada): a linha se desenha uma vez ao abrir a página, com o ponto
+   correndo na ponta, e repete o percurso quando o cursor ou o foco chegam.
+   Só transform/opacity/filter. */
 .nav-btn-apoie {
   position: relative;
   padding: 0.35rem 0 0.5rem;
@@ -75,79 +79,89 @@
   white-space: nowrap;
 }
 
-.nav-btn-apoie::before,
 .apoie-traco,
-.apoie-traco::before {
-  content: '';
+.apoie-traco::before,
+.apoie-traco::after {
   position: absolute;
   pointer-events: none;
 }
 
-/* Linha: o brilho pulsa no invólucro. */
 .apoie-traco {
   left: 0;
   right: 0;
   bottom: 0;
   height: 2px;
-  filter: drop-shadow(0 0 2px rgba(42, 216, 255, 0.5));
+  filter: drop-shadow(0 0 2px rgba(42, 216, 255, 0.45));
+  transition: filter 0.25s ease;
 }
 
+/* Linha */
 .apoie-traco::before {
+  content: '';
   inset: 0;
+  border-radius: 2px;
   background: linear-gradient(90deg, var(--yellow), var(--yellow) 35%, var(--cyan));
   background: linear-gradient(90deg in oklch, var(--yellow), var(--yellow) 35%, var(--cyan));
-  border-radius: 2px;
+  transform-origin: left center;
 }
 
-/* Bolinha discreta, como um ponto de luz: núcleo claro pequeno que se
-   espalha num halo ciano suave. */
-.nav-btn-apoie::before {
+/* Ponto de luz: camada da largura da linha com o ponto desenhado na ponta
+   direita; deslizar a camada (translateX) leva o ponto do início ao fim. */
+.apoie-traco::after {
+  content: '';
   left: 0;
-  bottom: -1px;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 35%, rgba(42, 216, 255, 0.9) 70%, rgba(42, 216, 255, 0));
-  box-shadow: 0 0 4px 1px rgba(42, 216, 255, 0.55), 0 0 10px 2px rgba(42, 216, 255, 0.22);
+  right: 0;
+  top: -2px;
+  height: 6px;
+  background: radial-gradient(circle at calc(100% - 3px) 50%,
+    #fff 0 1.2px, rgba(42, 216, 255, 0.95) 2.2px, rgba(42, 216, 255, 0) 3px);
+  filter: drop-shadow(0 0 3px rgba(42, 216, 255, 0.8));
 }
 
 .nav-btn-apoie:hover { color: #fff; }
 
+/* Cursor ou foco: a linha acende e o ponto refaz o percurso. */
+.nav-btn-apoie:hover .apoie-traco,
+.nav-btn-apoie:focus-visible .apoie-traco {
+  filter: drop-shadow(0 0 5px rgba(42, 216, 255, 0.85)) drop-shadow(0 0 3px rgba(245, 198, 16, 0.5)) brightness(1.25);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .apoie-traco { animation: apoieBrilho 2.4s ease-in-out infinite; }
-  .nav-btn-apoie::before { animation: apoiePercurso 3s ease-in-out infinite; }
+  /* Entrada, uma vez: a linha se desenha e o ponto acompanha a ponta. */
+  .apoie-traco::before { animation: apoieDesenha 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+  .apoie-traco::after { animation: apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+
+  /* Nome de animação diferente para recomeçar a cada hover/foco. */
+  .nav-btn-apoie:hover .apoie-traco::after,
+  .nav-btn-apoie:focus-visible .apoie-traco::after {
+    animation: apoiePontoHover 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 }
 
-/* Sem animação, a bolinha fica na ponta da linha, como no Figma. */
-@media (prefers-reduced-motion: reduce) {
-  .nav-btn-apoie::before { left: 100%; }
+@keyframes apoieDesenha {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-@keyframes apoieBrilho {
-  0%, 100% { filter: drop-shadow(0 0 1px rgba(42, 216, 255, 0.35)) brightness(1); }
-  50% { filter: drop-shadow(0 0 5px rgba(42, 216, 255, 0.9)) drop-shadow(0 0 3px rgba(245, 198, 16, 0.6)) brightness(1.35); }
+@keyframes apoiePonto {
+  from { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: none; opacity: 1; }
 }
 
-@keyframes apoiePercurso {
-  0% { left: 0; opacity: 0; }
-  15% { opacity: 0.9; }
-  80% { left: 100%; opacity: 0.9; }
-  100% { left: 100%; opacity: 0; }
+@keyframes apoiePontoHover {
+  from { transform: translateX(-100%); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
 }
 
-/* Ativo (na página Apoie): a linha fica acesa por inteiro, sem pulsar,
-   e a bolinha de luz para na ponta. */
+/* Ativo (na página Apoie): linha acesa, sem animação. */
 .nav-btn-apoie.is-active .apoie-traco {
-  animation: none;
   filter: drop-shadow(0 0 4px rgba(42, 216, 255, 0.8)) drop-shadow(0 0 3px rgba(245, 198, 16, 0.5)) brightness(1.3);
 }
 
-.nav-btn-apoie.is-active::before {
+.nav-btn-apoie.is-active .apoie-traco::before,
+.nav-btn-apoie.is-active .apoie-traco::after {
   animation: none;
-  left: 100%;
-  opacity: 1;
-  box-shadow: 0 0 6px 2px rgba(42, 216, 255, 0.7), 0 0 14px 3px rgba(42, 216, 255, 0.3);
 }
 
 /* Ícone de menu (20 × 18) que vira X; área de toque de 44 px.
