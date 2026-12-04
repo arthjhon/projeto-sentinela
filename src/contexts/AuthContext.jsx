@@ -256,4 +256,6 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+// O hook fica junto do provider de propósito (padrão do contexto).
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);
