@@ -1,7 +1,13 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { Mail, Instagram, Github } from 'lucide-react';
 import './Footer.css';
+
+// Rodapé do Figma (dez/2026): faixa de apoio e contato em cima; descrição,
+// escudo e direitos embaixo.
+const CONTATOS = [
+  { label: 'E-mail: contato@projetosentinela.com.br', href: 'mailto:contato@projetosentinela.com.br', icon: 'email', w: 47 },
+  { label: 'Instagram: @proj.sentinela', href: 'https://instagram.com/proj.sentinela', icon: 'instagram', w: 44, external: true },
+  { label: 'GitHub do Projeto Sentinela', href: 'https://github.com/arthjhon/projeto-sentinela', icon: 'github', w: 44, external: true },
+];
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -9,64 +15,49 @@ const Footer = () => {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        {/* Brand */}
-        <div className="footer-brand">
-          <img src="/sentinela-escudo.svg" alt="Projeto Sentinela" className="footer-logo" />
-          <p className="footer-tagline">
-            Monitoramento inteligente da qualidade da água para proteger os ecossistemas da lagoa Mundaú e Manguaba.
-          </p>
-        </div>
+        <div className="footer-top-inner">
+          {/* Faixa de apoio do Programa Centelha: arte fixa, sem recolorir nem recortar. */}
+          <div className="footer-apoio">
+            <h2 className="footer-heading">Apoio</h2>
+            <img
+              src="/home/apoio-centelha.jpg"
+              alt="Apoio: Programa Centelha 3 Alagoas · FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP, CNPq, CONFAP e Fundação CERTI"
+              width="633"
+              height="92"
+              loading="lazy"
+              className="footer-apoio-img"
+            />
+            <p className="footer-apoio-texto">Programa Centelha 3 Alagoas</p>
+          </div>
 
-        {/* Nav */}
-        <div className="footer-nav-group">
-          <h5>Navegação</h5>
-          <ul>
-            <li><Link to="/">Início</Link></li>
-            <li><Link to="/monitoramento">Monitoramento</Link></li>
-            <li><Link to="/equipe">Equipe</Link></li>
-            <li><Link to="/apoiadores">Apoiadores</Link></li>
-            <li><Link to="/evolucao">Evolução</Link></li>
-            <li><Link to="/apoie">Apoie o Projeto</Link></li>
-          </ul>
-        </div>
-
-        {/* Contato */}
-        <div className="footer-nav-group">
-          <h5>Contato</h5>
-          <ul className="footer-contact-list">
-            <li>
-              <a href="mailto:contato@projetosentinela.com.br">
-                <Mail size={16} /> contato@projetosentinela.com.br
-              </a>
-            </li>
-            <li>
-              <a href="https://instagram.com/proj.sentinela" target="_blank" rel="noopener noreferrer">
-                <Instagram size={16} /> @proj.sentinela
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/arthjhon/projeto-sentinela" target="_blank" rel="noopener noreferrer">
-                <Github size={16} /> GitHub
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        {/* Instituição */}
-        <div className="footer-credit-col">
-          <h5>Instituição</h5>
-          <div className="footer-partners-row">
-            <img src="/kodelab-white.png" alt="Kode.Lab" className="footer-partner-logo footer-partner-kodelab" />
-            <img src="/teranex.svg" alt="TeraNex" className="footer-partner-logo footer-partner-teranex" />
-            <img src="/UMJ.svg" alt="UMJ" className="footer-partner-logo footer-partner-umj" />
+          <div className="footer-contato">
+            <h2 className="footer-heading">Contato</h2>
+            <ul className="footer-contatos">
+              {CONTATOS.map(({ label, href, icon, w, external }) => (
+                <li key={icon}>
+                  <a
+                    href={href}
+                    aria-label={label}
+                    title={label}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <img src={`/home/contato/${icon}.svg`} alt="" width={w} height="40" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
       <div className="footer-bottom">
         <div className="footer-bottom-inner">
-          <span className="footer-copy">&copy; {year} Projeto Sentinela. Todos os direitos reservados.</span>
-          <span className="footer-lagoon">Protegendo a lagoa Mundaú e Manguaba.</span>
+          <p className="footer-tagline">
+            Monitoramento inteligente da qualidade da água para proteger os ecossistemas da lagoa Mundaú e Manguaba.
+          </p>
+          {/* Escudo da logo contrastada (mesmo recorte do Figma: só o escudo). */}
+          <img src="/sentinela-escudo-contraste.png" alt="Projeto Sentinela" className="footer-escudo" width="52" height="65" />
+          <p className="footer-copy">&copy; {year} Projeto Sentinela. Todos os direitos reservados.</p>
         </div>
       </div>
     </footer>

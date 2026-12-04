@@ -1,8 +1,10 @@
-import React, { useState, useEffect } from 'react';
-import { Heart, Mail, TrendingUp, Cpu, Cloud, Wrench, Copy, CheckCircle2, Waves, Wifi, Building2, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { Heart, Mail, TrendingUp, Cpu, Cloud, Wrench, Copy, CheckCircle2, AlertCircle, Waves, Wifi, Building2, ArrowRight } from 'lucide-react';
 import { getSetting, FUNDING_GOAL_KEY } from '../../services/settings';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
 import './SupportUsPage.css';
+import { Skeleton } from '../../components/Skeleton';
 
 const IMPACT_STATS = [
   { value: 'P&D',  label: 'Fase Atual' },
@@ -41,10 +43,14 @@ const FUNDING_ITEMS = [
 
 const SupportUsPage = () => {
   const [copied, setCopied] = useState(false);
+  // Toast de confirmação da cópia da chave PIX ({ tipo, texto, id }).
+  const [toast, setToast] = useState(null);
+  const toastTimer = useRef(null);
+  useEffect(() => () => clearTimeout(toastTimer.current), []);
   const pixKey = 'apoio@projetosentinela.com.br';
 
   // 5.3 — dias monitorados (sempre dado real do Influx)
-  const { dias } = useDiasMonitorados();
+  const { dias, carregando: carregandoDias } = useDiasMonitorados();
 
   // 5.4 — meta de financiamento, configurada no painel admin
   const [funding, setFunding] = useState(null);
@@ -70,26 +76,52 @@ const SupportUsPage = () => {
   const stats = [
     ...IMPACT_STATS,
     {
-      value: dias == null ? '—' : dias.toLocaleString('pt-BR'),
+      value: carregandoDias
+        ? <Skeleton className="skeleton-inline" w="2.4ch" h="0.9em" />
+        : dias == null ? '—' : dias.toLocaleString('pt-BR'),
       label: 'Dias Monitorados',
     },
   ];
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(pixKey);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+  const mostrarToast = (tipo, texto) => {
+    clearTimeout(toastTimer.current);
+    setToast({ tipo, texto, id: Date.now() });
+    toastTimer.current = setTimeout(() => setToast(null), 2500);
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(pixKey);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+      mostrarToast('sucesso', 'Chave PIX copiada!');
+    } catch {
+      mostrarToast('erro', 'Não foi possível copiar. Copie a chave manualmente.');
+    }
   };
 
   return (
     <div className="support-page">
+      {createPortal(
+        <div className="pix-toast-area" role="status" aria-live="polite">
+          {toast && (
+            <div key={toast.id} className={`pix-toast pix-toast-${toast.tipo}`}>
+              <span className="pix-toast-icone" aria-hidden="true">
+                {toast.tipo === 'sucesso' ? <CheckCircle2 size={20} /> : <AlertCircle size={20} />}
+              </span>
+              <span>{toast.texto}</span>
+            </div>
+          )}
+        </div>,
+        document.body
+      )}
 
       {/* ── Hero ─────────────────────────────── */}
-      <div className="support-hero text-center animate-fade-in">
+      <div className="support-hero page-hero text-center animate-fade-in">
         <div className="support-heart-wrap">
-          <Heart size={36} fill="rgba(239,68,68,0.25)" color="var(--danger)" />
+          <Heart size={36} fill="rgba(245,198,16,0.25)" color="var(--yellow)" />
         </div>
-        <h1 className="gradient-text">Apoie a Proteção das Lagoas</h1>
+        <h1 className="gradient-text page-title">Apoie a <span className="page-hl">Proteção</span> das Lagoas</h1>
         <p className="support-subtitle">
           O Projeto Sentinela é mantido por pesquisadores acadêmicos com recursos limitados.
           Cada contribuição é convertida diretamente em mais sensores, conectividade e presença nas lagoas Mundaú e Manguaba.
@@ -169,7 +201,6 @@ const SupportUsPage = () => {
                 : <Copy size={17} />}
             </button>
           </div>
-          {copied && <p className="copy-feedback">Chave copiada!</p>}
         </div>
 
         {/* Parceria */}

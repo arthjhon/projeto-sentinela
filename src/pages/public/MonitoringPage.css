@@ -203,7 +203,7 @@
 .metric-value {
   font-size: 2.4rem;
   font-weight: 700;
-  font-family: 'Outfit', monospace;
+  font-family: var(--font-mono);
   line-height: 1;
 }
 

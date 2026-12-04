@@ -1,108 +1,136 @@
+/* "O coração de Alagoas" — Figma dez/2026: faixa de 820px em degradê do
+   amarelo ao ciano (50%), cards de vidro claro com raio de 28px. */
 .about-section {
   position: relative;
-  z-index: 10;
+  margin-top: 70px;
+  padding: 84px 1.5rem 84px;
+  font-family: var(--font-mono);
+  background: linear-gradient(to bottom, var(--yellow) 0%, rgba(42, 216, 255, 0.5) 50%, rgba(42, 216, 255, 0.5) 100%);
+  background: linear-gradient(to bottom in oklch, var(--yellow) 0%, rgba(42, 216, 255, 0.5) 50%, rgba(42, 216, 255, 0.5) 100%);
+  scroll-margin-top: 0;
 }
 
-/* .section-header/.section-title/.section-subtitle vivem em shared.css
-   (usados por WaterQuality e MarineLife). */
+.about-inner {
+  max-width: 1042px;
+  margin: 0 auto;
+}
 
+/* ── Cabeçalho ─────────────────────────────── */
+.about-header {
+  margin-bottom: 70px;
+  text-align: center;
+}
+
+.about-header::before {
+  content: '';
+  display: block;
+  width: min(380px, 70%);
+  height: 2px;
+  margin: 0 auto 23px;
+  background: #fff;
+}
+
+.about-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+}
+
+.about-subtitle {
+  max-width: 531px;
+  margin: 0 auto;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* ── Cards ─────────────────────────────────── */
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-bottom: 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 42px;
+  margin-bottom: 42px;
 }
 
 .about-card {
-  padding: 2.5rem;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.about-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: linear-gradient(90deg, transparent, var(--primary), transparent);
-  transform: translateX(-100%);
-  transition: transform 0.6s ease;
-}
-
-.about-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-}
-
-.about-card:hover::before {
-  transform: translateX(100%);
-}
-
-.card-icon-wrapper {
-  display: inline-flex;
-  padding: 1rem;
-  border-radius: 12px;
-  background: rgba(0, 240, 255, 0.1);
-  color: var(--primary);
-  margin-bottom: 1.5rem;
-}
-
-.map-icon {
-  background: rgba(16, 185, 129, 0.1);
-  color: var(--success);
-}
-
-.card-icon {
-  width: 28px;
-  height: 28px;
+  min-height: 250px;
+  padding: 36px 40px;
+  border-radius: 28px;
+  background: rgba(217, 217, 217, 0.2);
 }
 
 .about-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 20px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.25rem, 2.2vw, 24px);
+  font-weight: 600;
+  color: #fff;
+}
+
+.card-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--cyan);
+  stroke-width: 1.75;
 }
 
 .about-card p {
-  color: var(--text-muted);
-  line-height: 1.7;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
 }
 
+/* ── Números ───────────────────────────────── */
 .about-stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
-  padding: 3rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 0;
+  padding: 29px 1.5rem;
+  border-radius: 28px;
+  background: rgba(217, 217, 217, 0.2);
   text-align: center;
-  background: linear-gradient(135deg, rgba(10, 25, 47, 0.8), rgba(2, 8, 21, 0.9));
-  border: 1px solid rgba(0, 240, 255, 0.2);
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+}
+
+/* Divisória fina entre os números (some quando empilham no celular). */
+.stat-item + .stat-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .stat-value {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: var(--primary);
-  font-family: 'Outfit', sans-serif;
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--yellow);
 }
 
 .stat-label {
-  font-size: 1rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  font-weight: 500;
+  margin-top: 0.25rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
 }
 
-@media (max-width: 768px) {
-  .about-stats {
-    padding: 2rem 1rem;
-  }
+@media (max-width: 600px) {
+  .about-section { margin-top: 0; padding: 56px 1.25rem; }
+  .about-card { padding: 28px 24px; }
+  .about-stats { grid-template-columns: 1fr; gap: 1.25rem; }
+  .stat-item + .stat-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 1.25rem; }
 }

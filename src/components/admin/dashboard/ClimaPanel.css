@@ -55,7 +55,7 @@
 }
 .clima-dia.is-forte { border-color: color-mix(in srgb, var(--warning) 60%, transparent); }
 .clima-dia-nome { font-size: var(--fs-xs); font-weight: 600; color: var(--text-muted); text-transform: capitalize; }
-.clima-dia-chuva { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: var(--fs-lg); color: #e2e8f0; font-variant-numeric: tabular-nums; }
+.clima-dia-chuva { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-lg); color: #e2e8f0; font-variant-numeric: tabular-nums; }
 .clima-dia-chuva.is-vazio { font-size: var(--fs-sm); color: var(--text-subtle); }
 .clima-dia-forte { display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); font-weight: 600; color: var(--warning); }
 .clima-dia-dados { display: grid; gap: 2px; margin: 0; font-size: var(--fs-xs); }
@@ -97,9 +97,9 @@
 .clima-acums { display: grid; gap: var(--sp-1); margin: 0; }
 .clima-acum { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); font-size: var(--fs-sm); }
 .clima-acum dt { color: var(--text-muted); }
-.clima-acum dd { margin: 0; font-family: 'Outfit', sans-serif; font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+.clima-acum dd { margin: 0; font-family: var(--font-mono); font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
 .clima-acum dd.is-vazio { font-family: inherit; font-weight: 600; color: var(--text-subtle); font-size: var(--fs-sm); }
 .clima-leitura { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-1) !important; }
 
 .clima-rio { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
-.clima-rio-valor { font-family: 'Outfit', sans-serif; font-size: var(--fs-num); font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+.clima-rio-valor { font-family: var(--font-mono); font-size: var(--fs-num); font-weight: 700; color: #e2e8f0; font-variant-numeric: tabular-nums; }

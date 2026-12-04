@@ -1,188 +1,152 @@
+/* Rodapé — Figma dez/2026. Filete ciano → amarelo no topo, faixa de 236px
+   (#070f19 → índigo) com Apoio e Contato, filete discreto e a linha final. */
 .site-footer {
-  margin-top: 5rem;
   position: relative;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(4, 7, 14, 0.85);
-  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  color: #fff;
 }
 
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--primary), #a78bfa, transparent);
-  opacity: 0.7;
-}
-
-/* ── Top row ─────────────────────────────── */
 .footer-top {
-  display: grid;
-  grid-template-columns: 1.3fr 0.9fr 1fr 1fr;
-  gap: 2.5rem;
-  max-width: 1100px;
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--cyan), var(--yellow)) 1;
+  border-image: linear-gradient(90deg in oklch, var(--cyan), var(--yellow)) 1;
+  background: linear-gradient(to bottom, #070f19 71%, var(--indigo));
+  background: linear-gradient(to bottom in oklch, #070f19 71%, var(--indigo));
+}
+
+.footer-top-inner {
+  max-width: 1180px;
+  min-height: 236px;
   margin: 0 auto;
-  padding: 3rem 2rem 2rem;
-}
-
-/* Brand column */
-.footer-brand {
+  padding: 42px 1.5rem 38px;
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 2rem 3rem;
 }
 
-.footer-logo {
-  height: 54px;
-  width: auto;
-  max-width: 200px;
-  object-fit: contain;
-  align-self: flex-start;
+.footer-heading {
+  margin: 0 0 15px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.footer-tagline {
-  font-size: 0.875rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  max-width: 260px;
+/* Centelha: a arte vai inteira, só reduz proporcionalmente. */
+.footer-apoio-img {
+  display: block;
+  width: 633px;
+  max-width: 100%;
+  height: auto;
+  margin-left: 15px;
 }
 
-/* Nav column */
-.footer-nav-group h5 {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 1rem;
-  font-weight: 600;
+.footer-apoio-texto {
+  margin: 5px 0 0 15px;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.footer-nav-group ul {
-  list-style: none;
+.footer-contato {
+  margin-top: 28px;
+  margin-right: 110px;
+}
+
+.footer-contatos {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.footer-nav-group a {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.55);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.footer-nav-group a:hover {
-  color: var(--primary);
-}
-
-.footer-contact-list a {
-  display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 46px;
+  margin: 0 0 0 40px;
+  padding: 0;
+  list-style: none;
 }
 
-/* Credit column */
-.footer-credit-col {
+.footer-contatos a {
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  border-radius: 8px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.footer-credit-col h5 {
-  font-size: 0.75rem;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.25rem;
-  font-weight: 600;
+.footer-contatos a:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+  text-shadow: none;
 }
 
-.footer-partners-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1rem;
+.footer-contatos a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
 }
 
-.footer-partner-logo {
-  height: 32px;
+.footer-contatos img {
+  display: block;
+  height: 40px;
   width: auto;
-  max-width: 72px;
-  object-fit: contain;
-  opacity: 0.8;
-  transition: opacity 0.2s;
 }
 
-.footer-partner-logo:hover {
-  opacity: 1;
-}
-
-.footer-partner-umj,
-.footer-partner-teranex {
-  border-radius: 4px;
-}
-
-/* ── Bottom bar ──────────────────────────── */
+/* ── Linha final ────────────────────────── */
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  margin-top: 20px;
+  border-top: 1px solid rgba(28, 72, 89, 0.5);
+  background: var(--indigo);
 }
 
 .footer-bottom-inner {
-  max-width: 1100px;
+  max-width: 1260px;
   margin: 0 auto;
-  padding: 1.1rem 2rem;
-  display: flex;
-  justify-content: space-between;
+  padding: 40px 1.5rem 48px;
+  display: grid;
+  /* escudo no centro exato, como no Figma */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 1rem;
+  gap: 2rem;
+}
+
+.footer-tagline {
+  max-width: 458px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-escudo {
+  display: block;
+  width: 52px;
+  height: 65px;
 }
 
 .footer-copy {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  margin: 0;
+  justify-self: end;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cyan);
 }
 
-.footer-lagoon {
-  font-size: 0.78rem;
-  color: var(--primary);
-  opacity: 0.7;
-}
-
-/* ── Responsive ──────────────────────────── */
-@media (max-width: 860px) {
-  .footer-top {
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-  }
-
-  .footer-brand,
-  .footer-credit-col {
-    grid-column: 1 / -1;
-  }
-
-  .footer-tagline {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 540px) {
-  .footer-top {
-    grid-template-columns: 1fr;
-    padding: 2rem 1.25rem 1.5rem;
-  }
-
-  .footer-brand,
-  .footer-credit-col {
-    grid-column: unset;
-  }
-
+@media (max-width: 900px) {
+  .footer-contato { margin-right: 0; }
+  .footer-contatos { margin-left: 0; }
   .footer-bottom-inner {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    justify-content: stretch;
+    justify-items: center;
     text-align: center;
-    padding: 1rem 1.25rem;
-    gap: 0.4rem;
   }
+  .footer-copy { justify-self: center; font-size: 14px; }
+}
+
+@media (max-width: 600px) {
+  .footer-apoio-img,
+  .footer-apoio-texto { margin-left: 0; }
+  .footer-contatos { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-contatos a { transition: none; }
+  .footer-contatos a:hover { transform: none; }
 }

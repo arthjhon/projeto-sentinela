@@ -49,7 +49,7 @@
 .evolucao-counter-value {
   font-size: 2.4rem;
   font-weight: 700;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-mono);
   color: var(--primary);
   line-height: 1;
 }

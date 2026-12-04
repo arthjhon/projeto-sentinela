@@ -1,0 +1,248 @@
+/* "Como funciona" — Figma dez/2026 (faixa de 820px, fundo rgba(7,15,25,.5)).
+   No Figma a seção é uma imagem; aqui é refeita em CSS para ter texto real,
+   funcionar no celular e respeitar "reduzir movimento". */
+.how-section {
+  --how-ring: conic-gradient(from 200deg in oklch, var(--cyan), #1a7cff, var(--cyan), #9be15d, var(--yellow), var(--cyan));
+  position: relative;
+  padding: 120px 1.5rem 148px;
+  font-family: var(--font-mono);
+  background: rgba(7, 15, 25, 0.5);
+}
+
+/* ── Cabeçalho ──────────────────────────── */
+.how-header {
+  max-width: 1152px;
+  margin: 0 auto 84px;
+  text-align: center;
+}
+
+.how-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 -6px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 4vw, 48px);
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Traços luminosos dos dois lados do título. */
+.how-title::before,
+.how-title::after {
+  content: '';
+  flex: 0 1 120px;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #1a7cff, var(--cyan) 55%, var(--yellow));
+  background: linear-gradient(90deg in oklch, #1a7cff, var(--cyan) 55%, var(--yellow));
+  box-shadow: 0 0 10px rgba(42, 216, 255, 0.55);
+}
+.how-title::after {
+  background: linear-gradient(90deg, var(--yellow), var(--cyan) 45%, #1a7cff);
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--cyan) 45%, #1a7cff);
+}
+
+.how-title-pill {
+  position: relative;
+  z-index: 1;
+  padding: 0.12em 0.7em 0.18em;
+  border-radius: 22px;
+  border: 1.5px solid rgba(42, 216, 255, 0.85);
+  background: linear-gradient(180deg, #0f2a44, #08162a);
+  background: linear-gradient(180deg in oklch, #0f2a44, #08162a);
+  box-shadow: 0 0 18px rgba(42, 216, 255, 0.45), inset 0 0 12px rgba(42, 216, 255, 0.2);
+}
+
+.how-hl { color: var(--cyan); }
+.how-hl-yellow { color: var(--yellow); font-weight: 700; }
+
+.how-subtitle {
+  display: inline-block;
+  margin: 0;
+  padding: 0.55rem 1.6rem;
+  border-radius: 14px;
+  border: 1px solid rgba(42, 216, 255, 0.6);
+  background: rgba(8, 22, 42, 0.92);
+  box-shadow: 0 0 12px rgba(42, 216, 255, 0.25);
+  font-size: clamp(0.85rem, 1.6vw, 17px);
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ── Passos ─────────────────────────────── */
+.how-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+/* Traço que liga os ícones (atrás deles). */
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 55px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(42, 216, 255, 0.95) 0 6px, transparent 6px 10px),
+    linear-gradient(90deg, #1a7cff, var(--cyan), var(--yellow));
+  background:
+    repeating-linear-gradient(90deg, rgba(42, 216, 255, 0.95) 0 6px, transparent 6px 10px),
+    linear-gradient(90deg in oklch, #1a7cff, var(--cyan), var(--yellow));
+  background-blend-mode: multiply;
+  box-shadow: 0 0 10px rgba(42, 216, 255, 0.6);
+  opacity: 0.85;
+}
+
+.how-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Ícone num anel em degradê, com o número numa bolinha amarela. */
+.how-icon {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  margin-bottom: -14px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background:
+    radial-gradient(circle, #0b2a48 0 56%, transparent 57%),
+    var(--how-ring);
+  box-shadow: 0 0 22px rgba(42, 216, 255, 0.55), 0 0 4px rgba(245, 198, 16, 0.5);
+}
+
+.how-icon::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 2px solid rgba(42, 216, 255, 0.55);
+  pointer-events: none;
+}
+
+.how-icon svg {
+  width: 46px;
+  height: 46px;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 6px rgba(42, 216, 255, 0.9));
+}
+
+.how-num {
+  position: absolute;
+  top: 2px;
+  right: -4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 2px solid #0b2a48;
+  box-shadow: 0 0 10px rgba(245, 198, 16, 0.7);
+}
+
+/* Card com borda neon (degradê ciano → amarelo, mais amarelo no último). */
+.how-card {
+  --edge: linear-gradient(135deg in oklch, var(--cyan), #1a7cff 50%, var(--cyan));
+  position: relative;
+  width: 100%;
+  min-height: 150px;
+  padding: 1.75rem 1.25rem 2.25rem;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background:
+    radial-gradient(ellipse 120% 45% at 50% 115%, rgba(26, 124, 255, 0.35), transparent 70%) padding-box,
+    linear-gradient(180deg, #0c2340, #071528) padding-box,
+    var(--edge) border-box;
+  background:
+    radial-gradient(ellipse 120% 45% at 50% 115%, rgba(26, 124, 255, 0.35), transparent 70%) padding-box,
+    linear-gradient(180deg in oklch, #0c2340, #071528) padding-box,
+    var(--edge) border-box;
+  box-shadow: 0 0 18px rgba(42, 216, 255, 0.35);
+  text-align: center;
+}
+
+.how-step:nth-child(2) .how-card { --edge: linear-gradient(135deg in oklch, var(--cyan), #1a7cff 60%, #8fe3ff); }
+.how-step:nth-child(3) .how-card { --edge: linear-gradient(135deg in oklch, var(--cyan), #1a7cff 55%, var(--cyan)); }
+.how-step:nth-child(4) .how-card {
+  --edge: linear-gradient(135deg in oklch, var(--cyan), #9be15d 55%, var(--yellow));
+  box-shadow: 0 0 18px rgba(245, 198, 16, 0.3);
+}
+
+.how-step-title {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.1rem, 1.8vw, 24px);
+  font-weight: 700;
+  color: #fff;
+}
+
+/* Filete amarelo → ciano abaixo do título. */
+.how-step-title::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 2px;
+  margin: 0.55rem auto 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--yellow), var(--cyan));
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--cyan));
+}
+
+.how-step-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* ── Brilho percorrendo os ícones ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  .how-icon {
+    animation: how-glow 6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 1.2s);
+  }
+}
+
+@keyframes how-glow {
+  0%, 20%, 100% { box-shadow: 0 0 22px rgba(42, 216, 255, 0.55), 0 0 4px rgba(245, 198, 16, 0.5); }
+  10% { box-shadow: 0 0 38px rgba(42, 216, 255, 0.95), 0 0 14px rgba(245, 198, 16, 0.8); }
+}
+
+/* ── Tablet / celular ───────────────────── */
+@media (max-width: 960px) {
+  .how-steps { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
+  .how-steps::before { display: none; }
+}
+
+@media (max-width: 560px) {
+  .how-section { padding: 72px 1.25rem 88px; }
+  .how-header { margin-bottom: 56px; }
+  .how-title { gap: 0.6rem; font-size: 1.6rem; }
+  .how-title-pill { white-space: nowrap; }
+  .how-title::before,
+  .how-title::after { flex-basis: 20px; }
+  .how-steps { grid-template-columns: 1fr; max-width: 340px; }
+}

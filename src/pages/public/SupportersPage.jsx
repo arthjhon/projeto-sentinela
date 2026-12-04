@@ -1,9 +1,11 @@
 import React from 'react';
-import { ArrowRight, FlaskConical, Cpu, Wifi, Leaf, Laptop, DollarSign, Building2, GraduationCap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Plus, Activity, FlaskConical, Cpu, Wifi, Leaf, Laptop, DollarSign, Building2, GraduationCap } from 'lucide-react';
 import { useBuoyRegistry } from '../../hooks/useBuoyRegistry';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
 import { useLeiturasDia } from '../../hooks/useLeiturasDia';
 import './SupportersPage.css';
+import { Skeleton } from '../../components/Skeleton';
 
 const SHOW_KODELAB = true;
 
@@ -16,13 +18,13 @@ const SupportersPage = () => {
   const { buoys, loading: carregandoBoias } = useBuoyRegistry();
   const ativas = buoys.filter(b => b.deviceId).length;
   const planejadas = buoys.length - ativas;
-  const { leituras } = useLeiturasDia();
-  const { dias } = useDiasMonitorados();
+  const { leituras, carregando: carregandoLeituras } = useLeiturasDia();
+  const { dias, carregando: carregandoDias } = useDiasMonitorados();
 
   return (
     <div className="supporters-page">
-      <div className="text-center mb-5">
-        <h1 className="gradient-text mb-3">Nossos Apoiadores</h1>
+      <div className="page-hero text-center mb-5">
+        <h1 className="gradient-text page-title mb-3">Nossos <span className="page-hl">Apoiadores</span></h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '650px' }}>
           O Projeto Sentinela ganha vida e flutua sobre as águas devido à confiança e colaboração de
           instituições, universidades e mentes inovadoras.
@@ -72,18 +74,18 @@ const SupportersPage = () => {
         <h3 className="sp-section-title">Impacto dos Apoiadores</h3>
         <div className="impact-grid">
           <div className="impact-card glass">
-            <span className="impact-number">{carregandoBoias ? '—' : ativas}</span>
+            <span className="impact-number">{carregandoBoias ? <Skeleton className="skeleton-inline" w="1.6ch" h="0.9em" /> : ativas}</span>
             <span className="impact-label">
               {ativas === 1 ? 'Bóia Instalada' : 'Bóias Instaladas'}
               {planejadas > 0 && <><br />+ {planejadas} em Expansão</>}
             </span>
           </div>
           <div className="impact-card glass">
-            <span className="impact-number">{fmt(leituras)}</span>
+            <span className="impact-number">{carregandoLeituras ? <Skeleton className="skeleton-inline" w="3ch" h="0.9em" /> : fmt(leituras)}</span>
             <span className="impact-label">Leituras nas Últimas 24h</span>
           </div>
           <div className="impact-card glass">
-            <span className="impact-number">{fmt(dias)}</span>
+            <span className="impact-number">{carregandoDias ? <Skeleton className="skeleton-inline" w="2.4ch" h="0.9em" /> : fmt(dias)}</span>
             <span className="impact-label">Dias de Monitoramento</span>
           </div>
           <div className="impact-card glass">
@@ -148,11 +150,21 @@ const SupportersPage = () => {
       </section>
 
       <div className="supporters-cta animate-fade-in">
-        <h3>Sua marca pode estar aqui</h3>
-        <p>Torne-se um apoiador corporativo do projeto ambiental mais revolucionário da tecnologia alagoana.</p>
-        <a href="/apoie" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', padding: '0.8rem 2rem', fontWeight: 'bold' }}>
-          Junte-se à Causa <ArrowRight size={18} style={{ marginLeft: '0.5rem' }} />
-        </a>
+        {/* Vaga vazia: convida a marca a ocupar o espaço. */}
+        <div className="cta-vaga" aria-hidden="true">
+          <Plus size={22} />
+          <span>Sua marca</span>
+        </div>
+        <h3>Sua marca pode estar <span className="cta-hl">aqui</span></h3>
+        <p>Apoie o monitoramento das lagoas Mundaú e Manguaba e tenha sua marca ao lado do projeto.</p>
+        <div className="cta-acoes">
+          <Link to="/apoie" className="cta-btn cta-btn-amarelo">
+            Junte-se à Causa <ArrowRight size={18} />
+          </Link>
+          <Link to="/monitoramento" className="cta-btn cta-btn-vidro">
+            <Activity size={18} /> Ver monitoramento
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -1,216 +1,420 @@
-/* PUBLIC NAVBAR STYLES */
+/* Menu público — Figma "DesktopHome - O projeto(Nav)", dez/2026 (nav nova).
+   Transparente sobre o hero; ao rolar ganha um véu índigo. */
 .public-navbar {
+  --nav-h: 112px;
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 0 2rem;
-  background: rgba(10, 15, 25, 0.75);
+  padding: 0 clamp(1rem, 7vw, 100px);
+  font-family: var(--font-mono);
+  background: transparent;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.public-navbar.is-scrolled {
+  background: rgba(11, 6, 44, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(0, 240, 255, 0.08);
-  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 30px rgba(0, 0, 0, 0.35);
 }
 
 .navbar-container {
-  max-width: 1200px;
-  margin: 0 auto;
+  height: var(--nav-h);
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  /* Folga minima entre a marca e o menu: com space-between e o menu quase
-     da largura do container, a marca encostava no primeiro link. */
-  gap: 2rem;
-  height: 68px;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition: height 0.3s ease;
 }
 
+.public-navbar.is-scrolled { --nav-h: 76px; }
+
+.public-navbar a,
+.public-navbar a:hover {
+  text-shadow: none;
+}
+
+/* ── Logo ───────────────────────────────── */
 .navbar-brand {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  text-decoration: none;
-  flex-shrink: 0;
-}
-
-/* Wordmark: da peso ao lado esquerdo, que antes tinha so a logo (44px)
-   contra o bloco de links + acoes (872px) do lado direito. */
-.navbar-wordmark {
-  font-size: 1.05rem;
-  font-weight: 400;
-  color: var(--text);
-  letter-spacing: 0.01em;
-  line-height: 1;
-  white-space: nowrap;
-  text-shadow: none;
-  transition: opacity 0.25s ease;
-}
-
-.navbar-wordmark strong {
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.navbar-brand:hover .navbar-wordmark {
-  opacity: 0.85;
 }
 
 .navbar-logo {
-  height: 44px;
+  display: block;
   width: auto;
-  object-fit: contain;
-  border-radius: 8px;
-  opacity: 1;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  height: 88px;
+  transition: height 0.3s ease, transform 0.25s ease;
+}
+
+.public-navbar.is-scrolled .navbar-logo {
+  height: 60px;
 }
 
 .navbar-brand:hover .navbar-logo {
   transform: scale(1.04);
-  opacity: 0.9;
 }
 
-/* ── DESKTOP MENU ─────────────────────────────────── */
-.navbar-menu {
+/* ── Ações ──────────────────────────────── */
+.nav-actions {
   display: flex;
   align-items: center;
-  gap: 1.75rem;
+  gap: clamp(1.25rem, 3.5vw, 51px);
 }
 
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
+/* "Apoie a Causa": linha reta em degradê amarelo → ciano que pulsa de brilho,
+   com uma bolinha ciano percorrendo-a do início ao fim. */
+.nav-btn-apoie {
+  position: relative;
+  padding: 0.35rem 0 0.5rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
   white-space: nowrap;
 }
 
-.nav-link:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.nav-link.active {
-  color: var(--primary);
-  background: rgba(0, 240, 255, 0.08);
-}
-
-.nav-actions {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-}
-
-.nav-btn-apoie {
-  padding: 0.45rem 1.2rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  border-radius: 20px;
-  background: rgba(0, 240, 255, 0.1);
-  color: var(--primary) !important;
-  border: 1px solid rgba(0, 240, 255, 0.35);
-  box-shadow: 0 0 12px rgba(0, 240, 255, 0.12);
-  transition: background 0.2s, box-shadow 0.2s, text-shadow 0s;
-  text-shadow: none !important;
-}
-.nav-btn-apoie:hover {
-  background: rgba(0, 240, 255, 0.18);
-  box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
-  text-shadow: none !important;
-}
-
-.nav-btn-admin {
-  padding: 0.45rem 1rem;
-  font-size: 0.9rem;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: transparent;
-  color: var(--text-muted) !important;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: color 0.2s, border-color 0.2s, text-shadow 0s;
-  text-shadow: none !important;
-}
-.nav-btn-admin:hover {
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, 0.3);
-  text-shadow: none !important;
-}
-
-/* MOBILE TOGGLE */
-.mobile-only {
-  display: none;
-}
-.desktop-only {
-  display: flex;
-}
-
-.mobile-toggle {
-  color: #fff;
-  cursor: pointer;
-}
-
-/* MOBILE MENU PANEL */
-.mobile-menu {
+.nav-btn-apoie::before,
+.apoie-traco,
+.apoie-traco::before {
+  content: '';
   position: absolute;
-  top: 75px;
-  left: 5%;
-  width: 90%;
-  background: rgba(10, 15, 25, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
 }
 
-.mobile-nav-links {
-  list-style: none;
+/* Linha: o brilho pulsa no invólucro. */
+.apoie-traco {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  filter: drop-shadow(0 0 2px rgba(42, 216, 255, 0.5));
+}
+
+.apoie-traco::before {
+  inset: 0;
+  background: linear-gradient(90deg, var(--yellow), var(--yellow) 35%, var(--cyan));
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--yellow) 35%, var(--cyan));
+  border-radius: 2px;
+}
+
+/* Bolinha discreta, como um ponto de luz: núcleo claro pequeno que se
+   espalha num halo ciano suave. */
+.nav-btn-apoie::before {
+  left: 0;
+  bottom: -1px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 35%, rgba(42, 216, 255, 0.9) 70%, rgba(42, 216, 255, 0));
+  box-shadow: 0 0 4px 1px rgba(42, 216, 255, 0.55), 0 0 10px 2px rgba(42, 216, 255, 0.22);
+}
+
+.nav-btn-apoie:hover { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .apoie-traco { animation: apoieBrilho 2.4s ease-in-out infinite; }
+  .nav-btn-apoie::before { animation: apoiePercurso 3s ease-in-out infinite; }
+}
+
+/* Sem animação, a bolinha fica na ponta da linha, como no Figma. */
+@media (prefers-reduced-motion: reduce) {
+  .nav-btn-apoie::before { left: 100%; }
+}
+
+@keyframes apoieBrilho {
+  0%, 100% { filter: drop-shadow(0 0 1px rgba(42, 216, 255, 0.35)) brightness(1); }
+  50% { filter: drop-shadow(0 0 5px rgba(42, 216, 255, 0.9)) drop-shadow(0 0 3px rgba(245, 198, 16, 0.6)) brightness(1.35); }
+}
+
+@keyframes apoiePercurso {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 0.9; }
+  80% { left: 100%; opacity: 0.9; }
+  100% { left: 100%; opacity: 0; }
+}
+
+/* Ativo (na página Apoie): a linha fica acesa por inteiro, sem pulsar,
+   e a bolinha de luz para na ponta. */
+.nav-btn-apoie.is-active .apoie-traco {
+  animation: none;
+  filter: drop-shadow(0 0 4px rgba(42, 216, 255, 0.8)) drop-shadow(0 0 3px rgba(245, 198, 16, 0.5)) brightness(1.3);
+}
+
+.nav-btn-apoie.is-active::before {
+  animation: none;
+  left: 100%;
+  opacity: 1;
+  box-shadow: 0 0 6px 2px rgba(42, 216, 255, 0.7), 0 0 14px 3px rgba(42, 216, 255, 0.3);
+}
+
+/* Ícone de menu (20 × 18) que vira X; área de toque de 44 px.
+   No Figma o ícone termina 130 px antes da borda (30 px além do padding). */
+.nav-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: clamp(0px, 1.25vw, 18px);
   padding: 0;
-  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Três traços que viram X: o de cima e o de baixo giram até o centro,
+   o do meio encolhe e some. */
+.nav-toggle-bars {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 18px;
+}
+
+.nav-toggle-bars span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #fff;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.2s ease, top 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.nav-toggle-bars span:nth-child(1) { top: 0; }
+.nav-toggle-bars span:nth-child(2) { top: 8px; }
+.nav-toggle-bars span:nth-child(3) { top: 16px; }
+
+.nav-toggle.is-open .nav-toggle-bars span:nth-child(1) { top: 8px; transform: rotate(45deg); }
+.nav-toggle.is-open .nav-toggle-bars span:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.nav-toggle.is-open .nav-toggle-bars span:nth-child(3) { top: 8px; transform: rotate(-45deg); }
+
+.nav-toggle:active .nav-toggle-bars { transform: scale(0.9); }
+
+/* Blur durante a troca de ícone (menu ↔ X): dois nomes de animação para
+   que ela rode de novo a cada abertura e fechamento. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-toggle.is-open .nav-toggle-bars { animation: iconeTrocaA 0.35s ease; }
+  .nav-toggle.interagiu:not(.is-open) .nav-toggle-bars { animation: iconeTrocaB 0.35s ease; }
+}
+
+@keyframes iconeTrocaA {
+  0%, 100% { filter: blur(0); }
+  45% { filter: blur(2.5px); }
+}
+
+@keyframes iconeTrocaB {
+  0%, 100% { filter: blur(0); }
+  45% { filter: blur(2.5px); }
+}
+
+.nav-toggle:hover { background: rgba(255, 255, 255, 0.06); }
+
+.nav-btn-apoie:focus-visible,
+.nav-toggle:focus-visible,
+.nav-panel a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Painel ─────────────────────────────── */
+/* Figma: 280 × 473, 24 px abaixo do X, borda direita a 119 px da tela.
+   Borda em degradê ciano → amarelo, fundo rgba(8,10,34,.8). */
+.nav-panel {
+  position: absolute;
+  top: calc(var(--nav-h) / 2 + 35px);
+  right: calc(clamp(1rem, 7vw, 100px) + clamp(0px, 1.25vw, 19px));
+  width: 280px;
+  max-width: calc(100% - 2rem);
+  max-height: calc(100dvh - var(--nav-h) - 30px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 66px 34px 59px 46px;
+  border-radius: 10px;
+  background: rgba(8, 10, 34, 0.8);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  transform-origin: top right;
+  animation: navPanelIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-panel.is-closing {
+  animation: navPanelOut 0.24s cubic-bezier(0.55, 0, 0.75, 0) both;
+  pointer-events: none;
+}
+
+/* Itens entram em cascata, de cima para baixo. */
+.nav-panel.is-open .nav-panel-links li,
+.nav-panel.is-open .nav-panel-divider,
+.nav-panel.is-open .nav-panel-restrito {
+  animation: navItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nav-panel.is-open .nav-panel-links li { animation-delay: calc(0.06s + var(--i, 0) * 0.05s); }
+.nav-panel.is-open .nav-panel-divider { animation-delay: 0.33s; }
+.nav-panel.is-open .nav-panel-restrito { animation-delay: 0.38s; }
+
+/* Borda de 1 px em degradê (máscara: só o contorno, sem tingir o fundo). */
+.nav-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--cyan), var(--yellow));
+  background: linear-gradient(180deg in oklch, var(--cyan), var(--yellow));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.nav-panel-links {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.mobile-nav-links .nav-link {
-  font-size: 1.1rem;
-  padding: 0.8rem 1rem;
+/* No Figma o item ativo (Projeto) fica um pouco mais afastado dos demais. */
+.nav-panel-links li:first-child { margin-bottom: 16px; }
+
+.nav-panel-link {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 200px;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 0.75rem 0 23px;
+  border-left: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.mobile-divider {
+.nav-panel-link:hover {
+  color: #fff;
+  background: rgba(217, 217, 217, 0.06);
+}
+
+.nav-panel-link.active {
+  padding-left: 21px;
+  color: #fff;
+  background: rgba(217, 217, 217, 0.11);
+  border-left-color: var(--yellow);
+}
+
+.nav-panel-link:not(.active) { border-left: 0; }
+
+.nav-panel-icon {
+  display: inline-flex;
+  width: 20px;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-panel-link.active .nav-panel-icon { color: #fff; }
+
+.nav-panel-icon img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Filete de 210 px, um pouco mais largo que os itens. */
+.nav-panel-divider {
+  width: 210px;
+  max-width: calc(100% + 11px);
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin: 0.5rem 0;
+  margin: 27px 0 26px -11px;
+  border: 0;
+  background: rgba(42, 216, 255, 0.6);
 }
 
-/* Desktop compacto: abaixo de 1260px o container fica menor que 1200px e a
-   fileira completa (icones + folgas) nao cabe — some o icone dos links e
-   aperta as folgas antes de cair no menu mobile. */
-@media (max-width: 1260px) {
-  .navbar-menu { gap: 1.25rem; }
-  .nav-links { gap: 0.25rem; }
-  .nav-link { padding: 0.5rem 0.6rem; }
-  .nav-link svg { display: none; }
-  .nav-btn-apoie { padding: 0.45rem 0.9rem; }
-  .nav-btn-admin { padding: 0.45rem 0.8rem; }
+/* "Acesso restrito": 212 × 50, degradê amarelo → turquesa a 50%. */
+.nav-panel-restrito {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  /* 6 px além da coluna dos itens de cada lado, com o conteúdo centralizado:
+     sobra a mesma folga (~24 px) antes do escudo e depois de "restrito". */
+  width: calc(100% + 12px);
+  height: 50px;
+  margin-left: -6px;
+  padding: 0 18px;
+  white-space: nowrap;
+  border: 0.5px solid #fff;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(245, 207, 16, 0.5), rgba(0, 195, 208, 0.5));
+  background: linear-gradient(90deg in oklch, rgba(245, 207, 16, 0.5), rgba(0, 195, 208, 0.5));
+  transition: filter 0.2s ease;
 }
 
-@media (max-width: 1080px) {
-  .desktop-only { display: none; }
-  .mobile-only { display: block; }
-  .navbar-container { padding: 0 1rem; }
+.nav-panel-restrito svg {
+  flex: none;
+  width: 16px;
+  height: 20px;
+}
+
+.nav-panel-restrito:hover {
+  color: #fff;
+  filter: brightness(1.15);
+}
+
+@keyframes navPanelIn {
+  from { opacity: 0; transform: translateY(-10px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes navPanelOut {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(-8px) scale(0.97); }
+}
+
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  .public-navbar { --nav-h: 84px; }
+  .navbar-logo { height: 64px; }
+  .public-navbar.is-scrolled { --nav-h: 68px; }
+  .public-navbar.is-scrolled .navbar-logo { height: 52px; }
+  .nav-actions { gap: 1.25rem; }
+  .nav-panel { right: 1rem; }
+}
+
+@media (max-width: 380px) {
+  .nav-btn-apoie { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-navbar,
+  .navbar-container,
+  .navbar-logo,
+  .nav-toggle { transition: none; }
+  .nav-panel,
+  .nav-panel.is-closing,
+  .nav-panel.is-open .nav-panel-links li,
+  .nav-panel.is-open .nav-panel-divider,
+  .nav-panel.is-open .nav-panel-restrito { animation: none; }
+  .nav-toggle-bars span { transition: none; }
 }
