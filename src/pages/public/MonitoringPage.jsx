@@ -109,7 +109,6 @@ const MonitoringPage = () => {
   const subtitle = !BUOY.id
     ? 'Nenhuma bóia cadastrada'
     : BUOY.location ? `${BUOY.id} · ${BUOY.name} — ${BUOY.location}` : `${BUOY.id} · ${BUOY.name}`;
-  const activeArea = BUOY.location?.includes('Mundaú') ? 'mundau' : 'manguaba';
 
   // 5.5 — snapshot compartilhável dos cards principais
   const snapshotRef = useRef(null);

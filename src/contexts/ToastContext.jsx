@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckCircle2, AlertCircle, Info, X, Copy, KeyRound } from 'lucide-react';
 import './Toast.css';
@@ -9,6 +9,10 @@ let idCounter = 0;
 
 export const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
+
+  const removeToast = useCallback((id) => {
+    setToasts((prev) => prev.filter((toast) => toast.id !== id));
+  }, []);
 
   // Adiciona um toast à pilha
   // types: 'success', 'error', 'info', 'password'
@@ -23,11 +27,7 @@ export const ToastProvider = ({ children }) => {
         removeToast(id);
       }, autoClose);
     }
-  }, []);
-
-  const removeToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id));
-  }, []);
+  }, [removeToast]);
 
   return (
     <ToastContext.Provider value={{ addToast }}>
@@ -44,6 +44,8 @@ export const ToastProvider = ({ children }) => {
   );
 };
 
+// O hook fica junto do provider de propósito (padrão do contexto).
+// eslint-disable-next-line react-refresh/only-export-components
 export const useToast = () => useContext(ToastContext);
 
 const ToastItem = ({ toast, onRemove }) => {
