@@ -1,149 +1,116 @@
-/* Rodapé — Figma dez/2026. Filete ciano → amarelo no topo, faixa de 236px
-   (#070f19 → índigo) com Apoio e Contato, filete discreto e a linha final. */
+/* Rodapé compacto (dez/2026), a partir do Figma: filete ciano → amarelo no
+   topo, faixa com a arte de apoio do Centelha e os ícones de contato, e uma
+   linha final fina com o escudo e os direitos. */
 .site-footer {
   position: relative;
   font-family: var(--font-mono);
   color: #fff;
-}
-
-.footer-top {
   border-top: 1px solid transparent;
   border-image: linear-gradient(90deg, var(--cyan), var(--yellow)) 1;
   border-image: linear-gradient(90deg in oklch, var(--cyan), var(--yellow)) 1;
-  background: linear-gradient(to bottom, #070f19 71%, var(--indigo));
-  background: linear-gradient(to bottom in oklch, #070f19 71%, var(--indigo));
+  background: linear-gradient(to bottom, #070f19, var(--indigo));
+  background: linear-gradient(to bottom in oklch, #070f19, var(--indigo));
 }
 
-.footer-top-inner {
+.footer-main {
   max-width: 1180px;
-  min-height: 236px;
   margin: 0 auto;
-  padding: 42px 1.5rem 38px;
+  padding: 28px 1.5rem 24px;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem 3rem;
+  gap: 1.25rem 3rem;
 }
 
 .footer-heading {
-  margin: 0 0 15px;
+  margin: 0 0 8px;
   font-family: var(--font-mono);
-  font-size: 16px;
+  font-size: 12px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* Centelha: a arte vai inteira, só reduz proporcionalmente. */
 .footer-apoio-img {
   display: block;
-  width: 633px;
+  width: 440px;
   max-width: 100%;
   height: auto;
-  margin-left: 15px;
-}
-
-.footer-apoio-texto {
-  margin: 5px 0 0 15px;
-  font-size: 12px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.footer-contato {
-  margin-top: 28px;
-  margin-right: 110px;
 }
 
 .footer-contatos {
   display: flex;
   align-items: center;
-  gap: 46px;
-  margin: 0 0 0 40px;
+  gap: 8px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Ícone de 32px com área de toque de 44px. */
 .footer-contatos a {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 8px;
+  opacity: 0.85;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .footer-contatos a:hover {
   transform: translateY(-2px);
-  opacity: 0.85;
+  opacity: 1;
   text-shadow: none;
 }
 
 .footer-contatos a:focus-visible {
   outline: 2px solid var(--cyan);
-  outline-offset: 4px;
+  outline-offset: 2px;
 }
 
 .footer-contatos img {
   display: block;
-  height: 40px;
+  height: 32px;
   width: auto;
 }
 
 /* ── Linha final ────────────────────────── */
 .footer-bottom {
-  margin-top: 20px;
-  border-top: 1px solid rgba(28, 72, 89, 0.5);
-  background: var(--indigo);
-}
-
-.footer-bottom-inner {
-  max-width: 1260px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 40px 1.5rem 48px;
-  display: grid;
-  /* escudo no centro exato, como no Figma */
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding: 12px 1.5rem 16px;
+  display: flex;
   align-items: center;
-  gap: 2rem;
-}
-
-.footer-tagline {
-  max-width: 458px;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.8);
+  gap: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .footer-escudo {
   display: block;
-  width: 52px;
-  height: 65px;
+  width: 22px;
+  height: 28px;
+  opacity: 0.85;
 }
 
 .footer-copy {
   margin: 0;
-  justify-self: end;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--cyan);
-}
-
-@media (max-width: 900px) {
-  .footer-contato { margin-right: 0; }
-  .footer-contatos { margin-left: 0; }
-  .footer-bottom-inner {
-    grid-template-columns: 1fr;
-    justify-content: stretch;
-    justify-items: center;
-    text-align: center;
-  }
-  .footer-copy { justify-self: center; font-size: 14px; }
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.6);
 }
 
 @media (max-width: 600px) {
-  .footer-apoio-img,
-  .footer-apoio-texto { margin-left: 0; }
-  .footer-contatos { gap: 32px; }
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 24px;
+  }
+  /* ícones alinhados à borda da faixa, compensando a área de toque */
+  .footer-contatos { margin-left: -10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
