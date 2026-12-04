@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-route
 import { REDIRECTS_LEGADOS, legacyTarget, ehPerfilAuditoria } from './config/adminNav';
 
 import './App.css';
+import { PageSkeleton } from './components/Skeleton';
 
 const PublicLayout = lazy(() => import('./pages/public/PublicLayout'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -31,11 +32,8 @@ const NotFoundPage = lazy(() => import('./pages/admin/NotFoundPage'));
 const AdminSection = lazy(() => import('./components/admin/AdminSection'));
 const RequireGestao = lazy(() => import('./components/admin/RequireGestao'));
 
-const RouteLoader = () => (
-  <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>
-    <span>Carregando...</span>
-  </div>
-);
+// Enquanto a rota (lazy) carrega: skeleton da página, não texto/spinner.
+const RouteLoader = () => <PageSkeleton />;
 
 const lazyElement = (Component, props = {}) => (
   <Suspense fallback={<RouteLoader />}>

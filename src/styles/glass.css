@@ -1,0 +1,267 @@
+/* Efeito vidro (estilo "Liquid Glass") — só nas barras e botões do site público.
+   Tudo fica neste arquivo: para voltar ao visual original do Figma, basta
+   remover o import de glass.css em src/pages/public/PublicLayout.jsx e em
+   src/pages/LoginPage.jsx.
+
+   Receita: fundo translúcido + desfoque/saturação do que está atrás,
+   borda clara fina e um reflexo de luz no topo. O prefixo :root garante
+   que estas regras vençam as dos componentes, sem depender da ordem. */
+
+:root {
+  --glass-blur: blur(14px) saturate(170%);
+  --glass-edge: rgba(255, 255, 255, 0.28);
+  --glass-shine: radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.32), transparent 60%);
+  --glass-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* ── Barras ─────────────────────────────── */
+/* O vidro da barra fica numa camada de fundo (::before): se a própria <nav>
+   tivesse backdrop-filter, o painel do menu (filho dela) não conseguiria
+   desfocar a página por trás. */
+:root .public-navbar,
+:root .public-navbar.is-scrolled {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+}
+
+:root .public-navbar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(11, 6, 44, 0.32), rgba(11, 6, 44, 0.12));
+  backdrop-filter: blur(16px) saturate(170%);
+  -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  /* No topo da página a barra fica transparente sobre o hero; o vidro
+     aparece quando a página rola e a barra passa a flutuar fixa. */
+  opacity: 0;
+  transition: opacity 0.35s ease, background 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: none;
+}
+
+:root .public-navbar.is-scrolled::before {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(11, 6, 44, 0.6), rgba(11, 6, 44, 0.42));
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root .nav-panel {
+  background: var(--glass-shine), rgba(8, 10, 34, 0.55);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Botões ─────────────────────────────── */
+:root .hero-btn,
+:root .home-cta-btn,
+:root .nav-panel-restrito {
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Neutros: "Conheça o projeto" e "Ver monitoramento". */
+:root .hero-btn.hero-btn-secondary,
+:root .home-cta-btn.home-cta-btn-glass {
+  background: var(--glass-shine), linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.07));
+}
+
+:root .hero-btn.hero-btn-secondary:hover,
+:root .home-cta-btn.home-cta-btn-glass:hover {
+  background: var(--glass-shine), linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+}
+
+/* Tingidos nas cores do Figma. */
+:root .hero-btn.hero-btn-primary {
+  background: var(--glass-shine), linear-gradient(90deg, rgba(42, 243, 255, 0.55), rgba(25, 146, 153, 0.45));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(42, 243, 255, 0.55), rgba(25, 146, 153, 0.45));
+}
+
+:root .home-cta-btn.home-cta-btn-yellow {
+  background: var(--glass-shine), linear-gradient(90deg, rgba(245, 198, 16, 0.7), rgba(143, 116, 9, 0.5));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(245, 198, 16, 0.7), rgba(143, 116, 9, 0.5));
+}
+
+:root .nav-panel-restrito {
+  background: var(--glass-shine), linear-gradient(90deg, rgba(245, 207, 16, 0.4), rgba(0, 195, 208, 0.4));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(245, 207, 16, 0.4), rgba(0, 195, 208, 0.4));
+}
+
+:root .hero-btn.hero-btn-primary:hover,
+:root .home-cta-btn.home-cta-btn-yellow:hover,
+:root .nav-panel-restrito:hover {
+  filter: brightness(1.12);
+}
+
+/* ── Botões das páginas internas ─────────── */
+:root .public-shell :is(.btn-primary, .btn-copy, .social-btn, .contact-cta, .mon-share-btn, .mqtt-status) {
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Neutros. */
+:root .public-shell :is(.btn-copy, .social-btn, .mqtt-status) {
+  background: var(--glass-shine), linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+}
+
+/* Redes dos cartões da equipe: botão redondo de vidro azul, igual ao selo. */
+:root .public-shell .social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.35), transparent 60%),
+    rgba(42, 216, 255, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, filter 0.2s ease, border-color 0.2s ease;
+}
+
+:root .public-shell .social-btn:hover {
+  color: #fff;
+  border-color: rgba(42, 216, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Tingidos de ciano (ação principal). */
+:root .public-shell :is(.btn-primary, .contact-cta, .mon-share-btn) {
+  color: #fff;
+  background: var(--glass-shine), linear-gradient(90deg, rgba(42, 243, 255, 0.5), rgba(25, 146, 153, 0.4));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(42, 243, 255, 0.5), rgba(25, 146, 153, 0.4));
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+:root .public-shell :is(.btn-primary, .contact-cta, .mon-share-btn, .btn-copy, .social-btn):hover {
+  color: #fff;
+  filter: brightness(1.12);
+}
+
+/* ── Tela de login ─────────────────────── */
+/* Cartão de vidro sobre a ilustração do farol; campos e botões também. */
+:root .login-card.glass {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-top: 3px solid var(--primary);
+  border-radius: 20px;
+  background: var(--glass-shine), linear-gradient(180deg, rgba(11, 6, 44, 0.42), rgba(11, 6, 44, 0.28));
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+:root .login-card.glass.reset-mode { border-top-color: var(--warning); }
+
+:root .login-card .input-group input {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+:root .login-card .input-group input:focus {
+  border-color: var(--cyan);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 3px rgba(42, 216, 255, 0.18);
+}
+
+:root .login-card :is(.btn-primary, .btn-warning) {
+  border: 1px solid var(--glass-edge);
+  border-radius: 10px;
+  color: #fff;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+:root .login-card .btn-primary {
+  background: var(--glass-shine), linear-gradient(90deg, rgba(42, 243, 255, 0.55), rgba(25, 146, 153, 0.45));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(42, 243, 255, 0.55), rgba(25, 146, 153, 0.45));
+}
+
+:root .login-card .btn-warning {
+  background: var(--glass-shine), linear-gradient(90deg, rgba(245, 198, 16, 0.7), rgba(143, 116, 9, 0.5));
+  background: var(--glass-shine), linear-gradient(90deg in oklch, rgba(245, 198, 16, 0.7), rgba(143, 116, 9, 0.5));
+}
+
+:root .login-card :is(.btn-primary, .btn-warning):hover {
+  color: #fff;
+  filter: brightness(1.12);
+}
+
+/* Detalhes em amarelo: filete no topo em degradê, traço sob o título,
+   destaque no subtítulo e foco dos campos. */
+:root .login-card.glass:not(.reset-mode) {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+:root .login-card.glass:not(.reset-mode)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--yellow) 30%, var(--cyan));
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--yellow) 30%, var(--cyan));
+  box-shadow: 0 0 14px rgba(245, 198, 16, 0.45);
+  pointer-events: none;
+}
+
+:root .login-card .login-logo-contraste {
+  height: 110px;
+  border-radius: 0;
+  filter: drop-shadow(0 0 16px rgba(245, 198, 16, 0.22)) drop-shadow(0 0 22px rgba(42, 216, 255, 0.18));
+}
+
+:root .login-card:not(.reset-mode) .login-header h2::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin: 0.7rem auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--cyan));
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--cyan));
+}
+
+:root .login-card .login-hl { color: var(--yellow); white-space: nowrap; }
+
+:root .login-card:not(.reset-mode) .input-group input:focus {
+  border-color: rgba(245, 198, 16, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 3px rgba(245, 198, 16, 0.16);
+}
+
+:root .login-card .input-group .input-icon { transition: color 0.2s ease; }
+:root .login-card:not(.reset-mode) .input-group:focus-within .input-icon { color: var(--yellow); }
+
+:root .login-card .login-footer a { transition: color 0.2s ease; }
+:root .login-card .login-footer a:hover { color: var(--yellow); }
+
+/* Navegadores sem desfoque: fundo um pouco mais opaco para manter a leitura. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root .public-navbar.is-scrolled::before { background: rgba(11, 6, 44, 0.92); }
+  :root .nav-panel { background: rgba(8, 10, 34, 0.95); }
+}
+
+/* Ícones do login com a mesma espessura do texto ao lado (ver public-pages.css). */
+:root .login-card svg.lucide { stroke-width: 2px; }
+:root .login-card svg.lucide :is(path, line, polyline, polygon, circle, ellipse, rect) { vector-effect: non-scaling-stroke; }

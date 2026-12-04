@@ -137,8 +137,8 @@ const DataGuidePage = () => {
 
   return (
     <div className="public-page-container guide-page">
-      <header className="guide-header text-center">
-        <h1 className="gradient-text">Entenda os dados</h1>
+      <header className="guide-header page-hero text-center">
+        <h1 className="gradient-text page-title">Entenda os <span className="page-hl">dados</span></h1>
         <p className="subtitle mx-auto">
           O que a bóia mede, de onde vêm as faixas de referência e o que esses números não dizem.
         </p>

@@ -1,110 +1,125 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, LogIn, Users, HandHeart, Rocket, Activity, BookOpen } from 'lucide-react';
+import { Activity, Users, BookOpen, LogIn } from 'lucide-react';
 import './PublicNavbar.css';
 
-// Menu público no estilo "liquid glass" do protótipo de dez/2026: transparente
-// sobre o hero, links numa cápsula de vidro no centro. No celular volta o
-// hambúrguer do protótipo.
+// Menu público do Figma (dez/2026): logo à esquerda, "Apoie a Causa"
+// sublinhado e um ícone de menu que vira X e abre um painel logo abaixo.
 const NAV_LINKS = [
-  { name: 'O Projeto', path: '/', Icon: Rocket },
-  { name: 'Monitoramento', path: '/monitoramento', Icon: Activity },
-  { name: 'Entenda os dados', path: '/entenda', Icon: BookOpen },
-  { name: 'A Equipe', path: '/equipe', Icon: Users },
+  { name: 'Projeto', path: '/', icon: <img src="/home/icone-farol.png" alt="" width="20" height="20" /> },
+  { name: 'Monitoramento', path: '/monitoramento', icon: <Activity size={20} /> },
+  { name: 'Entenda os dados', path: '/entenda', icon: <BookOpen size={20} /> },
+  { name: 'Equipe', path: '/equipe', icon: <Users size={20} /> },
+  // Apoiadores e Evolução fora do ar por ora (ver comentário em App.jsx).
 ];
 
+// Ícone de menu: três traços que se transformam em X (animação no CSS).
+const IconeMenu = () => (
+  <span className="nav-toggle-bars" aria-hidden="true">
+    <span /><span /><span />
+  </span>
+);
+
 const PublicNavbar = () => {
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  // O painel continua montado durante a animação de saída.
+  const [mounted, setMounted] = useState(false);
+  // Só anima o fechamento do ícone depois do primeiro clique (não no carregamento).
+  const [interagiu, setInteragiu] = useState(false);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
   const location = useLocation();
+  const panelRef = useRef(null);
+  const toggleRef = useRef(null);
 
-  // Ao rolar, a barra ganha um véu escuro atrás do vidro para manter o
-  // contraste sobre o conteúdo da página.
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const toggleMenu = () => setIsMobileOpen(open => !open);
-  const isActive = (path) => (location.pathname === path ? 'active' : '');
+  // Esc e clique fora fecham o painel.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    const onClick = (e) => {
+      if (!panelRef.current?.contains(e.target) && !toggleRef.current?.contains(e.target)) setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [open]);
+
+  // Abre na hora; ao fechar, espera a animação de saída para desmontar.
+  useEffect(() => {
+    if (open) return undefined;
+    const t = setTimeout(() => setMounted(false), 260);
+    return () => clearTimeout(t);
+  }, [open]);
+
+  const isActive = (path) => location.pathname === path;
+  // Fecha o painel ao navegar por ele.
+  const close = useCallback(() => setOpen(false), []);
 
   return (
-    <nav className={`public-navbar ${scrolled || isMobileOpen ? 'is-scrolled' : ''}`}>
+    <nav className={`public-navbar ${scrolled ? 'is-scrolled' : ''}`} aria-label="Principal">
       <div className="navbar-container">
-        <Link to="/" className="navbar-brand" aria-label="Projeto Sentinela — início">
-          <img src="/sentinela-escudo.svg" alt="" className="navbar-logo" width="32" height="40" />
-          <span className="navbar-wordmark" aria-hidden="true">
-            <span>Projeto</span>
-            <strong>Sentinela</strong>
-          </span>
+        <Link to="/" onClick={close} className="navbar-brand" aria-label="Projeto Sentinela — início">
+          <img src="/home/logo-contraste.png" alt="" className="navbar-logo" width="134" height="100" />
         </Link>
 
-        <ul className="nav-links glass-pill desktop-only">
-          {NAV_LINKS.map((link) => {
-            const Icon = link.Icon;
-            return (
-              <li key={link.path}>
-                <Link
-                  to={link.path}
-                  className={`nav-link ${isActive(link.path)}`}
-                  aria-current={isActive(link.path) ? 'page' : undefined}
-                >
-                  <Icon size={16} aria-hidden="true" />
-                  {link.name}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div className="nav-actions desktop-only">
-          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
-          <Link to="/login" className="nav-btn-admin glass-pill">
-            <LogIn size={15} aria-hidden="true" /> Área da equipe
-          </Link>
-        </div>
-
-        <div className="nav-mobile-actions mobile-only">
-          <Link to="/apoie" className="nav-btn-apoie">Apoie a Causa</Link>
-          <button
-            type="button"
-            className="mobile-toggle glass-pill"
-            onClick={toggleMenu}
-            aria-label={isMobileOpen ? 'Fechar menu' : 'Abrir menu'}
-            aria-expanded={isMobileOpen}
-            aria-controls="public-mobile-menu"
+        <div className="nav-actions">
+          <Link
+            to="/apoie"
+            className={`nav-btn-apoie ${isActive('/apoie') ? 'is-active' : ''}`}
+            aria-current={isActive('/apoie') ? 'page' : undefined}
+            onClick={close}
           >
-            {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+            Apoie a Causa
+            <span className="apoie-traco" aria-hidden="true" />
+          </Link>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={`nav-toggle ${open ? 'is-open' : ''} ${interagiu ? 'interagiu' : ''}`}
+            onClick={() => { setMounted(true); setInteragiu(true); setOpen(o => !o); }}
+            aria-label={open ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={open}
+            aria-controls="public-menu"
+          >
+            <IconeMenu />
           </button>
         </div>
       </div>
 
-      {isMobileOpen && (
-        <div id="public-mobile-menu" className="mobile-menu glass-pill">
-          <ul className="mobile-nav-links">
-            {NAV_LINKS.map((link) => {
-              const Icon = link.Icon;
-              return (
-                <li key={link.path}>
-                  <Link to={link.path} className={`nav-link ${isActive(link.path)}`} onClick={toggleMenu}>
-                    <Icon size={18} aria-hidden="true" /> {link.name}
-                  </Link>
-                </li>
-              );
-            })}
-            <li>
-              <Link to="/apoie" className="nav-link" onClick={toggleMenu}>
-                <HandHeart size={18} aria-hidden="true" /> Apoie a Causa
-              </Link>
-            </li>
-            <li className="mobile-divider" aria-hidden="true"></li>
-            <li>
-              <Link to="/login" className="nav-link" onClick={toggleMenu}>
-                <LogIn size={18} aria-hidden="true" /> Área da equipe
-              </Link>
-            </li>
+      {(open || mounted) && (
+        <div id="public-menu" className={`nav-panel ${open ? 'is-open' : 'is-closing'}`} ref={panelRef}>
+          <ul className="nav-panel-links">
+            {NAV_LINKS.map((link, i) => (
+              <li key={link.path} style={{ '--i': i }}>
+                <Link
+                  to={link.path}
+                  className={`nav-panel-link ${isActive(link.path) ? 'active' : ''}`}
+                  aria-current={isActive(link.path) ? 'page' : undefined}
+                  onClick={close}
+                >
+                  <span className="nav-panel-icon" aria-hidden="true">{link.icon}</span>
+                  {link.name}
+                </Link>
+              </li>
+            ))}
           </ul>
+          <hr className="nav-panel-divider" />
+          <Link to="/login" className="nav-panel-restrito" onClick={close}>
+            <LogIn size={18} aria-hidden="true" /> Área da equipe
+          </Link>
         </div>
       )}
     </nav>

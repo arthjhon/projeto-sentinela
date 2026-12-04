@@ -31,20 +31,22 @@ async function fetchPrimeiraLeitura(signal) {
  * @returns {{dias: number|null, carregando: boolean}}
  */
 export function useDiasMonitorados() {
-  const [real, setReal] = useState(null);
+  // carregando separado de dias: falha = dias null e carregando false (sem
+  // skeleton eterno quando a consulta não responde).
+  const [state, setState] = useState({ dias: null, carregando: true });
 
   useEffect(() => {
     const ctrl = new AbortController();
     (async () => {
       try {
         const primeira = await fetchPrimeiraLeitura(ctrl.signal);
-        setReal(diasDesde(primeira));
+        setState({ dias: diasDesde(primeira), carregando: false });
       } catch (err) {
-        if (err.name !== 'AbortError') setReal(null);
+        if (err.name !== 'AbortError') setState({ dias: null, carregando: false });
       }
     })();
     return () => ctrl.abort();
   }, []);
 
-  return { dias: real, carregando: real === null };
+  return state;
 }

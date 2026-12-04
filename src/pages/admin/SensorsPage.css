@@ -268,7 +268,7 @@
 .sub-sensor-val {
   font-size: var(--fs-lg);
   font-weight: 700;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   color: #fff;
 }

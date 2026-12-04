@@ -1,148 +1,152 @@
-/* Rodapé — protótipo de dez/2026 (fonte mono; navy em cima, índigo embaixo).
-   Tokens --font-mono, --indigo e --mono-cyan em src/index.css. */
+/* Rodapé — Figma dez/2026. Filete ciano → amarelo no topo, faixa de 236px
+   (#070f19 → índigo) com Apoio e Contato, filete discreto e a linha final. */
 .site-footer {
   position: relative;
-  margin-top: 5rem;
   font-family: var(--font-mono);
   color: #fff;
-  background: linear-gradient(to bottom, #070f19, var(--indigo) 70%);
 }
 
-/* Filete do topo: azul → laranja. */
-.site-footer::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, #3b82f6, #6366f1 50%, #f59e0b);
-  opacity: 0.85;
-}
-
-/* ── Linha de cima ───────────────────────── */
 .footer-top {
-  max-width: 1100px;
+  border-top: 1px solid transparent;
+  border-image: linear-gradient(90deg, var(--cyan), var(--yellow)) 1;
+  border-image: linear-gradient(90deg in oklch, var(--cyan), var(--yellow)) 1;
+  background: linear-gradient(to bottom, #070f19 71%, var(--indigo));
+  background: linear-gradient(to bottom in oklch, #070f19 71%, var(--indigo));
+}
+
+.footer-top-inner {
+  max-width: 1180px;
+  min-height: 236px;
   margin: 0 auto;
-  padding: 2.5rem 2rem 2.25rem;
+  padding: 42px 1.5rem 38px;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 2rem;
   flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem 3rem;
 }
 
 .footer-heading {
-  margin: 0 0 1.25rem;
+  margin: 0 0 15px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 16px;
   font-weight: 700;
-  color: #fff;
-  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.footer-group-contato .footer-heading {
-  margin-top: 0.75rem;
-}
-
-/* Faixa de apoio: placa clara (logos sobre branco) no rodapé escuro. */
-.footer-apoio {
+/* Centelha: a arte vai inteira, só reduz proporcionalmente. */
+.footer-apoio-img {
   display: block;
-  width: 440px;
+  width: 633px;
   max-width: 100%;
   height: auto;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  margin-left: 15px;
 }
 
 .footer-apoio-texto {
-  margin: 0.6rem 0 0;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.7);
+  margin: 5px 0 0 15px;
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-contato {
+  margin-top: 28px;
+  margin-right: 110px;
 }
 
 .footer-contatos {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 0 1rem;
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  gap: 46px;
+  margin: 0 0 0 40px;
+  padding: 0;
+  list-style: none;
 }
 
 .footer-contatos a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  color: #fff;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  display: flex;
+  border-radius: 8px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.footer-contatos a:hover,
+.footer-contatos a:hover {
+  transform: translateY(-2px);
+  opacity: 0.85;
+  text-shadow: none;
+}
+
 .footer-contatos a:focus-visible {
-  color: var(--mono-cyan);
-  background: rgba(255, 255, 255, 0.06);
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
 }
 
-/* ── Linha de baixo ──────────────────────── */
+.footer-contatos img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+/* ── Linha final ────────────────────────── */
 .footer-bottom {
-  border-top: 1px solid rgba(139, 92, 246, 0.18);
+  margin-top: 20px;
+  border-top: 1px solid rgba(28, 72, 89, 0.5);
+  background: var(--indigo);
 }
 
 .footer-bottom-inner {
-  max-width: 1100px;
+  max-width: 1260px;
   margin: 0 auto;
-  padding: 1.75rem 2rem 2rem;
+  padding: 40px 1.5rem 48px;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  /* escudo no centro exato, como no Figma */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
 }
 
 .footer-tagline {
+  max-width: 458px;
   margin: 0;
-  max-width: 26rem;
-  font-size: 0.72rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .footer-escudo {
-  width: 40px;
-  height: auto;
+  display: block;
+  width: 52px;
+  height: 65px;
 }
 
 .footer-copy {
   margin: 0;
   justify-self: end;
-  font-size: 0.75rem;
+  font-size: 16px;
   font-weight: 700;
-  color: var(--mono-cyan);
-  text-align: right;
+  color: var(--cyan);
 }
 
-/* ── Responsivo ──────────────────────────── */
-@media (max-width: 760px) {
-  .footer-top {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    padding: 2rem 1.25rem 1.75rem;
-  }
-
-  .footer-group-contato .footer-heading { margin-top: 0; }
-  .footer-contatos { padding-left: 0; justify-content: center; }
-  .footer-group-apoio { display: flex; flex-direction: column; align-items: center; }
-
+@media (max-width: 900px) {
+  .footer-contato { margin-right: 0; }
+  .footer-contatos { margin-left: 0; }
   .footer-bottom-inner {
     grid-template-columns: 1fr;
+    justify-content: stretch;
     justify-items: center;
     text-align: center;
-    gap: 1rem;
-    padding: 1.5rem 1.25rem 1.75rem;
   }
+  .footer-copy { justify-self: center; font-size: 14px; }
+}
 
-  .footer-escudo { order: -1; }
-  .footer-copy { justify-self: center; text-align: center; }
+@media (max-width: 600px) {
+  .footer-apoio-img,
+  .footer-apoio-texto { margin-left: 0; }
+  .footer-contatos { gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-contatos a { transition: none; }
+  .footer-contatos a:hover { transform: none; }
 }

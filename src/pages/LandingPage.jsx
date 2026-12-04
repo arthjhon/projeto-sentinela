@@ -1,18 +1,16 @@
 import React from 'react';
 import Hero from '../components/Hero';
 import About from '../components/About';
+import HowItWorks from '../components/HowItWorks';
 import WaterQuality from '../components/WaterQuality';
 import MarineLife from '../components/MarineLife';
-import HowItWorks from '../components/HowItWorks';
 import HomeCta from '../components/HomeCta';
-import { useReveal } from '../hooks/useReveal';
 import '../App.css';
 
+// Ordem das seções do Figma (dez/2026).
 const LandingPage = () => {
-  const revealRef = useReveal();
-
   return (
-    <div ref={revealRef} className="landing-sections" style={{ display: 'flex', flexDirection: 'column', gap: '4rem' }}>
+    <div className="landing-sections" style={{ display: 'flex', flexDirection: 'column' }}>
       <Hero />
       <About />
       <HowItWorks />

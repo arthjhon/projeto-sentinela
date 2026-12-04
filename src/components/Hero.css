@@ -1,84 +1,60 @@
-/* Hero — protótipo de dez/2026. A imagem é a mesma do login
-   (public/login-background.jpg): farol à esquerda, escudo ao centro. */
+/* Hero — Figma "DesktopHome - O projeto", dez/2026 (1440 × 804). */
 .hero-section {
   position: relative;
-  /* Sobe por baixo do menu fixo (o layout reserva 75px no topo). */
-  margin-top: -75px;
-  padding: calc(75px + 4rem) 1.5rem 6rem;
-  /* Ocupa a tela inteira para a faixa amarela da seção seguinte só aparecer
-     ao rolar. lvh = altura com as barras do navegador recolhidas, então o
-     hero nunca fica mais baixo que a área visível no celular. */
-  min-height: 100vh;
-  min-height: 100lvh;
+  /* Sobe por baixo do menu fixo (espaço reservado em .public-shell). */
+  margin-top: calc(-1 * var(--nav-space, 112px));
+  /* Ocupa a tela inteira (inclusive em tela cheia/F11): a seção seguinte
+     só aparece ao rolar. 804px do Figma vira o mínimo de conforto, não teto. */
+  min-height: 600px;
+  min-height: max(600px, 100svh);
+  padding: calc(var(--nav-space, 112px) + 2rem) 1.5rem 4rem;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: var(--font-mono);
   isolation: isolate;
+  font-family: var(--font-mono);
+  background: var(--indigo);
 }
 
-/* Imagem numa camada própria (::before), um pouco mais alta que o hero, para
-   o parallax ter folga; véus de contraste por cima (::after). */
-.hero-section::before,
-.hero-section::after {
+/* Ilustração com 80% de opacidade sobre o índigo, como no Figma. */
+.hero-section::before {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  inset: 0;
   z-index: -1;
-  pointer-events: none;
-}
-
-.hero-section::before {
-  top: 0;
-  height: 115%;
-  background: url('/login-background.jpg') 30% center / cover no-repeat;
+  background: url('/login-background.jpg') var(--hero-bg-x, 30%) center / cover no-repeat;
   /* WebP (113 KB contra 187 KB do JPEG); o JPEG fica para quem não suporta. */
   background-image: image-set(
     url('/login-background.webp') type('image/webp'),
     url('/login-background.jpg') type('image/jpeg')
   );
+  opacity: 0.8;
+  /* A base da imagem esfuma no índigo: sem linha de corte para a seção seguinte. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  pointer-events: none;
 }
 
-.hero-section::after {
-  inset: 0;
-  background:
-    /* escurece o centro para o texto e funde a base com a página */
-    radial-gradient(ellipse 55% 45% at 50% 48%, rgba(4, 8, 30, 0.55), transparent 75%),
-    linear-gradient(to bottom, rgba(4, 6, 22, 0.35), transparent 30%, transparent 70%, var(--background) 100%);
-}
-
-/* Parallax e saída do texto guiados pela rolagem (CSS scroll-driven, sem JS).
-   Navegador sem suporte simplesmente não anima. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-section::before {
-      animation: hero-parallax linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100vh;
-    }
-
-    .hero-content {
-      animation: hero-content-out linear both;
-      animation-timeline: scroll(root);
-      animation-range: 5vh 90vh;
-    }
+/* Parallax (--hero-y = rolagem em px, atualizado pelo Hero.jsx): a imagem
+   desce a 35% da rolagem (fica "mais longe") e o texto sobe 12%, esmaecendo.
+   Move-se a posição do fundo, não a camada: o esfumado da base (máscara)
+   continua preso ao fim da seção, sem linha de corte. */
+/* Só em telas grandes com mouse: no celular, redesenhar a imagem a cada
+   quadro pode engasgar a rolagem. */
+@media (hover: hover) and (min-width: 900px) {
+  .hero-section::before {
+    background-position: var(--hero-bg-x, 30%) calc(50% + var(--hero-y, 0) * 0.35px);
   }
 }
 
-@keyframes hero-parallax {
-  from { transform: translateY(0); }
-  to { transform: translateY(-13%); }
-}
-
-@keyframes hero-content-out {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-48px); }
+.hero-content {
+  transform: translate3d(0, calc(var(--hero-y, 0) * -0.12px), 0);
+  opacity: clamp(0, calc(1 - var(--hero-y, 0) / 650), 1);
+  will-change: transform, opacity;
 }
 
 .hero-content {
-  position: relative;
   max-width: 760px;
   margin: 0 auto;
   display: flex;
@@ -88,88 +64,92 @@
 }
 
 .hero-title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.25rem, 6vw, 60px);
+  font-weight: 600;
+  line-height: 1.2;
   color: #fff;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
 }
 
 .hero-subtitle {
-  margin: 0 0 1.75rem;
-  font-size: clamp(1.1rem, 2.6vw, 1.75rem);
-  font-weight: 700;
-  color: var(--mono-cyan);
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  margin: 0.25rem 0 1.5rem;
+  font-size: clamp(1.25rem, 3.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--cyan);
+}
+
+.hero-amp {
+  color: var(--yellow);
 }
 
 .hero-description {
-  max-width: 34rem;
-  margin: 0 0 2.25rem;
-  font-size: clamp(0.8rem, 1.4vw, 0.9rem);
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+  max-width: 531px;
+  margin: 0 0 3.1rem;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #fff;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1rem;
+  gap: 28px;
 }
 
 .hero-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0.6rem 1.25rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  min-width: 180px;
+  height: 44px;
+  padding: 0 1rem;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.2s ease;
+}
+
+.hero-btn:hover {
+  color: #fff;
+  text-shadow: none;
+  transform: translateY(-1px);
 }
 
 .hero-btn-primary {
-  color: #fff;
-  background: linear-gradient(180deg, #2bb8e0, #1597c4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 20px rgba(34, 211, 238, 0.25);
-}
-.hero-btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 26px rgba(34, 211, 238, 0.4);
+  background: linear-gradient(90deg, #2af3ff, #199299);
+  background: linear-gradient(90deg in oklch, #2af3ff, #199299);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
-/* Secundário em vidro, no mesmo idioma do menu. */
-.hero-btn-secondary {
-  color: #fff;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+.hero-btn-primary:hover {
+  filter: brightness(1.08);
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
+
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .hero-btn-secondary:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .hero-btn:focus-visible {
-  outline: 2px solid var(--mono-cyan);
+  outline: 2px solid var(--cyan);
   outline-offset: 3px;
 }
 
 @media (max-width: 600px) {
-  .hero-section::before {
-    background-position: 22% center;
-  }
+  .hero-section { --hero-bg-x: 22%; }
+  .hero-actions { gap: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-btn { transition: none; }
-  .hero-btn-primary:hover { transform: none; }
+  .hero-btn:hover { transform: none; }
 }
