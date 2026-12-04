@@ -26,12 +26,6 @@
   text-align: center;
 }
 
-/* O atraso escalonado vem do JSX; sem fill-mode "both" o card aparece
-   durante o atraso, some no início da animação e reaparece (piscada). */
-.team-card.animate-fade-in {
-  animation-fill-mode: both;
-}
-
 .team-card:hover {
   transform: translateY(-8px);
 }
@@ -173,11 +167,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .team-card.animate-fade-in,
-  .umj-banner.animate-fade-in {
-    animation: none;
-  }
-
   .team-card,
   .member-avatar {
     transition: none;

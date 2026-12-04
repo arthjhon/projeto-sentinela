@@ -147,7 +147,7 @@ const SupportUsPage = () => {
       <div className="support-ways">
 
         {/* Colaboração (sem doação em dinheiro até existir conta oficial do projeto) */}
-        <div className="support-panel glass animate-fade-in">
+        <div className="support-panel glass">
           <div className="panel-badge collab-badge">Colaboração</div>
           <Handshake size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
           <h2>Colabore com o projeto</h2>
@@ -191,7 +191,7 @@ const SupportUsPage = () => {
         </div>
 
         {/* Parceria */}
-        <div className="support-panel glass animate-fade-in" style={{ animationDelay: '0.15s' }}>
+        <div className="support-panel glass">
           <div className="panel-badge corp-badge">Patrocínio</div>
           <Building2 size={32} color="var(--warning)" style={{ marginBottom: '1rem' }} />
           <h2>Parceria Corporativa</h2>

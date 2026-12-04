@@ -19,7 +19,7 @@ const ALVOS = [
 // com fade; o menu e o rodapé ficam sempre visíveis.
 const FORA = '.hero-section, .page-hero, .public-navbar, .site-footer, .pix-toast-area';
 
-const PASSO_MS = 80;   // atraso entre itens da mesma grade
+const PASSO_MS = 80;   // atraso entre itens que entram juntos
 const MAX_PASSOS = 5;  // a cascata não passa de ~400 ms
 
 export function useScrollReveal(containerRef, chave) {
@@ -28,9 +28,13 @@ export function useScrollReveal(containerRef, chave) {
     if (!raiz || typeof IntersectionObserver === 'undefined') return undefined;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return undefined;
 
+    // A cascata conta só os itens que entram juntos (mesmo lote do observer),
+    // não a posição na grade: a 2ª fileira começa na hora em que aparece.
     const io = new IntersectionObserver((entradas) => {
+      let passo = 0;
       for (const e of entradas) {
         if (!e.isIntersecting) continue;
+        e.target.style.setProperty('--reveal-delay', `${Math.min(passo++, MAX_PASSOS) * PASSO_MS}ms`);
         e.target.classList.add('is-visible');
         io.unobserve(e.target);
       }
@@ -47,9 +51,6 @@ export function useScrollReveal(containerRef, chave) {
         if (observados.has(el) || el.classList.contains('is-visible')) continue;
         if (el.closest(FORA) || el.parentElement?.closest('.reveal')) continue;
         observados.add(el);
-        const irmaos = [...el.parentElement.children].filter(c => c.matches(ALVOS));
-        const i = Math.min(irmaos.indexOf(el), MAX_PASSOS);
-        el.style.setProperty('--reveal-delay', `${Math.max(i, 0) * PASSO_MS}ms`);
         el.classList.add('reveal');
         io.observe(el);
       }

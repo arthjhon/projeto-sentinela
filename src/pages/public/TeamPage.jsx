@@ -101,8 +101,8 @@ const TeamPage = () => {
       </div>
 
       <div className="team-grid mt-5">
-        {teamMembers.map((member, index) => (
-          <div key={member.name} className="team-card glass animate-fade-in" style={{ animationDelay: `${index * 0.15}s` }}>
+        {teamMembers.map((member) => (
+          <div key={member.name} className="team-card glass">
             <div className="member-avatar">
               <img src={member.image} alt={member.name} width={member.width} height={member.height} loading="lazy" decoding="async" />
             </div>
@@ -136,7 +136,7 @@ const TeamPage = () => {
         ))}
       </div>
 
-      <div className="umj-banner glass mt-5 text-center animate-fade-in">
+      <div className="umj-banner glass mt-5 text-center">
         <div className="umj-banner-logos">
           <img src="/UMJ.svg" alt="Logo UMJ" className="umj-banner-logo" />
           <span className="umj-banner-divider" aria-hidden="true" />
