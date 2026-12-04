@@ -1,7 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+/* Intel One Mono oficial (github.com/intel/intel-one-mono, v1.5.0, licença
+   OFL em public/fonts/OFL.txt). A versão do Google Fonts desenha os acentos
+   fora do lugar. Não há SemiBold oficial: o peso 600 usa o Bold. */
+@font-face {
+  font-family: 'Intel One Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('/fonts/IntelOneMono-Light.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IntelOneMono-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/IntelOneMono-Italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/IntelOneMono-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Intel One Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/IntelOneMono-Bold.woff2') format('woff2');
+}
 
 :root {
   --primary: #00f0ff;
+
+  /* Identidade do Figma (dez/2026): Intel One Mono em todo o site, ciano e
+     amarelo de destaque, fundo índigo. */
+  --font-mono: 'Intel One Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --cyan: #2ad8ff;
+  --yellow: #f5c610;
+  --indigo: #0b062c;
+  --indigo-card: #231e41;
+  --ink: #000123;
   --secondary: #0a498a;
   --background: #020815;
   --surface: rgba(10, 25, 47, 0.7);
@@ -55,12 +101,18 @@
   padding: 0;
 }
 
+/* A página nunca rola para o lado: o que passar da largura da tela é cortado. */
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
 body {
-  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-mono);
   background-color: var(--background);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 

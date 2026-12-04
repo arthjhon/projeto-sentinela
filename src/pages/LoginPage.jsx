@@ -3,6 +3,9 @@ import { useNavigate, Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { Lock, User, LogIn, KeyRound, ShieldCheck } from 'lucide-react';
 import './LoginPage.css';
+// Efeito vidro — remova esta linha para voltar ao original.
+import '../styles/glass.css';
+import { PageSkeleton } from '../components/Skeleton';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -25,9 +28,7 @@ const LoginPage = () => {
   // do formulário de login antes do redirect pro dashboard.
   if (isLoading) {
     return (
-      <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: '1rem', color: '#94a3b8' }}>
-        <span>Carregando sessão...</span>
-      </div>
+      <PageSkeleton variant="cartao" label="Carregando sessão" />
     );
   }
 
@@ -92,10 +93,10 @@ const LoginPage = () => {
           <>
             <div className="login-header">
               <div className="login-logo">
-                <img src="/sentinela-escudo.svg" alt="Projeto Sentinela" className="login-logo-img" />
+                <img src="/home/logo-contraste.png" alt="Projeto Sentinela" className="login-logo-img login-logo-contraste" />
               </div>
               <h2>Acesso Restrito</h2>
-              <p>Painel de Controle - Projeto Sentinela</p>
+              <p>Painel de Controle · <span className="login-hl">Projeto Sentinela</span></p>
             </div>
 
             {error && <div className="login-error">{error}</div>}

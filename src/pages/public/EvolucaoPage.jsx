@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Rss } from 'lucide-react';
+import { Rocket } from 'lucide-react';
 import { listarPublicadas, CATEGORIA_COLORS } from '../../services/changelog';
 import { getSetting, MONITORAMENTO_INICIO_KEY } from '../../services/settings';
 import { diasDesde, marcosDeDias } from '../../utils/milestones';
 import './EvolucaoPage.css';
+import { Skeleton } from '../../components/Skeleton';
 
 function formatarDataBr(iso) {
   const [y, m, d] = iso.split('-');
@@ -61,11 +62,13 @@ const EvolucaoPage = () => {
 
   return (
     <div className="evolucao-page">
-      <div className="evolucao-hero text-center animate-fade-in">
-        <div className="evolucao-icon-wrap">
-          <Rss size={32} color="var(--primary)" />
+      <div className="evolucao-hero page-hero text-center animate-fade-in">
+        {/* Foguete em voo: o projeto decolando ao longo do tempo. */}
+        <div className="foguete-wrap" aria-hidden="true">
+          <span className="foguete-rastro"><i /><i /><i /><i /></span>
+          <Rocket size={44} className="foguete" />
         </div>
-        <h1 className="gradient-text">Evolução do Projeto</h1>
+        <h1 className="gradient-text page-title">Evolução do <span className="page-hl">Projeto</span></h1>
         <p className="evolucao-subtitle">
           Marcos, novidades e conquistas do Projeto Sentinela ao longo do tempo.
         </p>
@@ -80,7 +83,22 @@ const EvolucaoPage = () => {
 
       <div className="evolucao-timeline">
         {loading ? (
-          <p className="evolucao-empty">Carregando...</p>
+          <div role="status" aria-label="Carregando a evolução do projeto">
+            {[0, 1, 2].map(i => (
+              <div key={i} className="evolucao-item glass">
+                <Skeleton w={14} h={14} r={7} style={{ flex: 'none', marginTop: 4 }} />
+                <div className="evolucao-item-body" style={{ flex: 1 }}>
+                  <div className="evolucao-item-head">
+                    <Skeleton w={96} h={14} />
+                    <Skeleton w={78} h={20} r={999} />
+                  </div>
+                  <Skeleton w="55%" h={22} style={{ margin: '14px 0 12px' }} />
+                  <Skeleton h={13} style={{ marginBottom: 8 }} />
+                  <Skeleton w="75%" h={13} />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : error ? (
           <p className="evolucao-empty">Não foi possível carregar a evolução do projeto: {error}</p>
         ) : timeline.length === 0 ? (

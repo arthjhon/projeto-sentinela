@@ -159,13 +159,13 @@ const MonitoringPage = () => {
   return (
     <div className="monitoring-page">
       {/* Header */}
-      <div className="mon-header">
+      <div className="mon-header page-hero page-hero-left">
         <div className="mon-title-group">
           <div className={`live-badge ${isLive ? 'live' : 'offline'}`}>
             <span className="live-dot" />
             {mockEnabled ? 'SIMULADO' : isLive ? 'AO VIVO' : BUOY.deviceId ? 'SEM SINAL' : 'SEM HARDWARE'}
           </div>
-          <h1 className="mon-title">Monitoramento Estuarino</h1>
+          <h1 className="mon-title page-title">Monitoramento <span className="page-hl">Estuarino</span></h1>
           <p className="mon-subtitle">{subtitle}</p>
         </div>
         <div className="mon-header-actions">

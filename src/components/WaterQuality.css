@@ -1,134 +1,250 @@
+/* "O que observamos no estuário" — Figma dez/2026. Cards de 370px:
+   medidos com 400px de altura, planejados com 290px. */
 .water-quality-section {
   position: relative;
-  z-index: 10;
-  padding-top: 4rem;
-}
-
-.parameters-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-/* Mesmo tratamento dos .metric-card do /monitoramento: cor do parametro em
-   --c (vinda de src/config/waterQuality.js), filete no topo e brilho radial.
-   Sem valor "medido" nem selo de status: a secao e explicativa, nao telemetria. */
-.parameter-card {
-  --c: var(--primary);
-  position: relative;
+  padding: 124px 1.5rem 90px;
+  font-family: var(--font-mono);
   overflow: hidden;
-  padding: 2rem;
-  border-top: 2px solid var(--c);
-  transition: transform 0.3s ease, background 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
 }
 
-.parameter-card::before {
-  content: '';
+/* Ondas decorativas nas laterais, na altura do subtítulo. */
+.wq-wave {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--c) 8%, transparent), transparent 70%);
+  top: 237px; /* centro da onda, na altura do subtítulo */
+  /* 365 px como no Figma (1440), mas nunca além do espaço livre ao lado
+     do subtítulo (697 px centralizado) — com 24 px de folga. */
+  width: clamp(0px, calc((100% - 697px) / 2 - 24px), 365px);
+  height: auto;
   pointer-events: none;
 }
+.wq-wave-left { left: 0; transform: translateY(-50%); }
+.wq-wave-right { right: 0; transform: translateY(-50%) scaleX(-1); }
 
-.parameter-card:hover {
-  transform: translateY(-5px);
-  background: rgba(10, 25, 47, 0.9);
+/* ── Cabeçalho ─────────────────────────────── */
+.wq-header {
+  position: relative;
+  max-width: 866px;
+  margin: 0 auto 101px;
+  text-align: center;
 }
 
-.param-planned { border-top-style: dashed; }
+.wq-title {
+  margin: 0 0 20px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.75rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: #fff;
+}
 
-.param-header {
+.wq-hl { color: var(--cyan); }
+
+.wq-subtitle {
+  max-width: 697px;
+  margin: 0 auto;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* ── Cards ─────────────────────────────────── */
+.parameters-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 370px));
+  justify-content: center;
+  gap: 20px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.parameter-card {
   position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
+  flex-direction: column;
+  border-radius: 20px;
+  /* contorno fino claro; a borda direita grossa vem de cada variante */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .param-icon {
-  width: 48px;
-  height: 48px;
   flex-shrink: 0;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--c);
-  background: color-mix(in srgb, var(--c) 12%, transparent);
-}
-
-.status-badge {
-  padding: 0.3rem 0.75rem;
-  border-radius: 99px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-}
-
-.badge-monitored {
-  color: var(--c);
-  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  background: color-mix(in srgb, var(--c) 8%, transparent);
-}
-.badge-planned {
-  color: var(--text-muted);
-  border: 1px dashed rgba(255, 255, 255, 0.25);
-}
-
-.param-body {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
 }
 
 .param-title {
-  font-size: 1.125rem;
-  font-weight: 600;
-  margin-bottom: 0.75rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 700;
   color: #fff;
 }
 
-.param-range {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin-bottom: 1rem;
-}
-
 .param-range-label {
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .param-range-value {
-  font-family: 'Outfit', sans-serif;
-  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--c);
+  line-height: 1.35;
 }
 
-.param-planned .param-range-value { color: #fff; }
-
 .param-desc {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-top: auto;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Medido: borda direita de 5px em degradê amarelo → ciano. */
+.param-monitored {
+  min-height: 400px;
+  padding: 40px 0 40px 40px;
+  border: solid transparent;
+  border-width: 0 5px 0 0;
+  background:
+    linear-gradient(rgba(0, 1, 35, 0.1), rgba(0, 1, 35, 0.1)) padding-box,
+    linear-gradient(var(--indigo), var(--indigo)) padding-box,
+    linear-gradient(to bottom, var(--yellow), var(--cyan)) border-box;
+  background:
+    linear-gradient(rgba(0, 1, 35, 0.1), rgba(0, 1, 35, 0.1)) padding-box,
+    linear-gradient(var(--indigo), var(--indigo)) padding-box,
+    linear-gradient(to bottom in oklch, var(--yellow), var(--cyan)) border-box;
+}
+
+.param-monitored .param-header {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.param-monitored .param-icon {
+  width: 50px;
+  height: 50px;
+  background: var(--cyan);
+  color: var(--indigo-card);
+}
+.param-monitored .param-icon svg { width: 26px; height: 26px; }
+
+/* Selo encostado na borda direita. */
+.status-badge {
+  flex: 1;
+  min-width: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28px 0 0 28px;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--indigo-card);
+  background: linear-gradient(90deg, var(--cyan), var(--yellow));
+  background: linear-gradient(90deg in oklch, var(--cyan), var(--yellow));
+}
+
+.param-monitored .param-title { font-size: 20px; }
+.param-monitored .param-range-label { padding-left: 5px; }
+
+.param-monitored .param-range-value {
+  margin: 10px 40px 40px 0;
+  font-size: 28px;
+  color: var(--cyan);
+  text-align: right;
+}
+
+.param-monitored .param-desc {
+  max-width: 260px;
+  padding-left: 5px;
+}
+
+/* ── Planejados ────────────────────────────── */
+.planned-heading {
+  margin: 80px 0 30px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+/* Planejado: borda direita tracejada de 3px. */
+.param-planned {
+  min-height: 290px;
+  padding: 60px 46px 40px;
+  /* Tracejado em branco translúcido: se mistura com o fundo em vez de brigar com ele. */
+  border-right: 3px dashed rgba(255, 255, 255, 0.45);
+  background: rgba(0, 1, 35, 0.1);
+}
+
+.planned-badge {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  padding: 4px 12px;
+  /* Selo simples na cor do ícone (amarelo), sem tracejado. */
+  border: 1px solid rgba(245, 198, 16, 0.4);
+  border-radius: 28px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--yellow);
+  background: rgba(245, 198, 16, 0.12);
+}
+
+.planned-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.param-planned .param-icon {
+  width: 40px;
+  height: 40px;
+  background: #1b1640;
+  color: var(--yellow);
+}
+.param-planned .param-icon svg { width: 18px; height: 18px; }
+
+.param-planned .param-title { font-size: 15px; }
+
+.param-planned .param-range-value {
+  margin: 12px 0 15px;
+  font-size: 20px;
+  color: var(--yellow);
+  text-align: center;
 }
 
 .param-source {
-  margin-top: 1.5rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  margin: 78px auto 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
   text-align: center;
+}
+
+@media (max-width: 1000px) {
+  .wq-wave { display: none; }
+}
+
+@media (max-width: 600px) {
+  .water-quality-section { padding: 72px 1.25rem 64px; }
+  .wq-header { margin-bottom: 56px; }
+  .param-monitored { min-height: 0; padding: 28px 0 28px 24px; }
+  .param-monitored .param-header { gap: 20px; margin-bottom: 28px; }
+  .param-monitored .param-range-value { margin: 10px 24px 24px 0; }
+  .param-planned { min-height: 0; padding: 56px 24px 28px; }
+  .planned-heading { margin-top: 48px; }
+  .param-source { margin-top: 40px; font-size: 13px; }
 }

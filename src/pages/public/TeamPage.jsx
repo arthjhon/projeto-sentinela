@@ -21,6 +21,14 @@ const TeamPage = () => {
       socials: { linkedin: '', github: 'https://github.com/arthjhon', email: '' }
     },
     {
+      name: 'Maryana Raphaely',
+      role: 'UI/UX, front-end & identidade visual',
+      bio: 'Desenha e desenvolve a interface da plataforma, testa o software e define a identidade visual do projeto.',
+      image: '/team/maryana-raphaely.jpg',
+      tag: 'Design & QA',
+      socials: { linkedin: '', github: 'https://github.com/mraphaely', email: '' }
+    },
+    {
       name: 'Maycon Vinicius',
       role: 'Desenvolvedor de Firmware',
       bio: 'Responsável pela programação do microcontrolador ESP32 embarcado nas bóias, incluindo leitura de sensores, transmissão de dados e atualizações OTA.',
@@ -64,10 +72,10 @@ const TeamPage = () => {
 
   return (
     <div className="public-page-container">
-      <div className="team-header text-center mb-5">
-        <h1 className="gradient-text mb-3">Pesquisadores do Projeto</h1>
+      <div className="team-header page-hero text-center mb-5">
+        <h1 className="gradient-text page-title mb-3">Pesquisadores do <span className="page-hl">Projeto</span></h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '700px' }}>
-Formada por estudantes e pesquisadores de Engenharia da Computação da UMJ, nossa equipe combina hardware, software e sustentabilidade para criar soluções de alto impacto.       </p>
+Formada por estudantes e pesquisadores de Engenharia da Computação e de Engenharia de Software da UMJ, nossa equipe combina hardware, software e sustentabilidade para criar soluções de alto impacto.       </p>
       </div>
 
       <div className="team-grid mt-5">

@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: flex-end;
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   overflow: hidden;
   padding: 2rem 20vw;
@@ -14,6 +15,7 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: -1;
   pointer-events: none;
   background:
@@ -187,4 +189,10 @@
 
 .mt-4 {
   margin-top: 1.5rem;
+}
+
+/* Celular: menos respiro lateral para o botão caber numa linha. */
+@media (max-width: 420px) {
+  .login-card { padding: 2.5rem 1.5rem; }
+  .login-btn { font-size: 1rem; padding-left: 0.75rem; padding-right: 0.75rem; white-space: nowrap; }
 }

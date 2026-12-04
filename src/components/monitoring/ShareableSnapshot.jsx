@@ -21,7 +21,7 @@ const S = {
     background: '#0a1524',
     border: '1px solid rgba(255,255,255,0.08)',
     borderRadius: '16px',
-    fontFamily: "'Outfit', system-ui, sans-serif",
+    fontFamily: "'Intel One Mono', ui-monospace, monospace",
     color: '#e2e8f0',
   },
   brandRow: { display: 'flex', alignItems: 'center', gap: '12px' },
@@ -51,9 +51,9 @@ const ShareableSnapshot = forwardRef(function ShareableSnapshot({ reading, boia,
   return (
     <div ref={ref} style={S.card} aria-hidden="true">
       <div style={S.brandRow}>
-        {/* PNG pequeno (não o SVG de 1.2 MB nem a PNG opaca): o html2canvas
-            desenha PNG com transparência de forma confiável. */}
-        <img src="/sentinela-logo-mark.png" alt="" style={S.logo} />
+        {/* Escudo da logo contrastada (PNG pequeno com transparência: o
+            html2canvas o desenha de forma confiável). */}
+        <img src="/sentinela-escudo-contraste.png" alt="" style={S.logo} />
         <span style={S.brand}>PROJETO <span style={S.brandWhite}>SENTINELA</span></span>
       </div>
       <p style={S.sub}>{boia.id} · {boia.name} — {boia.location}</p>

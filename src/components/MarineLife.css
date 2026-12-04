@@ -1,75 +1,110 @@
+/* "Impacto na Vida Marinha" — Figma dez/2026: faixa de 714px em degradê
+   horizontal índigo → ciano, texto à esquerda e ilustração de 522 × 586. */
 .marine-life-section {
   position: relative;
-  z-index: 10;
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding: 64px 1.5rem;
+  font-family: var(--font-mono);
+  background: linear-gradient(90deg, rgba(22, 14, 74, 0.5), rgba(42, 216, 255, 0.5));
+  background: linear-gradient(90deg in oklch, rgba(22, 14, 74, 0.5), rgba(42, 216, 255, 0.5));
   overflow: hidden;
 }
 
 .marine-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 590px) minmax(0, 522px);
+  justify-content: center;
+  gap: 28px;
   align-items: center;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
-.marine-text {
-  max-width: 600px;
+.marine-title {
+  margin: 0 0 28px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.6rem, 3.2vw, 36px);
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff;
 }
 
 .marine-description {
-  font-size: 1.125rem;
-  color: var(--text-muted);
-  line-height: 1.8;
-  margin-bottom: 2.5rem;
+  margin: 0 0 60px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .marine-impact-list {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .impact-item {
   display: flex;
-  gap: 1.5rem;
-  align-items: flex-start;
+  gap: 17px;
+  align-items: center;
 }
 
+/* Gota de vidro de 50px com o ícone colorido. */
 .impact-icon-wrapper {
   flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  /* Vidro: quase transparente, desfoca e satura o azul de trás; leve tom
+     azul (sem o branco que, sobre o índigo, puxava para o lilás), reflexo
+     de luz no topo e borda clara fina. */
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(90, 160, 255, 0.14), rgba(42, 120, 255, 0.05));
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(180deg in oklch, rgba(90, 160, 255, 0.14), rgba(42, 120, 255, 0.05));
+  border: 1px solid rgba(160, 210, 255, 0.3);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(120, 190, 255, 0.12),
+    0 6px 18px rgba(10, 40, 120, 0.25);
 }
 
 .impact-icon {
   width: 24px;
   height: 24px;
-  color: var(--primary);
+  color: var(--cyan);
 }
 
-.impact-icon.warning { color: var(--warning); }
-.impact-icon.success { color: var(--success); }
+.impact-icon.warning { color: var(--yellow); }
+.impact-icon.success { color: #4ade80; }
 
-.impact-item h4 {
-  font-size: 1.25rem;
-  margin-bottom: 0.5rem;
+.impact-item h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
 }
 
 .impact-item p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-/* ── Lagoon scene illustration ───────────────────────── */
+/* ── Ilustração da lagoa ─────────────────────────────── */
 .marine-visual {
   position: relative;
   display: flex;
@@ -79,10 +114,10 @@
 
 .lagoon-scene {
   width: 100%;
-  max-width: 420px;
-  border-radius: 14px;
+  max-width: 522px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 0 60px rgba(0, 240, 255, 0.06), 0 24px 48px rgba(0,0,0,0.5);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
 }
 
 .lagoon-scene svg {
@@ -177,8 +212,7 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
-  .marine-visual {
-    order: -1;
-  }
+  .marine-visual { order: -1; }
+  .lagoon-scene { max-width: 420px; }
+  .marine-description { margin-bottom: 2.5rem; }
 }
