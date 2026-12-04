@@ -224,18 +224,19 @@
 }
 
 /* ── Painel ─────────────────────────────── */
-/* Figma: 280 × 473, 24 px abaixo do X, borda direita a 119 px da tela.
+/* Base no Figma (280 × 473, 24 px abaixo do X), compactado: respiro de 20 px
+   igual nos quatro lados e links, filete e "Área da equipe" na mesma borda.
    Borda em degradê ciano → amarelo, fundo rgba(8,10,34,.8). */
 .nav-panel {
   position: absolute;
   top: calc(var(--nav-h) / 2 + 35px);
   right: calc(clamp(1rem, 7vw, 100px) + clamp(0px, 1.25vw, 19px));
-  width: 280px;
+  width: 264px;
   max-width: calc(100% - 2rem);
   max-height: calc(100dvh - var(--nav-h) - 30px);
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 66px 34px 59px 46px;
+  padding: 20px;
   border-radius: 10px;
   background: rgba(8, 10, 34, 0.8);
   backdrop-filter: blur(16px);
@@ -279,23 +280,19 @@
 .nav-panel-links {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* No Figma o item ativo (Projeto) fica um pouco mais afastado dos demais. */
-.nav-panel-links li:first-child { margin-bottom: 16px; }
-
 .nav-panel-link {
   display: flex;
   align-items: center;
-  gap: 15px;
-  width: 200px;
-  max-width: 100%;
-  height: 40px;
-  padding: 0 0.75rem 0 23px;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
   border-left: 2px solid transparent;
   border-radius: 10px;
   font-size: 15px;
@@ -311,7 +308,7 @@
 }
 
 .nav-panel-link.active {
-  padding-left: 21px;
+  padding-left: 12px;
   color: #fff;
   background: rgba(217, 217, 217, 0.11);
   border-left-color: var(--yellow);
@@ -328,54 +325,40 @@
 
 .nav-panel-link.active .nav-panel-icon { color: #fff; }
 
-.nav-panel-icon img {
-  display: block;
-  width: 20px;
-  height: 20px;
-}
-
-/* Filete de 210 px, um pouco mais largo que os itens. */
 .nav-panel-divider {
-  width: 210px;
-  max-width: calc(100% + 11px);
+  width: 100%;
   height: 1px;
-  margin: 27px 0 26px -11px;
+  margin: 12px 0;
   border: 0;
-  background: rgba(42, 216, 255, 0.6);
+  background: rgba(42, 216, 255, 0.35);
 }
 
-/* "Acesso restrito": 212 × 50, degradê amarelo → turquesa a 50%. */
+/* "Área da equipe": serve só à equipe, então é o item mais discreto do
+   painel. Mesma coluna dos links; realça só ao passar o mouse. */
 .nav-panel-restrito {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  /* 6 px além da coluna dos itens de cada lado, com o conteúdo centralizado:
-     sobra a mesma folga (~24 px) antes do escudo e depois de "restrito". */
-  width: calc(100% + 12px);
-  height: 50px;
-  margin-left: -6px;
-  padding: 0 18px;
-  white-space: nowrap;
-  border: 0.5px solid #fff;
+  gap: 14px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  color: #fff;
-  background: linear-gradient(90deg, rgba(245, 207, 16, 0.5), rgba(0, 195, 208, 0.5));
-  background: linear-gradient(90deg in oklch, rgba(245, 207, 16, 0.5), rgba(0, 195, 208, 0.5));
-  transition: filter 0.2s ease;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.6);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-panel-restrito svg {
   flex: none;
-  width: 16px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
 }
 
 .nav-panel-restrito:hover {
   color: #fff;
-  filter: brightness(1.15);
+  background: rgba(217, 217, 217, 0.06);
 }
 
 @keyframes navPanelIn {

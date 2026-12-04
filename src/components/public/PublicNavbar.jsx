@@ -1,12 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Activity, Users, BookOpen, LogIn } from 'lucide-react';
+import { Home, Activity, Users, BookOpen, LogIn } from 'lucide-react';
 import './PublicNavbar.css';
 
 // Menu público do Figma (dez/2026): logo à esquerda, "Apoie a Causa"
-// sublinhado e um ícone de menu que vira X e abre um painel logo abaixo.
+// sublinhado e um ícone de menu que vira X e abre um painel logo abaixo, em
+// todas as larguras (desenho da Maryana).
 const NAV_LINKS = [
-  { name: 'Projeto', path: '/', icon: <img src="/home/icone-farol.png" alt="" width="20" height="20" /> },
+  { name: 'Projeto', path: '/', icon: <Home size={20} /> },
   { name: 'Monitoramento', path: '/monitoramento', icon: <Activity size={20} /> },
   { name: 'Entenda os dados', path: '/entenda', icon: <BookOpen size={20} /> },
   { name: 'Equipe', path: '/equipe', icon: <Users size={20} /> },
