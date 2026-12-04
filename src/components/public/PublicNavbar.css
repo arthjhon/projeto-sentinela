@@ -68,7 +68,7 @@
    ponta, como no Figma. O menu é fixo e fica sempre na visão periférica:
    movimento contínuo ali vira ruído e passa a ser ignorado. Por isso:
    - ao abrir a página a linha se desenha, com o ponto correndo na ponta;
-   - a cada 8 s um pulso de ~1 s (cometa na linha + brilho no texto) chama o
+   - a cada 5 s um pulso de ~1 s (cometa na linha + brilho no texto) chama o
      olhar, e o resto do ciclo fica parado;
    - cursor ou foco repetem o percurso do ponto.
    Só transform/opacity/filter/background-position. */
@@ -130,17 +130,17 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* 1ª animação de cada lista: entrada, uma vez (a linha se desenha e o ponto
-     acompanha a ponta). 2ª: o pulso a cada 8 s, começando aos 4 s. As três
+     acompanha a ponta). 2ª: o pulso a cada 5 s, começando aos 2,5 s. As três
      partes do pulso usam o mesmo ciclo e o mesmo atraso, então andam juntas. */
   .apoie-traco::before {
     animation:
       apoieDesenha 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieAcende 8s linear 4s infinite;
+      apoieAcende 5s linear 2.5s infinite;
   }
   .apoie-traco::after {
     animation:
       apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieCometa 8s linear 4s infinite;
+      apoieCometa 5s linear 2.5s infinite;
   }
 
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -154,7 +154,7 @@
       background: linear-gradient(105deg, #fff 42%, #c8f6ff 47%, var(--cyan) 50%, #fff7d6 53%, #fff 58%) 120% 0 / 200% 100% repeat-x;
       -webkit-background-clip: text;
       background-clip: text;
-      animation: apoieTextoBrilho 8s linear 4s infinite;
+      animation: apoieTextoBrilho 5s linear 2.5s infinite;
     }
   }
 
@@ -164,7 +164,7 @@
   .nav-btn-apoie:focus-visible .apoie-traco::after {
     animation:
       apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieCometa 8s linear 4s infinite,
+      apoieCometa 5s linear 2.5s infinite,
       apoiePontoHover 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
@@ -180,27 +180,27 @@
   to { transform: none; opacity: 1; }
 }
 
-/* Pulso (8 s): de 0 a 3 % o ponto da ponta apaga; de 4 a 15 % corre do
-   início ao fim; o resto do ciclo fica parado no estado do Figma. */
+/* Pulso (5 s): até 0,24 s o ponto da ponta apaga; de 0,32 s a 1,2 s corre
+   do início ao fim; o resto do ciclo fica parado no estado do Figma. */
 @keyframes apoieCometa {
   0% { transform: none; opacity: 1; }
-  3% { transform: none; opacity: 0; }
-  4% { transform: translateX(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
-  6% { opacity: 1; }
-  15%, 100% { transform: none; opacity: 1; }
+  4.8% { transform: none; opacity: 0; }
+  6.4% { transform: translateX(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  9.6% { opacity: 1; }
+  24%, 100% { transform: none; opacity: 1; }
 }
 
 /* A linha acende quando o cometa chega à ponta. */
 @keyframes apoieAcende {
-  0%, 11% { filter: none; }
-  16% { filter: brightness(1.6) saturate(1.2); }
-  26%, 100% { filter: none; }
+  0%, 17.6% { filter: none; }
+  25.6% { filter: brightness(1.6) saturate(1.2); }
+  41.6%, 100% { filter: none; }
 }
 
 /* Faixa de luz atravessa o texto junto com o cometa. */
 @keyframes apoieTextoBrilho {
-  0%, 4% { background-position: 120% 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
-  15%, 100% { background-position: -20% 0; }
+  0%, 6.4% { background-position: 120% 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  24%, 100% { background-position: -20% 0; }
 }
 
 @keyframes apoiePontoHover {
