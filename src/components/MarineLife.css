@@ -1,111 +1,110 @@
-/* Seção "Impacto na Vida Marinha" — protótipo de dez/2026: faixa em
-   degradê índigo → azul-petróleo, fonte mono. A cena SVG não mudou. */
+/* "Impacto na Vida Marinha" — Figma dez/2026: faixa de 714px em degradê
+   horizontal índigo → ciano, texto à esquerda e ilustração de 522 × 586. */
 .marine-life-section {
   position: relative;
-  z-index: 10;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+  padding: 64px 1.5rem;
   font-family: var(--font-mono);
-  isolation: isolate;
-}
-
-/* Faixa de ponta a ponta (o body tem overflow-x: hidden). */
-.marine-life-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, var(--indigo) 0%, #0f2a5a 45%, #1a6a96 100%);
-  z-index: -1;
-  pointer-events: none;
+  background: linear-gradient(90deg, rgba(22, 14, 74, 0.5), rgba(42, 216, 255, 0.5));
+  background: linear-gradient(90deg in oklch, rgba(22, 14, 74, 0.5), rgba(42, 216, 255, 0.5));
+  overflow: hidden;
 }
 
 .marine-content {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
+  grid-template-columns: minmax(0, 590px) minmax(0, 522px);
+  justify-content: center;
+  gap: 28px;
   align-items: center;
-}
-
-.marine-text {
-  max-width: 560px;
+  max-width: 1140px;
+  margin: 0 auto;
 }
 
 .marine-title {
-  margin: 0 0 1.75rem;
+  margin: 0 0 28px;
   font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-size: clamp(1.6rem, 3.2vw, 36px);
   font-weight: 700;
+  line-height: 1.35;
   color: #fff;
-  letter-spacing: -0.01em;
 }
 
 .marine-description {
-  margin-bottom: 3rem;
-  font-size: 0.85rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.marine-description strong,
-.marine-description em {
-  color: #fff;
+  margin: 0 0 60px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .marine-impact-list {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .impact-item {
   display: flex;
-  gap: 1.1rem;
-  align-items: flex-start;
+  gap: 17px;
+  align-items: center;
 }
 
-/* Ícone numa gota de vidro, como no menu. */
+/* Gota de vidro de 50px com o ícone colorido. */
 .impact-icon-wrapper {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04));
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  /* Vidro: quase transparente, desfoca e satura o azul de trás; leve tom
+     azul (sem o branco que, sobre o índigo, puxava para o lilás), reflexo
+     de luz no topo e borda clara fina. */
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(90, 160, 255, 0.14), rgba(42, 120, 255, 0.05));
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.28), transparent 60%),
+    linear-gradient(180deg in oklch, rgba(90, 160, 255, 0.14), rgba(42, 120, 255, 0.05));
+  border: 1px solid rgba(160, 210, 255, 0.3);
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 0 rgba(120, 190, 255, 0.12),
+    0 6px 18px rgba(10, 40, 120, 0.25);
 }
 
 .impact-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--mono-cyan);
+  width: 24px;
+  height: 24px;
+  color: var(--cyan);
 }
 
-.impact-icon.warning { color: var(--mono-yellow); }
+.impact-icon.warning { color: var(--yellow); }
 .impact-icon.success { color: #4ade80; }
 
 .impact-item h3 {
-  margin: 0 0 0.25rem;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.4;
   color: #fff;
 }
 
 .impact-item p {
-  font-size: 0.75rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-/* ── Lagoon scene illustration ───────────────────────── */
+/* ── Ilustração da lagoa ─────────────────────────────── */
 .marine-visual {
   position: relative;
   display: flex;
@@ -115,11 +114,10 @@
 
 .lagoon-scene {
   width: 100%;
-  max-width: 440px;
-  border-radius: 16px;
+  max-width: 522px;
+  border-radius: 20px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
 }
 
 .lagoon-scene svg {
@@ -214,8 +212,7 @@
     grid-template-columns: 1fr;
     gap: 3rem;
   }
-  
-  .marine-visual {
-    order: -1;
-  }
+  .marine-visual { order: -1; }
+  .lagoon-scene { max-width: 420px; }
+  .marine-description { margin-bottom: 2.5rem; }
 }

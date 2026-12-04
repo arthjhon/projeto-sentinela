@@ -76,7 +76,7 @@ const AdminLayout = () => {
         >
           <div className="sidebar-header">
             <div className="admin-logo">
-              <img src="/sentinela-escudo.svg" alt="Sentinela" className="sidebar-logo-img" />
+              <img src="/sentinela-escudo-contraste.png" alt="Sentinela" className="sidebar-logo-img" />
               <span>Sentinela</span>
             </div>
           </div>

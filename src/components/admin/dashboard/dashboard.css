@@ -76,7 +76,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.fc-valor-num { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: var(--fs-md); color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.fc-valor-num { font-family: var(--font-mono); font-weight: 700; font-size: var(--fs-md); color: #cbd5e1; font-variant-numeric: tabular-nums; }
 .fc-valor-num.is-vazio { color: var(--text-subtle); font-weight: 600; font-size: var(--fs-sm); }
 .fc-valor-nota { font-size: var(--fs-xs); color: var(--text-subtle); }
 
@@ -127,7 +127,7 @@
 .sc-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
 .sc-nome { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--text-muted); font-size: var(--fs-sm); }
 .sc-faixa { font-size: var(--fs-xs); font-weight: 700; }
-.sc-valor { font-family: 'Outfit', sans-serif; font-size: var(--fs-num); font-weight: 700; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.sc-valor { font-family: var(--font-mono); font-size: var(--fs-num); font-weight: 700; color: #cbd5e1; font-variant-numeric: tabular-nums; }
 .sc-origem { font-size: var(--fs-xs); }
 .sc-dados { display: grid; gap: var(--sp-1); margin: var(--sp-1) 0 0; font-size: var(--fs-sm); }
 .sc-dados div { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-2); }
@@ -258,7 +258,7 @@
 
 /* ── Sistema da bóia ─────────────────────────────────────── */
 .sys-disp { margin: 0; font-size: var(--fs-sm); }
-.sys-disp strong { font-family: 'Outfit', sans-serif; font-size: var(--fs-md); color: #fff; }
+.sys-disp strong { font-family: var(--font-mono); font-size: var(--fs-md); color: #fff; }
 .sys-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-3); }
 .sys-chart { min-width: 0; }
 .sys-chart-body { height: 150px; }

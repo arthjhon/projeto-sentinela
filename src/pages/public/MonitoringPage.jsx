@@ -115,7 +115,6 @@ const MonitoringPage = () => {
   const subtitle = !BUOY.id
     ? 'Nenhuma bóia cadastrada'
     : BUOY.location ? `${BUOY.id} · ${BUOY.name} — ${BUOY.location}` : `${BUOY.id} · ${BUOY.name}`;
-  const activeArea = BUOY.location?.includes('Mundaú') ? 'mundau' : 'manguaba';
 
   // 5.5 — snapshot compartilhável dos cards principais
   const snapshotRef = useRef(null);
@@ -165,13 +164,13 @@ const MonitoringPage = () => {
   return (
     <div className="monitoring-page">
       {/* Header */}
-      <div className="mon-header">
+      <div className="mon-header page-hero page-hero-left">
         <div className="mon-title-group">
           <div className={`live-badge ${isLive ? 'live' : 'offline'}`}>
             <span className="live-dot" />
             {mockEnabled ? 'SIMULADO' : isLive ? 'AO VIVO' : BUOY.deviceId ? 'SEM SINAL' : 'SEM HARDWARE'}
           </div>
-          <h1 className="mon-title">Monitoramento Estuarino</h1>
+          <h1 className="mon-title page-title">Monitoramento <span className="page-hl">Estuarino</span></h1>
           <p className="mon-subtitle">{subtitle}</p>
           <Link to="/entenda" className="mon-guide-link">Como ler estes dados →</Link>
         </div>

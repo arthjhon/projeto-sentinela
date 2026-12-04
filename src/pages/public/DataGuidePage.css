@@ -32,7 +32,7 @@
   text-align: left;
 }
 .guide-title svg {
-  color: var(--mono-yellow);
+  color: var(--yellow);
   flex-shrink: 0;
 }
 
@@ -82,7 +82,7 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--mono-cyan);
+  background: var(--cyan);
   color: var(--indigo);
 }
 
@@ -114,7 +114,7 @@
   border-radius: 16px;
   background: var(--indigo-card);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 3px solid var(--mono-cyan);
+  border-right: 3px solid var(--cyan);
 }
 
 .guide-param-planned {
@@ -123,7 +123,7 @@
 }
 .guide-param-planned .guide-param-icon {
   background: #1b2547;
-  color: var(--mono-yellow);
+  color: var(--yellow);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
@@ -196,7 +196,7 @@
   font-family: var(--font-mono);
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--mono-yellow);
+  color: var(--yellow);
 }
 .guide-ref span {
   margin-right: 0.4rem;
@@ -238,7 +238,7 @@
   color: rgba(255, 255, 255, 0.88);
 }
 .guide-limits li::marker {
-  color: var(--mono-yellow);
+  color: var(--yellow);
 }
 
 /* ── Perguntas frequentes ───────────────────── */
@@ -283,13 +283,13 @@
   transform: translateY(-50%);
   font-size: 1.3rem;
   font-weight: 400;
-  color: var(--mono-cyan);
+  color: var(--cyan);
 }
 .guide-faq-item[open] summary::after {
   content: '−';
 }
 .guide-faq-item summary:focus-visible {
-  outline: 2px solid var(--mono-cyan);
+  outline: 2px solid var(--cyan);
   outline-offset: 2px;
   border-radius: 12px;
 }
@@ -302,7 +302,7 @@
 }
 .guide-faq-answer a,
 .guide-refs a {
-  color: var(--mono-cyan);
+  color: var(--cyan);
   text-decoration: underline;
   text-underline-offset: 3px;
 }

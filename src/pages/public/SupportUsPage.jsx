@@ -5,6 +5,7 @@ import { getSetting, FUNDING_GOAL_KEY } from '../../services/settings';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import './SupportUsPage.css';
+import { Skeleton } from '../../components/Skeleton';
 
 const IMPACT_STATS = [
   { value: 'P&D',  label: 'Fase Atual' },
@@ -52,7 +53,7 @@ const SupportUsPage = () => {
     'Como empresas, laboratórios, comunidades e órgãos públicos podem apoiar o monitoramento das lagoas Mundaú e Manguaba.',
   );
   // 5.3 — dias monitorados (sempre dado real do Influx)
-  const { dias } = useDiasMonitorados();
+  const { dias, carregando: carregandoDias } = useDiasMonitorados();
 
   // 5.4 — meta de financiamento, configurada no painel admin
   const [funding, setFunding] = useState(null);
@@ -79,7 +80,9 @@ const SupportUsPage = () => {
   const stats = [
     ...IMPACT_STATS,
     {
-      value: dias == null ? '—' : dias.toLocaleString('pt-BR'),
+      value: carregandoDias
+        ? <Skeleton className="skeleton-inline" w="2.4ch" h="0.9em" />
+        : dias == null ? '—' : dias.toLocaleString('pt-BR'),
       label: 'Dias Monitorados',
     },
   ];
@@ -88,11 +91,11 @@ const SupportUsPage = () => {
     <div className="support-page">
 
       {/* ── Hero ─────────────────────────────── */}
-      <div className="support-hero text-center animate-fade-in">
+      <div className="support-hero page-hero text-center animate-fade-in">
         <div className="support-heart-wrap">
-          <Heart size={36} fill="rgba(239,68,68,0.25)" color="var(--danger)" />
+          <Heart size={36} fill="rgba(245,198,16,0.25)" color="var(--yellow)" />
         </div>
-        <h1 className="gradient-text">Apoie a Proteção das Lagoas</h1>
+        <h1 className="gradient-text page-title">Apoie a <span className="page-hl">Proteção</span> das Lagoas</h1>
         <p className="support-subtitle">
           O Projeto Sentinela é feito por estudantes da UMJ, com apoio do Programa Centelha 3 Alagoas.
           Parcerias com empresas, instituições e comunidades do estuário ajudam a levar mais sensores e mais presença às lagoas Mundaú e Manguaba.
@@ -144,7 +147,7 @@ const SupportUsPage = () => {
       <div className="support-ways">
 
         {/* Colaboração (sem doação em dinheiro até existir conta oficial do projeto) */}
-        <div className="support-panel glass animate-fade-in">
+        <div className="support-panel glass">
           <div className="panel-badge collab-badge">Colaboração</div>
           <Handshake size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
           <h2>Colabore com o projeto</h2>
@@ -188,7 +191,7 @@ const SupportUsPage = () => {
         </div>
 
         {/* Parceria */}
-        <div className="support-panel glass animate-fade-in" style={{ animationDelay: '0.15s' }}>
+        <div className="support-panel glass">
           <div className="panel-badge corp-badge">Patrocínio</div>
           <Building2 size={32} color="var(--warning)" style={{ marginBottom: '1rem' }} />
           <h2>Parceria Corporativa</h2>

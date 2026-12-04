@@ -19,6 +19,7 @@
   width: 100%;
   max-width: 720px;
   max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
   display: flex;
   flex-direction: column;
   color: var(--text);

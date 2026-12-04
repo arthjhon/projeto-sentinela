@@ -19,7 +19,7 @@
    .btn-primary sozinho -> autossuficiente (admin)
    O seletor composto .btn.btn-primary tem especificidade maior, entao
    vence sempre — sem depender da ordem das regras.
-   Fonte: font-family: inherit (Outfit, nunca o Arial do <button>). O atalho
+   Fonte: font-family: inherit (a fonte do site, nunca o Arial do <button>). O atalho
    `font: inherit` aqui mudaria também tamanho e line-height dos botões públicos
    e do login; no painel ele vale inteiro, via admin-shared.css. */
 
@@ -182,7 +182,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-mono);
   font-size: 2.5rem;
 }
 
