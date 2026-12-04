@@ -65,11 +65,13 @@
 }
 
 /* "Apoie a Causa": linha em degradê amarelo → ciano com um ponto de luz na
-   ponta, como no Figma. Movimento só com propósito (o menu é fixo e fica
-   sempre na visão periférica; animação contínua ali vira ruído e passa a ser
-   ignorada): a linha se desenha uma vez ao abrir a página, com o ponto
-   correndo na ponta, e repete o percurso quando o cursor ou o foco chegam.
-   Só transform/opacity/filter. */
+   ponta, como no Figma. O menu é fixo e fica sempre na visão periférica:
+   movimento contínuo ali vira ruído e passa a ser ignorado. Por isso:
+   - ao abrir a página a linha se desenha, com o ponto correndo na ponta;
+   - a cada 8 s um pulso de ~1 s (cometa na linha + brilho no texto) chama o
+     olhar, e o resto do ciclo fica parado;
+   - cursor ou foco repetem o percurso do ponto.
+   Só transform/opacity/filter/background-position. */
 .nav-btn-apoie {
   position: relative;
   padding: 0.35rem 0 0.5rem;
@@ -127,14 +129,43 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Entrada, uma vez: a linha se desenha e o ponto acompanha a ponta. */
-  .apoie-traco::before { animation: apoieDesenha 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
-  .apoie-traco::after { animation: apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both; }
+  /* 1ª animação de cada lista: entrada, uma vez (a linha se desenha e o ponto
+     acompanha a ponta). 2ª: o pulso a cada 8 s, começando aos 4 s. As três
+     partes do pulso usam o mesmo ciclo e o mesmo atraso, então andam juntas. */
+  .apoie-traco::before {
+    animation:
+      apoieDesenha 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
+      apoieAcende 8s linear 4s infinite;
+  }
+  .apoie-traco::after {
+    animation:
+      apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
+      apoieCometa 8s linear 4s infinite;
+  }
 
-  /* Nome de animação diferente para recomeçar a cada hover/foco. */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .apoie-texto {
+      color: transparent;
+      /* Faixa no meio de um fundo com 2× a largura: a posição x leva o
+         centro da faixa a (1 − x) × largura do texto. De 120 % a −20 % ela
+         entra e sai por inteiro, na mesma reta do cometa. Repetido na
+         horizontal para o texto nunca ficar sem fundo (a cópia da faixa
+         fica sempre fora do texto). */
+      background: linear-gradient(105deg, #fff 42%, #c8f6ff 47%, var(--cyan) 50%, #fff7d6 53%, #fff 58%) 120% 0 / 200% 100% repeat-x;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: apoieTextoBrilho 8s linear 4s infinite;
+    }
+  }
+
+  /* Hover/foco: o percurso do ponto entra no FIM da lista. As outras duas
+     seguem na mesma posição e não recomeçam quando o cursor sai. */
   .nav-btn-apoie:hover .apoie-traco::after,
   .nav-btn-apoie:focus-visible .apoie-traco::after {
-    animation: apoiePontoHover 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation:
+      apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
+      apoieCometa 8s linear 4s infinite,
+      apoiePontoHover 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
@@ -149,6 +180,29 @@
   to { transform: none; opacity: 1; }
 }
 
+/* Pulso (8 s): de 0 a 3 % o ponto da ponta apaga; de 4 a 15 % corre do
+   início ao fim; o resto do ciclo fica parado no estado do Figma. */
+@keyframes apoieCometa {
+  0% { transform: none; opacity: 1; }
+  3% { transform: none; opacity: 0; }
+  4% { transform: translateX(-100%); opacity: 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  6% { opacity: 1; }
+  15%, 100% { transform: none; opacity: 1; }
+}
+
+/* A linha acende quando o cometa chega à ponta. */
+@keyframes apoieAcende {
+  0%, 11% { filter: none; }
+  16% { filter: brightness(1.6) saturate(1.2); }
+  26%, 100% { filter: none; }
+}
+
+/* Faixa de luz atravessa o texto junto com o cometa. */
+@keyframes apoieTextoBrilho {
+  0%, 4% { background-position: 120% 0; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  15%, 100% { background-position: -20% 0; }
+}
+
 @keyframes apoiePontoHover {
   from { transform: translateX(-100%); opacity: 0.4; }
   to { transform: none; opacity: 1; }
@@ -160,7 +214,8 @@
 }
 
 .nav-btn-apoie.is-active .apoie-traco::before,
-.nav-btn-apoie.is-active .apoie-traco::after {
+.nav-btn-apoie.is-active .apoie-traco::after,
+.nav-btn-apoie.is-active .apoie-texto {
   animation: none;
 }
 

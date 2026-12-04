@@ -83,7 +83,7 @@ const PublicNavbar = () => {
             aria-current={isActive('/apoie') ? 'page' : undefined}
             onClick={close}
           >
-            Apoie a Causa
+            <span className="apoie-texto">Apoie a Causa</span>
             <span className="apoie-traco" aria-hidden="true" />
           </Link>
           <button
