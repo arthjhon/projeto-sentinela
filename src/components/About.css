@@ -1,133 +1,92 @@
-/* Seção "O coração de Alagoas" — protótipo de dez/2026: faixa em degradê
-   amarelo → verde → azul-petróleo, cards de vidro claro, fonte mono. */
+/* "O coração de Alagoas" — Figma dez/2026: faixa de 820px em degradê do
+   amarelo ao ciano (50%), cards de vidro claro com raio de 28px. */
 .about-section {
   position: relative;
-  z-index: 10;
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
+  margin-top: 70px;
+  padding: 84px 1.5rem 84px;
   font-family: var(--font-mono);
-  isolation: isolate;
+  background: linear-gradient(to bottom, var(--yellow) 0%, rgba(42, 216, 255, 0.5) 50%, rgba(42, 216, 255, 0.5) 100%);
+  background: linear-gradient(to bottom in oklch, var(--yellow) 0%, rgba(42, 216, 255, 0.5) 50%, rgba(42, 216, 255, 0.5) 100%);
+  scroll-margin-top: 0;
 }
 
-/* Faixa de ponta a ponta (o body tem overflow-x: hidden). */
-.about-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    to bottom,
-    #e9c319 0%,
-    #8fa86a 22%,
-    #3f8a8e 38%,
-    #1a6f95 50%,
-    #1a6f95 100%
-  );
-  z-index: -1;
-  pointer-events: none;
+.about-inner {
+  max-width: 1042px;
+  margin: 0 auto;
 }
 
 /* ── Cabeçalho ─────────────────────────────── */
 .about-header {
-  margin-bottom: 3.5rem;
+  margin-bottom: 70px;
   text-align: center;
 }
 
-/* Filete branco acima do título. */
 .about-header::before {
   content: '';
   display: block;
-  width: min(220px, 50%);
+  width: min(380px, 70%);
   height: 2px;
-  margin: 0 auto 1.75rem;
-  border-radius: 2px;
-  background: rgba(255, 255, 255, 0.85);
+  margin: 0 auto 23px;
+  background: #fff;
 }
 
 .about-title {
-  margin: 0 0 0.75rem;
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.5;
   color: #fff;
-  /* Sobre a parte amarela do degradê o branco perde contraste. */
-  text-shadow: 0 2px 14px rgba(15, 40, 60, 0.45);
 }
 
 .about-subtitle {
-  max-width: 30rem;
+  max-width: 531px;
   margin: 0 auto;
-  font-size: 0.8rem;
-  line-height: 1.55;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
   color: #fff;
-  text-shadow: 0 1px 10px rgba(15, 40, 60, 0.45);
 }
 
-/* ── Cards de vidro claro ──────────────────── */
+/* ── Cards ─────────────────────────────────── */
 .about-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: 2rem;
-  max-width: 880px;
-  margin: 0 auto 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 42px;
+  margin-bottom: 42px;
 }
 
 .about-card {
-  padding: 1.5rem 1.75rem 1.75rem;
-  border-radius: 10px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.12));
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 10px 30px rgba(6, 30, 60, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  transition: transform 0.3s ease;
-}
-
-.about-card:hover {
-  transform: translateY(-3px);
-}
-
-.about-card-head {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-/* Ícone numa gota de vidro, como no menu e na seção da vida marinha. */
-.card-icon-wrapper {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--mono-cyan);
-  background: linear-gradient(180deg, rgba(34, 211, 238, 0.35), rgba(34, 211, 238, 0.12));
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-.card-icon {
-  width: 20px;
-  height: 20px;
+  min-height: 250px;
+  padding: 36px 40px;
+  border-radius: 28px;
+  background: rgba(217, 217, 217, 0.2);
 }
 
 .about-card h3 {
-  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 20px;
   font-family: var(--font-mono);
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: clamp(1.25rem, 2.2vw, 24px);
+  font-weight: 600;
   color: #fff;
 }
 
+.card-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--cyan);
+  stroke-width: 1.75;
+}
+
 .about-card p {
-  font-size: 0.78rem;
-  line-height: 1.6;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
   color: #fff;
 }
 
@@ -136,44 +95,42 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
-  max-width: 880px;
-  margin: 0 auto;
-  padding: 2rem 1.5rem;
-  border-radius: 10px;
-  border: 1.5px dashed rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.14);
+  margin: 0;
+  padding: 29px 1.5rem;
+  border-radius: 28px;
+  background: rgba(217, 217, 217, 0.2);
   text-align: center;
 }
 
 .stat-item {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  align-items: center;
+}
+
+/* Divisória fina entre os números (some quando empilham no celular). */
+.stat-item + .stat-item {
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .stat-value {
-  font-family: var(--font-mono);
-  font-size: clamp(1.8rem, 4vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  color: var(--mono-yellow);
-  text-shadow: 0 2px 12px rgba(10, 40, 70, 0.35);
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--yellow);
 }
 
 .stat-label {
-  font-size: 0.75rem;
-  font-weight: 700;
+  margin-top: 0.25rem;
+  font-size: 15px;
+  font-weight: 600;
   color: #fff;
 }
 
-@media (max-width: 540px) {
-  .about-stats {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .about-card { transition: none; }
-  .about-card:hover { transform: none; }
+@media (max-width: 600px) {
+  .about-section { margin-top: 0; padding: 56px 1.25rem; }
+  .about-card { padding: 28px 24px; }
+  .about-stats { grid-template-columns: 1fr; gap: 1.25rem; }
+  .stat-item + .stat-item { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.14); padding-top: 1.25rem; }
 }

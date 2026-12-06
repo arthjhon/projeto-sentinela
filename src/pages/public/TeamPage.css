@@ -20,16 +20,10 @@
   background:
     linear-gradient(var(--indigo-card), var(--indigo-card)) padding-box,
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 55%, transparent 90%) border-box,
-    linear-gradient(to bottom, var(--mono-yellow), var(--mono-cyan)) border-box;
+    linear-gradient(to bottom, var(--yellow), var(--cyan)) border-box;
   transition: transform 0.3s ease;
   overflow: hidden;
   text-align: center;
-}
-
-/* O atraso escalonado vem do JSX; sem fill-mode "both" o card aparece
-   durante o atraso, some no início da animação e reaparece (piscada). */
-.team-card.animate-fade-in {
-  animation-fill-mode: both;
 }
 
 .team-card:hover {
@@ -43,7 +37,7 @@
   border-radius: 50%;
   background: var(--indigo);
   padding: 0.3rem;
-  border: 2px solid var(--mono-cyan);
+  border: 2px solid var(--cyan);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -71,7 +65,7 @@
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 700;
-  background: linear-gradient(90deg, var(--mono-cyan), var(--mono-yellow));
+  background: linear-gradient(90deg, var(--cyan), var(--yellow));
   color: var(--indigo);
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -82,13 +76,13 @@
   font-size: 1.4rem;
   color: #fff;
   margin-bottom: 0.2rem;
-  font-family: 'Outfit', sans-serif;
+  font-family: var(--font-mono);
 }
 
 .member-role {
   font-size: 0.95rem;
   font-weight: 500;
-  color: var(--mono-cyan);
+  color: var(--cyan);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -128,7 +122,7 @@
 }
 
 .social-btn:hover {
-  color: var(--mono-cyan);
+  color: var(--cyan);
   background: rgba(34, 211, 238, 0.14);
 }
 
@@ -137,6 +131,7 @@
   padding: 3rem 2rem;
   border-radius: 16px;
   background: linear-gradient(90deg, rgba(16, 25, 45, 0.8) 0%, rgba(5, 10, 20, 0.9) 100%);
+  background: linear-gradient(90deg in oklch, rgba(16, 25, 45, 0.8) 0%, rgba(5, 10, 20, 0.9) 100%);
   border: 1px solid rgba(0, 240, 255, 0.2);
 }
 
@@ -172,11 +167,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .team-card.animate-fade-in,
-  .umj-banner.animate-fade-in {
-    animation: none;
-  }
-
   .team-card,
   .member-avatar {
     transition: none;

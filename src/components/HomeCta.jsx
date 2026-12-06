@@ -2,18 +2,18 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './HomeCta.css';
 
-// Fecho da home: convite para a próxima ação antes do rodapé. Reaproveita os
-// botões do hero (.hero-btn em Hero.css, carregado no mesmo chunk).
+// Fecho da home (Figma dez/2026): convite para acompanhar ou apoiar.
 const HomeCta = () => (
-  <section className="home-cta section-container">
-    <div className="home-cta-card" data-reveal="scale">
+  <section className="home-cta">
+    <div className="home-cta-card">
+      <img src="/home/chat-quote.svg" alt="" className="home-cta-icon" width="81" height="74" aria-hidden="true" />
       <h2 className="home-cta-title">Quer acompanhar ou apoiar o projeto?</h2>
       <p className="home-cta-text">
-        Veja as leituras da boia no monitoramento ou ajude o Sentinela a chegar às lagoas Mundaú e Manguaba.
+        Veja as leituras da boia no monitoramento ou ajude o sentinela a chegar às lagoas Mundaú e Manguaba.
       </p>
       <div className="home-cta-actions">
-        <Link to="/monitoramento" className="hero-btn hero-btn-primary">Ver o monitoramento</Link>
-        <Link to="/apoie" className="hero-btn hero-btn-secondary">Apoie a causa</Link>
+        <Link to="/monitoramento" className="home-cta-btn home-cta-btn-glass">Ver monitoramento</Link>
+        <Link to="/apoie" className="home-cta-btn home-cta-btn-yellow">Apoie a causa</Link>
       </div>
     </div>
   </section>

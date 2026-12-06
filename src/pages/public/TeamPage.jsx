@@ -30,11 +30,11 @@ const TeamPage = () => {
       socials: { linkedin: 'https://www.linkedin.com/in/arthurjhonathas', github: 'https://github.com/arthjhon', instagram: 'https://www.instagram.com/arthjhon_/', email: '' }
     },
     {
-      name: 'Maryana Silva',
+      name: 'Maryana Raphaely',
       role: 'UI/UX, front-end e identidade visual',
       bio: 'Desenha e desenvolve a interface da plataforma, testa o software e define a identidade visual do projeto.',
-      image: '/team/maryana-silva.jpg',
-      width: 480, height: 480,
+      image: '/team/maryana-raphaely.jpg',
+      width: 400, height: 400,
       tag: 'DESIGN',
       Icon: Palette,
       socials: { linkedin: 'https://www.linkedin.com/in/maryanaraphaely6870/', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
@@ -93,16 +93,16 @@ const TeamPage = () => {
 
   return (
     <div className="public-page-container">
-      <div className="team-header text-center mb-5">
-        <h1 className="gradient-text mb-3">Quem faz o Sentinela</h1>
+      <div className="team-header page-hero text-center mb-5">
+        <h1 className="gradient-text page-title mb-3">Quem faz o <span className="page-hl">Sentinela</span></h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '700px' }}>
           Estudantes da UMJ que unem eletrônica, software e design para monitorar a água das lagoas Mundaú e Manguaba.
         </p>
       </div>
 
       <div className="team-grid mt-5">
-        {teamMembers.map((member, index) => (
-          <div key={member.name} className="team-card glass animate-fade-in" style={{ animationDelay: `${index * 0.15}s` }}>
+        {teamMembers.map((member) => (
+          <div key={member.name} className="team-card glass">
             <div className="member-avatar">
               <img src={member.image} alt={member.name} width={member.width} height={member.height} loading="lazy" decoding="async" />
             </div>
@@ -136,7 +136,7 @@ const TeamPage = () => {
         ))}
       </div>
 
-      <div className="umj-banner glass mt-5 text-center animate-fade-in">
+      <div className="umj-banner glass mt-5 text-center">
         <div className="umj-banner-logos">
           <img src="/UMJ.svg" alt="Logo UMJ" className="umj-banner-logo" />
           <span className="umj-banner-divider" aria-hidden="true" />

@@ -1,0 +1,860 @@
+/* Páginas internas do site público (Analytics, Equipe, Apoiadores, Apoie,
+   Evolução) com a linguagem visual da Home (Figma dez/2026). As páginas não
+   têm Figma próprio: este arquivo copia o padrão da Home.
+
+   Tudo fica aqui. Para voltar ao visual anterior, remova o import de
+   public-pages.css em src/pages/public/PublicLayout.jsx (os <span> de
+   destaque nos títulos e a classe page-hero nos JSX não atrapalham). */
+
+/* Topo dos cartões de pessoas e apoiadores: faixa azul que esfuma na cor do
+   cartão (#181240), com a onda luminosa cruzando a transição. */
+:root {
+  --card-faixa:
+    radial-gradient(90% 80% at 85% 0%, rgba(42, 216, 255, 0.55), transparent 60%),
+    linear-gradient(150deg in oklch, #1a7cff 0%, #0f3f9e 45%, #2b1a7a 100%);
+  /* a mesma onda luminosa de "O que observamos" (PNG transparente) */
+  --card-ondas: url('/home/onda-lateral.png');
+  /* a faixa some aos poucos (sem borda reta na base) */
+  --card-faixa-mask: linear-gradient(to bottom, #000 40%, transparent 92%);
+}
+
+/* Fundo índigo contínuo, como na Home. O clip corta na largura da tela o que
+   passa dela (a faixa do cabeçalho usa 100vw, que inclui a barra de rolagem). */
+.public-shell {
+  background: var(--indigo);
+  overflow-x: clip;
+}
+
+/* ── Cabeçalho da página ─────────────────────────────────────────────── */
+/* Faixa com a ilustração do hero da Home, bem suave, que passa por baixo do
+   menu e esfuma no índigo — sem linha de corte. */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: 2.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.page-hero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: calc(-1 * var(--nav-space, 112px) - 3rem);
+  bottom: -3rem;
+  left: calc(50% - 50vw);
+  right: calc(50% - 50vw);
+  background: url('/login-background.jpg') 30% 40% / cover no-repeat;
+  opacity: 0.35;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  pointer-events: none;
+}
+
+/* Título: branco, com a palavra-chave em ciano e o filete branco acima
+   (como "O coração de Alagoas"). */
+.page-hero .page-title {
+  margin: 0 0 18px;
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 4.5vw, 50px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  background: none;
+  -webkit-text-fill-color: #fff;
+}
+
+.page-hero .page-title::before {
+  content: '';
+  display: block;
+  width: min(380px, 60%);
+  height: 2px;
+  margin: 0 auto 26px;
+  background: #fff;
+}
+
+.page-hero .page-hl {
+  color: var(--cyan);
+  -webkit-text-fill-color: var(--cyan);
+}
+
+/* Analytics: cabeçalho alinhado à esquerda (há ações à direita). */
+.page-hero-left .page-title { font-size: clamp(1.6rem, 3.4vw, 40px); }
+.page-hero-left .page-title::before { margin-left: 0; width: min(220px, 60%); }
+
+.page-hero .subtitle,
+.page-hero .support-subtitle,
+.page-hero .evolucao-subtitle,
+.page-hero .mon-subtitle {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: #fff;
+}
+
+/* Ícones redondos do topo (coração, sinal) em vidro. */
+
+/* Coração da página Apoie: amarelo, sem vidro; mantém a onda que se
+   expande em volta (o efeito original), agora em amarelo. */
+.page-hero .support-heart-wrap {
+  border: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  animation-name: pulsoCoracaoAmarelo;
+}
+
+.page-hero .support-heart-wrap svg {
+  width: 40px;
+  height: 40px;
+}
+
+@keyframes pulsoCoracaoAmarelo {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 198, 16, 0.35); }
+  50% { box-shadow: 0 0 0 14px rgba(245, 198, 16, 0); }
+}
+
+/* Foguete da Evolução: só o ícone (sem círculo de vidro). Voa na diagonal,
+   balança de leve e solta faíscas amarelas e ciano pela cauda. */
+.page-hero .foguete-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.25rem;
+}
+
+.page-hero .foguete {
+  position: relative;
+  z-index: 1;
+  color: var(--cyan);
+  filter: drop-shadow(0 0 8px rgba(42, 216, 255, 0.45));
+}
+
+/* Rastro: sai da cauda do foguete (embaixo, à esquerda). */
+.page-hero .foguete-rastro {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  width: 0;
+  height: 0;
+}
+
+.page-hero .foguete-rastro i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 8px rgba(245, 198, 16, 0.8);
+  opacity: 0;
+}
+
+.page-hero .foguete-rastro i:nth-child(even) {
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(42, 216, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .foguete { animation: fogueteVoo 2.8s ease-in-out infinite; }
+  .page-hero .foguete-rastro i { animation: fogueteFaisca 1.2s ease-out infinite; }
+  .page-hero .foguete-rastro i:nth-child(2) { animation-delay: 0.3s; }
+  .page-hero .foguete-rastro i:nth-child(3) { animation-delay: 0.6s; }
+  .page-hero .foguete-rastro i:nth-child(4) { animation-delay: 0.9s; }
+
+  /* Ao passar o mouse, um impulso para cima. */
+  .page-hero .foguete-wrap:hover .foguete { animation: fogueteImpulso 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+@keyframes fogueteVoo {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(1px, -1px) rotate(-2deg); }
+  50% { transform: translate(7px, -11px) rotate(2deg); }
+  70% { transform: translate(5px, -8px) rotate(-1deg); }
+}
+
+@keyframes fogueteFaisca {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-34px, 34px) scale(0.2); }
+}
+
+@keyframes fogueteImpulso {
+  0% { transform: translate(0, 0); }
+  40% { transform: translate(16px, -24px) scale(1.12); }
+  100% { transform: translate(0, 0); }
+}
+
+/* ── Títulos de seção ────────────────────────────────────────────────── */
+/* Como os títulos da Home: branco, negrito, com filete amarelo → ciano. */
+.public-shell .sp-section-title,
+.public-shell .support-page .section-subtitle {
+  font-family: var(--font-mono);
+  font-size: clamp(1.35rem, 2.6vw, 30px);
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.public-shell .sp-section-title::after,
+.public-shell .support-page .section-subtitle::after {
+  content: '';
+  display: block;
+  width: 72px;
+  height: 3px;
+  margin: 0.7rem auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--yellow), var(--cyan));
+  background: linear-gradient(90deg in oklch, var(--yellow), var(--cyan));
+}
+
+/* ── Cartões ─────────────────────────────────────────────────────────── */
+/* Raio 20 e contorno claro fino, sem linha lateral; no hover o contorno
+   acende de leve. */
+:is(.public-page-container, .supporters-page, .support-page, .evolucao-page) .glass {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  background: linear-gradient(180deg, #1a1442, #0f0a31);
+  background: linear-gradient(180deg in oklch, #1a1442, #0f0a31);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 30px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+:is(.public-page-container, .supporters-page, .support-page, .evolucao-page) .glass:hover {
+  border-color: rgba(42, 216, 255, 0.35);
+}
+
+/* ── Cartão da equipe ─────────────────────────────────────────────────
+   Faixa colorida no topo com a foto, terminando em ondas sobrepostas
+   (amarelo, ciano e a cor do cartão); corpo liso, cantos bem redondos.
+   Sem a borda lateral dos outros cartões. */
+.public-page-container .team-card.glass {
+  padding: 40px 28px 30px;
+  border: 0;
+  border-radius: 36px;
+  background: #181240;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.public-page-container .team-card.glass:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(42, 216, 255, 0.25);
+}
+
+/* Grade centralizada: a última linha incompleta (ex.: 7 cartões em 3
+   colunas) fica no meio, e não encostada à esquerda. */
+.public-page-container .team-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.public-page-container .team-grid > .team-card {
+  flex: 0 0 calc((100% - 4rem) / 3);
+  min-width: 0;
+}
+
+@media (max-width: 1023px) {
+  .public-page-container .team-grid > .team-card { flex-basis: calc((100% - 2rem) / 2); }
+}
+
+@media (max-width: 680px) {
+  .public-page-container .team-grid > .team-card { flex-basis: 100%; }
+}
+
+/* A antiga linha de destaque vira a faixa do topo. */
+.public-page-container .team-card .card-top-accent {
+  display: block;
+  top: 0;
+  height: 165px;
+  background: var(--card-faixa);
+  -webkit-mask-image: var(--card-faixa-mask);
+  mask-image: var(--card-faixa-mask);
+  pointer-events: none;
+}
+
+/* A onda fica no cartão (não na faixa), senão a máscara a apagaria. */
+.public-page-container .team-card.glass::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 103px;
+  height: 108px;
+  pointer-events: none;
+  background: var(--card-ondas) center / 100% 100% no-repeat;
+}
+
+.public-page-container .team-card .member-avatar {
+  position: relative;
+  z-index: 1;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 50px;
+  padding: 0;
+  /* mesmo contorno dos medalhões de apoiadores: fino e branco, amarelo no hover */
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  transition: border-color 0.3s ease;
+  background: #181240;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.public-page-container .team-card:hover .member-avatar {
+  border-color: var(--yellow);
+  transform: none;
+}
+
+.public-page-container .team-card .member-name {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.public-page-container .team-card .member-role {
+  display: block;
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--yellow);
+}
+
+/* O ícone "<>" ficava solto quando o cargo quebrava linha. */
+.public-page-container .team-card .member-role svg { display: none; }
+
+.public-page-container .team-card .member-tag {
+  align-self: center;
+  margin: 0 0 14px;
+  padding: 5px 14px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  /* selo em vidro azul (ciano), sem degradê de cor */
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.35), transparent 60%),
+    rgba(42, 216, 255, 0.3);
+  backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: blur(12px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.public-page-container .team-card .member-bio {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Entrada do cartão em sequência, uma vez só, quando o scroll reveal o
+   mostra: o cartão sobe, a onda corre da esquerda para a direita, a foto
+   emerge da água e o texto entra em cascata. Tudo parte do --reveal-delay
+   do cartão, então a cascata entre cartões continua valendo. Sem .reveal
+   (reduzir movimento) nada disso roda. */
+@media (prefers-reduced-motion: no-preference) {
+  .public-page-container .team-card.reveal.is-visible::after {
+    animation: equipeOnda 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 200ms);
+  }
+
+  .public-page-container .team-card.reveal.is-visible .member-avatar {
+    animation: equipeFoto 0.7s cubic-bezier(0.34, 1.45, 0.64, 1) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 380ms);
+  }
+
+  .public-page-container .team-card.reveal.is-visible :is(.member-tag, .member-name, .member-role, .member-bio, .member-socials) {
+    animation: equipeTexto 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 520ms + var(--i, 0) * 60ms);
+  }
+  .public-page-container .team-card .member-name { --i: 1; }
+  .public-page-container .team-card .member-role { --i: 2; }
+  .public-page-container .team-card .member-bio { --i: 3; }
+  .public-page-container .team-card .member-socials { --i: 4; }
+
+  /* No hover a água balança devagar enquanto o ponteiro estiver no cartão.
+     A entrada continua na mesma posição da lista: assim ela não recomeça
+     (onda se desenhando de novo) quando o ponteiro sai. */
+  .public-page-container .team-card.reveal.is-visible:hover::after {
+    animation:
+      equipeOnda 0.9s cubic-bezier(0.22, 1, 0.36, 1) both,
+      equipeBalanco 2.6s ease-in-out infinite alternate;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 200ms), 0s;
+  }
+}
+
+@keyframes equipeOnda {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes equipeFoto {
+  from { opacity: 0; transform: translateY(22px) scale(0.82); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes equipeTexto {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes equipeBalanco {
+  from { transform: translateY(0) scaleY(1); }
+  to { transform: translateY(-4px) scaleY(1.08); }
+}
+
+/* Analytics: mantém as cores de cada indicador, só ganha o raio e o
+   contorno da Home. */
+.monitoring-page :is(.metric-card, .chart-card, .mon-map-section) {
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+/* ── Selos ───────────────────────────────────────────────────────────── */
+/* Como "Monitorado pela Bóia": pílula em degradê ciano → amarelo. */
+.public-page-container .member-tag,
+.support-page .panel-badge {
+  border: 0;
+  border-radius: 28px;
+  font-weight: 700;
+  color: var(--indigo-card);
+  background: linear-gradient(90deg, var(--cyan), var(--yellow));
+  background: linear-gradient(90deg in oklch, var(--cyan), var(--yellow));
+}
+
+.public-page-container .member-role { color: var(--cyan); }
+
+/* Selos dos cards da página Apoie: simples e discretos, na cor do ícone
+   do card, no canto superior direito (oposto ao ícone). */
+.support-page .support-panel.glass { position: relative; }
+
+.support-page .panel-badge {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+.support-page .panel-badge.collab-badge {
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+  background: color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.support-page .panel-badge.corp-badge {
+  color: var(--warning);
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+  background: color-mix(in srgb, var(--warning) 10%, transparent);
+}
+
+/* No celular a coluna pode encolher abaixo do conteúdo (texto longo
+   empurrava o card para fora da tela). */
+.support-page .support-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.support-page .support-panel { min-width: 0; }
+
+@media (max-width: 700px) {
+  .support-page .support-ways { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 420px) {
+  .support-page .panel-badge { top: 18px; right: 18px; font-size: 0.6rem; }
+}
+
+/* Números em destaque no ciano da Home. */
+.public-shell :is(.impact-number, .impact-value, .evolucao-counter-value) {
+  color: var(--cyan);
+  background: none;
+  -webkit-text-fill-color: var(--cyan);
+}
+
+/* ── Card "Um projeto nascido na Academia" (Equipe) ─────────────────
+   Sem a borda lateral: cantos bem redondos, contorno claro fino, brilho
+   ciano no topo e as ondas do card final da Home na base. */
+.public-page-container .umj-banner.glass {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 3.25rem 2rem 7.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(42, 216, 255, 0.16), transparent 70%),
+    linear-gradient(180deg, #181240, #000f23);
+  background:
+    radial-gradient(70% 55% at 50% 0%, rgba(42, 216, 255, 0.16), transparent 70%),
+    linear-gradient(180deg in oklch, #181240, #000f23);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.public-page-container .umj-banner.glass::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 101px;
+  z-index: -1;
+  background: url('/home/cta-ondas.jpg') center bottom / 100% 100% no-repeat;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  pointer-events: none;
+}
+
+.public-page-container .umj-banner h2 { color: #fff; }
+
+.public-page-container .umj-banner p {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.public-page-container .umj-banner-divider { background: rgba(255, 255, 255, 0.25); }
+
+@media (max-width: 600px) {
+  .public-page-container .umj-banner.glass { padding: 2.5rem 1.25rem 6.5rem; }
+}
+
+/* ── Chamadas finais ─────────────────────────────────────────────────── */
+/* Como o card "Quer acompanhar ou apoiar o projeto?": fundo #000f23,
+   filete amarelo no topo e raio 28. */
+.supporters-page .supporters-cta {
+  position: relative;
+  margin-top: 4rem;
+  padding: 3.25rem 2rem 8rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 2px solid var(--yellow);
+  border-radius: 28px;
+  background:
+    radial-gradient(55% 60% at 15% 0%, rgba(245, 198, 16, 0.14), transparent 70%),
+    radial-gradient(55% 60% at 85% 10%, rgba(42, 216, 255, 0.16), transparent 70%),
+    #000f23;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Ondas da Home na base. */
+.supporters-page .supporters-cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  z-index: -1;
+  background: url('/home/cta-ondas.jpg') center bottom / 100% 100% no-repeat;
+  mix-blend-mode: lighten;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  mask-image: linear-gradient(to bottom, transparent, #000 55%);
+  pointer-events: none;
+}
+
+/* Vaga tracejada "Sua marca", pulsando de leve. */
+.supporters-page .cta-vaga {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 132px;
+  height: 84px;
+  margin-bottom: 1.5rem;
+  border: 2px dashed rgba(245, 198, 16, 0.6);
+  border-radius: 18px;
+  color: var(--yellow);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(245, 198, 16, 0.06);
+}
+
+.supporters-page .supporters-cta h3 {
+  margin-bottom: 0.9rem;
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+  color: #fff;
+}
+
+.supporters-page .cta-hl { color: var(--cyan); }
+
+.supporters-page .supporters-cta p {
+  max-width: 560px;
+  margin: 0 auto 2rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.supporters-page .cta-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.supporters-page .cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 220px;
+  height: 52px;
+  padding: 0 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(14px) saturate(170%);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.supporters-page .cta-btn-amarelo {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(90deg, rgba(245, 198, 16, 0.85), rgba(143, 116, 9, 0.6));
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(90deg in oklch, rgba(245, 198, 16, 0.85), rgba(143, 116, 9, 0.6));
+}
+
+.supporters-page .cta-btn-vidro {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(255, 255, 255, 0.32), transparent 60%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+}
+
+.supporters-page .cta-btn:hover {
+  color: #fff;
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+}
+
+.supporters-page .cta-btn-amarelo:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 10px 30px rgba(245, 198, 16, 0.3);
+}
+
+.supporters-page .cta-btn-amarelo svg { transition: transform 0.2s ease; }
+.supporters-page .cta-btn-amarelo:hover svg { transform: translateX(4px); }
+
+.supporters-page .cta-btn:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .supporters-page .cta-vaga { animation: ctaVaga 2.6s ease-in-out infinite; }
+}
+
+@keyframes ctaVaga {
+  0%, 100% { border-color: rgba(245, 198, 16, 0.45); box-shadow: 0 0 0 0 rgba(245, 198, 16, 0); }
+  50% { border-color: rgba(245, 198, 16, 0.9); box-shadow: 0 0 22px 2px rgba(245, 198, 16, 0.22); }
+}
+
+@media (max-width: 600px) {
+  .supporters-page .supporters-cta { padding: 2.5rem 1.25rem 7rem; }
+  .supporters-page .cta-btn { flex: 1 1 100%; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supporters-page .cta-btn,
+  .supporters-page .cta-btn-amarelo svg { transition: none; }
+  .supporters-page .cta-btn:hover,
+  .supporters-page .cta-btn-amarelo:hover svg { transform: none; }
+}
+
+/* ── Cartões de apoiadores ───────────────────────────────────────────
+   Mesmo estilo do cartão da equipe; no lugar da foto, um medalhão com a
+   logo sobre o fundo do cartão (as logos azuis somem contra a faixa). */
+.supporters-page .supporter-card.glass {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 28px 32px;
+  gap: 0;
+  border: 0;
+  border-radius: 36px;
+  background: #181240;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.supporters-page .supporter-card.glass:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(42, 216, 255, 0.25);
+}
+
+.supporters-page .supporter-card::before,
+.supporters-page .supporter-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.supporters-page .supporter-card::before {
+  top: 0;
+  height: 170px;
+  background: var(--card-faixa);
+  -webkit-mask-image: var(--card-faixa-mask);
+  mask-image: var(--card-faixa-mask);
+}
+
+.supporters-page .supporter-card::after {
+  top: 92px;
+  height: 108px;
+  background: var(--card-ondas) center / 100% 100% no-repeat;
+}
+
+.supporters-page .supporter-logo-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 34px;
+  padding: 22px;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: #181240;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  transition: border-color 0.3s ease;
+}
+
+.supporters-page .supporter-card:hover .supporter-logo-wrapper { border-color: var(--yellow); }
+
+.supporters-page .supporter-logo-wrapper .supporter-logo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+}
+
+.supporters-page .kodelab-logo-wrap { gap: 4px; }
+.supporters-page .kodelab-icon-img { width: 54px; height: 54px; }
+.supporters-page .kodelab-text-img { width: 78px; }
+
+.supporters-page .supporter-info { position: relative; z-index: 1; }
+
+.supporters-page .supporter-info h2 {
+  min-height: 0;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.supporters-page .supporter-info p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 600px) {
+  .page-hero { padding-top: 1.5rem; }
+  .page-hero .page-title::before { margin-bottom: 18px; }
+}
+
+/* ── Espessura dos ícones ──────────────────────────────────────────────
+   O traço do ícone acompanha o peso do texto ao lado: medido em pixels
+   de tela (non-scaling-stroke), não escala com o tamanho do ícone. Assim
+   um ícone de 18px ao lado de texto em negrito não fica fino demais. */
+:is(.public-navbar, .public-shell) svg.lucide {
+  stroke-width: var(--icone-traco, 2px);
+}
+
+:is(.public-navbar, .public-shell) svg.lucide :is(path, line, polyline, polygon, circle, ellipse, rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Texto médio (itens do menu, peso 500). */
+.nav-panel-link { --icone-traco: 1.75px; }
+/* Títulos de card em negrito (18–22px). */
+.public-shell :is(.area-card, .impact-icon-wrapper, .param-icon, .benefit-icon, .about-card, .mission-card) { --icone-traco: 2.25px; }
+/* Ícones grandes junto aos títulos de página (50px). */
+.page-hero :is(.foguete-wrap, .support-heart-wrap) { --icone-traco: 2.75px; }
+
+/* ── Profundidade no modo escuro ───────────────────────────────────────
+   Sobre o índigo a sombra preta quase some; a profundidade vem de um
+   reflexo fino no topo, uma sombra curta firme + uma larga deslocada e um
+   halo ciano bem sutil que destaca a superfície do fundo. */
+:root {
+  --profundidade:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 1px 0 rgba(0, 0, 0, 0.5),
+    0 2px 4px rgba(0, 0, 0, 0.35),
+    0 22px 44px -14px rgba(0, 0, 0, 0.85),
+    0 0 48px -16px rgba(42, 216, 255, 0.14);
+  --profundidade-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 1px 0 rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    0 30px 56px -14px rgba(0, 0, 0, 0.9),
+    0 0 56px -12px rgba(42, 216, 255, 0.24);
+}
+
+/* Superfícies (cards e chamadas). O :is com .team-card.glass dá a todas a
+   mesma especificidade alta, para vencer as sombras antigas. */
+.public-shell :is(.about-card, .about-stats, .home-cta-card, .glass, .team-card.glass, .supporter-card.glass, .umj-banner.glass, .supporters-cta) {
+  box-shadow: var(--profundidade);
+}
+
+/* Os cards de "O que observamos" mantêm o contorno interno claro. */
+.public-shell :is(.parameter-card, .team-card.glass.parameter-card) {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), var(--profundidade);
+}
+
+/* Cards (não as chamadas grandes) sobem um pouco no hover. */
+.public-shell :is(.about-card, .parameter-card, .area-card, .support-panel, .team-card.glass, .supporter-card.glass) {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.public-shell :is(.about-card, .area-card, .support-panel, .team-card.glass, .supporter-card.glass):hover {
+  box-shadow: var(--profundidade-hover);
+  transform: translateY(-2px);
+}
+
+.public-shell :is(.parameter-card, .team-card.glass.parameter-card):hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), var(--profundidade-hover);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .public-shell :is(.about-card, .parameter-card, .area-card, .support-panel, .team-card.glass, .supporter-card.glass):hover { transform: none; }
+}
+
+/* ── Scroll trigger (hooks/useScrollReveal.js) ─────────────────────────
+   O hook marca .reveal; ao aparecer na tela ganha .is-visible. A animação
+   só preenche para trás (backwards): depois de entrar, o hover dos cards
+   (transform/sombra) volta a valer normalmente. */
+.reveal:not(.is-visible) { opacity: 0; }
+
+.reveal.is-visible {
+  animation: revelar 0.75s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
