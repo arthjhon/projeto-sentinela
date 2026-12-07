@@ -5,8 +5,8 @@
 export const CONTACT_EMAIL = '';
 
 export const INSTAGRAM = {
-  handle: '@proj.sentinela',
-  url: 'https://instagram.com/proj.sentinela',
+  handle: '@sentinelaecobr',
+  url: 'https://www.instagram.com/sentinelaecobr/',
 };
 
 export const GITHUB_URL = 'https://github.com/arthjhon/projeto-sentinela';
