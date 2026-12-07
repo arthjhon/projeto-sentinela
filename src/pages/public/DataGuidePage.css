@@ -117,9 +117,26 @@
   border-right: 3px solid var(--cyan);
 }
 
+/* Cards em linha: título, texto, faixas e fonte começam na mesma altura nos
+   cards vizinhos, mesmo com textos de tamanhos diferentes (subgrid). */
+@supports (grid-template-rows: subgrid) {
+  .guide-param {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0.9rem;
+  }
+  .guide-params { row-gap: 1.25rem; }
+  /* a fonte fica logo abaixo das faixas (alinhada entre os cards), sem ser
+     empurrada para o fundo */
+  .guide-param .guide-source { margin-top: 0; align-self: start; }
+}
+
+/* Planejado: borda tracejada no card inteiro (antes só o lado direito era
+   tracejado, e parecia um defeito). */
 .guide-param-planned {
   background: color-mix(in srgb, var(--indigo-card) 70%, var(--indigo));
-  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  border: 1px dashed rgba(255, 255, 255, 0.4);
 }
 .guide-param-planned .guide-param-icon {
   background: #1b2547;
