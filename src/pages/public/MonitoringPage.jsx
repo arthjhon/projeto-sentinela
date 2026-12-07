@@ -10,7 +10,6 @@ import { useMockMode, makeMockReading, makeMockStatus } from '../../config/mockD
 import InteractiveMap from '../../components/public/InteractiveMap';
 import WaterQualityIndex from '../../components/monitoring/WaterQualityIndex';
 import ShareableSnapshot from '../../components/monitoring/ShareableSnapshot';
-import SemaphoreCards from '../../components/monitoring/SemaphoreCards';
 import ThresholdLineChart from '../../components/monitoring/ThresholdLineChart';
 import InteractiveChart from '../../components/monitoring/InteractiveChart';
 import DeviceHealth from '../../components/monitoring/DeviceHealth';
@@ -209,7 +208,11 @@ const MonitoringPage = () => {
                   {val != null ? val.toFixed(param.decimals) : '--'}
                   {param.unit && <span className="metric-unit">{param.unit}</span>}
                 </div>
-                <span className="metric-hint">
+                {/* Status da leitura (ideal/atenção/crítico) com a cor do
+                    semáforo: antes isso vinha numa segunda fileira de cards
+                    que repetia os mesmos valores. */}
+                <span className={`metric-hint${c ? ' has-status' : ''}`} style={c ? { '--s': c.color } : undefined}>
+                  {c && <span className="metric-status-dot" aria-hidden="true" />}
                   {c ? c.text : (!BUOY.deviceId ? 'sem hardware' : !isOnline ? 'sem sinal' : 'aguardando…')}
                 </span>
               </div>
@@ -231,7 +234,6 @@ const MonitoringPage = () => {
         quando={carimboData}
       />
 
-      <SemaphoreCards reading={latestData} />
       <InteractiveChart history={history} paused={paused} onTogglePause={() => setPaused(p => !p)} />
       <ThresholdLineChart history={history} />
       <div className="mon-two-col">
@@ -244,9 +246,9 @@ const MonitoringPage = () => {
       <div className="mon-map-section glass">
         <div className="mon-map-header">
           <MapPin size={18} color="var(--primary)" />
-          <h3>Digital Twin — Mapa de Telemetria</h3>
+          <h3>Onde estão as bóias</h3>
         </div>
-        <p className="mon-map-desc">Frota do CEMM em coordenadas reais: 1 protótipo ativo (SM-01) + 2 pontos de expansão georreferenciados.</p>
+        <p className="mon-map-desc">A bóia em teste (SM-01) e os 2 pontos das lagoas onde as próximas bóias serão instaladas, nos locais reais.</p>
         <InteractiveMap activeArea="comparativo" />
       </div>
     </div>

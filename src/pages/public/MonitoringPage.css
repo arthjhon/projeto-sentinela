@@ -229,6 +229,31 @@
   opacity: 0.7;
 }
 
+/* Com leitura: o status ganha a cor do semáforo (ideal / atenção / crítico) */
+.metric-hint.has-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--s);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.metric-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s);
+  box-shadow: 0 0 8px var(--s);
+  flex-shrink: 0;
+}
+
+/* Botões dos gráficos e do mapa: o navegador não passa a fonte da página
+   para <button>, por isso eles saíam em Arial. */
+.monitoring-page button {
+  font-family: inherit;
+}
+
 /* ── Gráfico ─────────────────────────────────── */
 .chart-card {
   border-radius: 14px;
@@ -348,6 +373,30 @@
   .metric-card { flex-direction: row; align-items: center; padding: 1rem 1.25rem; border-top: none; border-left: 2px solid var(--c, var(--primary)); }
   .metric-value { font-size: 1.9rem; }
   .metric-hint { display: none; }
+  /* no celular o status continua visível (a fileira repetida que o mostrava saiu) */
+  .metric-hint.has-status { display: inline-flex; margin-left: auto; }
+
+  /* Área de toque mínima de 44px nos botões dos gráficos e do mapa */
+  .monitoring-page .mon-widget button,
+  .monitoring-page .imap-param-btn,
+  .monitoring-page .imap-toggle-btn,
+  .monitoring-page .mon-share-btn {
+    min-height: 44px;
+    font-size: 0.8rem !important;
+  }
+  .monitoring-page .imap-ctrl-btn { width: 44px; height: 44px; }
+  /* com botões mais altos, o título do gráfico fica em cima e os botões descem
+     para a linha de baixo (antes eles vazavam da borda do card) */
+  .monitoring-page .mon-widget-title { flex-wrap: wrap; gap: 10px; }
+  .monitoring-page .mon-widget-title > span:last-child { flex-wrap: wrap; }
+  .monitoring-page .mqtt-status { min-height: 44px; }
+  .monitoring-page .imap-param-selector { flex-wrap: wrap; }
+  .monitoring-page .leaflet-control-zoom a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-family: inherit;
+  }
 
   .chart-card-header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
   .chart-param-tabs { width: 100%; }
