@@ -45,7 +45,7 @@ const MarineLife = () => {
         
         <div className="marine-visual">
           <div className="lagoon-scene">
-            <svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração do ecossistema da lagoa com boia de monitoramento">
+            <svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração do ecossistema da lagoa com bóia de monitoramento">
               <defs>
                 <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#060b12"/>
