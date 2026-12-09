@@ -9,7 +9,7 @@ import { Skeleton } from '../../components/Skeleton';
 
 const IMPACT_STATS = [
   { value: 'P&D',  label: 'Fase Atual' },
-  { value: '1',    label: 'Bóia Protótipo' },
+  { value: '1',    label: 'Boia Protótipo' },
   { value: '5',    label: 'Parâmetros Planejados' },
 ];
 
@@ -30,8 +30,8 @@ const FUNDING_ITEMS = [
   {
     icon: <Wifi size={22} />,
     color: 'var(--primary)',
-    title: 'Conexão das bóias',
-    desc: 'Chips 4G/LTE (SIM7600) e planos de dados para transmissão contínua das bóias em campo.',
+    title: 'Conexão das boias',
+    desc: 'Chips 4G/LTE (SIM7600) e planos de dados para transmissão contínua das boias em campo.',
   },
   {
     icon: <Cloud size={22} />,
@@ -154,7 +154,7 @@ const SupportUsPage = () => {
           <Handshake size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
           <h2>Colabore com o projeto</h2>
           <p className="panel-desc">
-            Quem conhece as lagoas, faz análises de água ou trabalha com dados ambientais pode ajudar a bóia a medir melhor.
+            Quem conhece as lagoas, faz análises de água ou trabalha com dados ambientais pode ajudar a boia a medir melhor.
           </p>
 
           <ul className="benefits-list">
@@ -164,7 +164,7 @@ const SupportUsPage = () => {
               </div>
               <div>
                 <strong>Laboratórios e universidades</strong>
-                <p>Análises de referência para calibrar os sensores e validar as leituras da bóia.</p>
+                <p>Análises de referência para calibrar os sensores e validar as leituras da boia.</p>
               </div>
             </li>
             <li>
