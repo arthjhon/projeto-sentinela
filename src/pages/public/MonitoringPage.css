@@ -115,7 +115,7 @@
   color: var(--text-muted);
 }
 
-/* ── Seletor de bóias ────────────────────────── */
+/* ── Seletor de boias ────────────────────────── */
 .buoy-selector {
   display: flex;
   gap: 0.75rem;
