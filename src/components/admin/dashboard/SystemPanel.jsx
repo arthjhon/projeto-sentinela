@@ -51,7 +51,7 @@ function MiniGrafico({ serie, dados, periodo }) {
 }
 
 /**
- * Sistema da bóia selecionada: RSSI, latência MQTT e memória livre (status
+ * Sistema da boia selecionada: RSSI, latência MQTT e memória livre (status
  * gravado no Influx), disponibilidade no período (da série do gráfico de
  * sensores) e resumo da coleta do worker.
  * @param {{ids: string[], periodo: string, fila: Function, historico: {data, loading, error, chave},
@@ -83,7 +83,7 @@ export default function SystemPanel({ ids, periodo, fila, historico, campo, camp
   return (
     <section className="dash-section glass">
       <div className="dash-section-head">
-        <h3><Cpu size={18} className="text-primary" /> Sistema da bóia</h3>
+        <h3><Cpu size={18} className="text-primary" /> Sistema da boia</h3>
         <span className="text-muted dash-small">Período: {PERIODS[periodo].label}</span>
       </div>
 
@@ -102,7 +102,7 @@ export default function SystemPanel({ ids, periodo, fila, historico, campo, camp
       </p>
 
       {!ids.length ? (
-        <p className="text-muted">Bóia sem serial cadastrado: não há status da placa.</p>
+        <p className="text-muted">Boia sem serial cadastrado: não há status da placa.</p>
       ) : carregando ? (
         <p className="text-muted">Carregando status da placa…</p>
       ) : status.error ? (

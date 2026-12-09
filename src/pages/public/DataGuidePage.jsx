@@ -58,16 +58,16 @@ const PLANEJADOS = [
 ];
 
 const ETAPAS = [
-  { Icon: Radio, titulo: 'Leitura', texto: 'Quando está ligada, a bóia lê os sensores e envia os valores a cada 5 segundos.' },
+  { Icon: Radio, titulo: 'Leitura', texto: 'Quando está ligada, a boia lê os sensores e envia os valores a cada 5 segundos.' },
   { Icon: Database, titulo: 'Registro', texto: 'O servidor do projeto, na UMJ, recebe e guarda o histórico das leituras.' },
-  { Icon: MonitorSmartphone, titulo: 'Painel', texto: 'O Monitoramento mostra os valores ao vivo e avisa quando a bóia está sem sinal.' },
+  { Icon: MonitorSmartphone, titulo: 'Painel', texto: 'O Monitoramento mostra os valores ao vivo e avisa quando a boia está sem sinal.' },
 ];
 
 const LIMITES = [
   'Não medem bactérias nem coliformes. Por isso não dizem se a água está própria para banho.',
   'Não dizem se o sururu ou o peixe estão próprios para consumo. Isso depende de análise sanitária em laboratório.',
-  'Representam o ponto onde a bóia está, não a lagoa inteira.',
-  'Vêm de uma bóia protótipo, com a calibração dos sensores ainda em andamento. Olhe mais a tendência do que um valor isolado.',
+  'Representam o ponto onde a boia está, não a lagoa inteira.',
+  'Vêm de uma boia protótipo, com a calibração dos sensores ainda em andamento. Olhe mais a tendência do que um valor isolado.',
   'Não substituem laudo nem análise oficial.',
 ];
 
@@ -76,7 +76,7 @@ const FAQ = [
     q: 'Posso tomar banho ou pescar na lagoa com base nesses dados?',
     a: (
       <>
-        Não. A bóia não mede coliformes, que é o que define a balneabilidade. Em Alagoas, quem informa se um ponto está próprio
+        Não. A boia não mede coliformes, que é o que define a balneabilidade. Em Alagoas, quem informa se um ponto está próprio
         para banho é o IMA, no{' '}
         <a href={NOSSA_PRAIA_URL} target="_blank" rel="noopener noreferrer">Nossa Praia</a>, que inclui pontos das lagoas
         Mundaú e Manguaba.
@@ -89,11 +89,11 @@ const FAQ = [
   },
   {
     q: 'Com que frequência os dados atualizam?',
-    a: 'Quando a bóia está ligada e com conexão, a cada 5 segundos. Se ela perder o sinal, o Monitoramento mostra o aviso "sem sinal".',
+    a: 'Quando a boia está ligada e com conexão, a cada 5 segundos. Se ela perder o sinal, o Monitoramento mostra o aviso "sem sinal".',
   },
   {
-    q: 'Onde estão as bóias?',
-    a: 'Hoje o projeto tem uma bóia protótipo, planejada para a Lagoa Mundaú, em fase de testes. As próximas estão previstas para a Mundaú e a Manguaba.',
+    q: 'Onde estão as boias?',
+    a: 'Hoje o projeto tem uma boia protótipo, planejada para a Lagoa Mundaú, em fase de testes. As próximas estão previstas para a Mundaú e a Manguaba.',
   },
   {
     q: 'O que é o "Índice de Qualidade da Água" do Monitoramento?',
@@ -132,7 +132,7 @@ const FAQ = [
 const DataGuidePage = () => {
   usePageMeta(
     'Entenda os dados — Projeto Sentinela',
-    'O que a bóia do Sentinela mede, de onde vêm as faixas de referência, o que os dados não dizem e perguntas frequentes.',
+    'O que a boia do Sentinela mede, de onde vêm as faixas de referência, o que os dados não dizem e perguntas frequentes.',
   );
 
   return (
@@ -140,7 +140,7 @@ const DataGuidePage = () => {
       <header className="guide-header page-hero text-center">
         <h1 className="gradient-text page-title">Entenda os <span className="page-hl">dados</span></h1>
         <p className="subtitle mx-auto">
-          O que a bóia mede, de onde vêm as faixas de referência e o que esses números não dizem.
+          O que a boia mede, de onde vêm as faixas de referência e o que esses números não dizem.
         </p>
       </header>
 

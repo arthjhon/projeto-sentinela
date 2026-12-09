@@ -1,7 +1,7 @@
 import { formatIdade } from './format';
 import { SEM_LEITURA_MS } from './buoyConnection';
 
-// Formatos e diagnóstico de sensor da página Bóias. O estado de conexão vive em
+// Formatos e diagnóstico de sensor da página Boias. O estado de conexão vive em
 // buoyConnection.js (única definição); nada de valor default "online" / 100%.
 
 /** Coordenadas decimais do registro para exibição. */

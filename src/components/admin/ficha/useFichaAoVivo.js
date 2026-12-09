@@ -9,11 +9,11 @@ import { formatIdade } from '../../../utils/format';
 import { serialValido } from '../../../utils/deviceIds';
 
 const SEM_BOIAS = [];
-// Nada é assinado de partida: só o serial válido desta bóia (addTopics abaixo).
+// Nada é assinado de partida: só o serial válido desta boia (addTopics abaixo).
 const SEM_TOPICOS = [];
 
 /**
- * Dados ao vivo de uma bóia (MQTT desta sessão + última leitura gravada), com a mesma
+ * Dados ao vivo de uma boia (MQTT desta sessão + última leitura gravada), com a mesma
  * conexão da Visão geral. Sem serial válido não assina tópico nenhum.
  *
  * @returns {{

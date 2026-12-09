@@ -12,7 +12,7 @@
   flex-direction: column;
   padding: 2.5rem 2rem 2rem;
   border-radius: 16px;
-  /* Mesmas cores dos cards "Monitorado pela bóia" da home: fundo índigo e
+  /* Mesmas cores dos cards "Monitorado pela boia" da home: fundo índigo e
      borda direita em degradê amarelo → ciano, que some pelas bordas de cima
      e de baixo. Tokens em src/index.css. */
   border: 1px solid transparent;

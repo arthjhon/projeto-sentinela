@@ -83,7 +83,7 @@ describe('fetchHistory', () => {
     expect(data).toEqual([{ time: new Date(1000), value: 7.1 }]);
   });
 
-  it('bóia com dois seriais: uma chamada por id, resultado unido', async () => {
+  it('boia com dois seriais: uma chamada por id, resultado unido', async () => {
     const f = vi.fn()
       .mockResolvedValueOnce(v1(['time', 'mean'], [[3000, 7.5], [2000, 7.5]]))
       .mockResolvedValueOnce(v1(['time', 'mean'], [[1000, 7.0], [2000, 7.0]]));
@@ -96,7 +96,7 @@ describe('fetchHistory', () => {
     expect(data.map(d => [d.time.getTime(), d.value])).toEqual([[1000, 7.0], [2000, 7.25], [3000, 7.5]]);
   });
 
-  it('bóia sem id válido falha fechado: [] sem chamada (nunca a frota)', async () => {
+  it('boia sem id válido falha fechado: [] sem chamada (nunca a frota)', async () => {
     const f = vi.fn();
     vi.stubGlobal('fetch', f);
     for (const ids of [[], ['a"b'], ['a b', '']]) {
@@ -152,7 +152,7 @@ describe('mergeUltimas / fetchUltimasLeituras com vários seriais', () => {
 describe('fetchStatusHistory', () => {
   const cols = ['time', 'rssi', 'mqtt_latency', 'free_heap'];
 
-  it('uma bóia: uma chamada com device e período, linhas numéricas', async () => {
+  it('uma boia: uma chamada com device e período, linhas numéricas', async () => {
     const f = vi.fn().mockResolvedValue(v1(cols, [[1000, -55, 40, 150000], [2000, null, null, 140000]]));
     vi.stubGlobal('fetch', f);
     const data = await fetchStatusHistory('esp_sururu', '24h');

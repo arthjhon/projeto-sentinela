@@ -20,7 +20,7 @@ export function MaintenanceStartModal({ boiaId, onClose, onStarted }) {
     setSalvando(true);
     try {
       await iniciarManutencao(boiaId, motivo);
-      addToast(`Bóia ${boiaId} entrou em modo manutenção.`, 'success');
+      addToast(`Boia ${boiaId} entrou em modo manutenção.`, 'success');
       onStarted?.();
       onClose();
     } catch (err) {
@@ -65,9 +65,9 @@ export function MaintenanceStartModal({ boiaId, onClose, onStarted }) {
 /**
  * Painel da manutenção ABERTA. "Fechar painel" só esconde o painel (a manutenção
  * continua aberta); "Cancelar manutenção" fecha o registro de verdade;
- * "Salvar e concluir" exige notas. As notas são do dono do painel (por bóia, em
+ * "Salvar e concluir" exige notas. As notas são do dono do painel (por boia, em
  * SensorsPage): sobrevivem a fechar o painel, recolher a linha ou filtrar a busca, e
- * nunca passam para outra bóia. Se a manutenção já não está aberta (outra sessão a
+ * nunca passam para outra boia. Se a manutenção já não está aberta (outra sessão a
  * fechou), `onDesatualizado` recarrega o detalhe. `salvando` impede o envio duplo.
  */
 export function MaintenancePanel({ linha, notas, onNotas, onFecharPainel, onEncerrada, onDesatualizado }) {
@@ -84,7 +84,7 @@ export function MaintenancePanel({ linha, notas, onNotas, onFecharPainel, onEnce
     setSalvando(true);
     try {
       await finalizarManutencao(linha.id, notas);
-      addToast(`Log salvo! A bóia ${linha.id} voltou a operar em modo normal.`, 'success');
+      addToast(`Log salvo! A boia ${linha.id} voltou a operar em modo normal.`, 'success');
       onEncerrada();
     } catch (err) {
       addToast(`Não foi possível fechar a manutenção: ${err.message}`, 'error');
@@ -98,7 +98,7 @@ export function MaintenancePanel({ linha, notas, onNotas, onFecharPainel, onEnce
     setSalvando(true);
     try {
       await cancelarManutencao(linha.id, notas);
-      addToast(`Manutenção da bóia ${linha.id} cancelada.`, 'success');
+      addToast(`Manutenção da boia ${linha.id} cancelada.`, 'success');
       setConfirmarCancelar(false);
       onEncerrada();
     } catch (err) {
@@ -193,7 +193,7 @@ export function MaintenancePanel({ linha, notas, onNotas, onFecharPainel, onEnce
           )}
         >
           <p>
-            Fecha o registro de manutenção da bóia agora, com a nota &quot;cancelada&quot;. A bóia deixa de
+            Fecha o registro de manutenção da boia agora, com a nota &quot;cancelada&quot;. A boia deixa de
             aparecer como &quot;em manutenção&quot; no painel e no detector. O registro continua no histórico.
           </p>
           {notas.trim() && (

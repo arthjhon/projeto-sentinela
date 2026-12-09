@@ -1,9 +1,9 @@
-// Única definição de "a bóia está online" do painel admin. Todas as telas
-// (Visão geral, Bóias, Status, Firmware) consomem estadoConexao; nenhuma
+// Única definição de "a boia está online" do painel admin. Todas as telas
+// (Visão geral, Boias, Status, Firmware) consomem estadoConexao; nenhuma
 // deriva o estado por conta própria. Puro: sem React, sem I/O; `agoraMs` vem
 // de quem chama.
 
-/** Leitura mais velha que isto deixa a bóia 'sem-leitura' (online pelo LWT, mas muda). */
+/** Leitura mais velha que isto deixa a boia 'sem-leitura' (online pelo LWT, mas muda). */
 export const SEM_LEITURA_MS = 60000;
 
 export const ESTADOS_CONEXAO = Object.freeze([
@@ -45,7 +45,7 @@ export function leituraMsDaChegada(chegada) {
 }
 
 /**
- * Estado de conexão de UMA bóia, em ordem de precedência:
+ * Estado de conexão de UMA boia, em ordem de precedência:
  *  1. sem hardware (`temHardware === false`)            -> 'sem-hardware'
  *  2. painel fora do broker (`brokerConectado === false`) -> 'sem-broker' (o LWT guardado
  *     é velho e a falta de leitura é do painel; nunca afirma online/offline)

@@ -13,10 +13,10 @@ const CHAVES = [...TIPOS, 'saudeAtual'];
 const CARREGANDO = { estado: 'carregando' };
 
 /**
- * Leituras persistidas da ficha da bóia, uma Fonte por tipo ({estado, linhas?, erro?}).
+ * Leituras persistidas da ficha da boia, uma Fonte por tipo ({estado, linhas?, erro?}).
  * Cada fonte grava o próprio estado e descarta a resposta de um pedido superado
  * (contador por fonte). Falha de uma não afeta as outras. Quem usa deve renderizar
- * com `key={codigo}`: trocar de bóia reinicia o estado.
+ * com `key={codigo}`: trocar de boia reinicia o estado.
  *
  * @returns {{
  *   fontes: Record<'manutencao'|'calibracao'|'firmware'|'saude'|'cadastro', object>,

@@ -3,7 +3,7 @@ import { estadoMeta, ESTADO_META, TONE_RANK } from '../services/sensorHealth';
 
 // Lógica pura do painel admin (visão geral). Sem React, sem I/O.
 
-// Conexão da bóia vive em buoyConnection.js (uma definição só); reexportada
+// Conexão da boia vive em buoyConnection.js (uma definição só); reexportada
 // aqui para quem já importa daqui.
 export { SEM_LEITURA_MS, estadoConexao } from './buoyConnection';
 
@@ -58,7 +58,7 @@ export function disponibilidadeDoPeriodo(historico, chave, periodo) {
 // Qualidade do RSSI: format.js (reexportada).
 export { qualidadeSinal } from './format';
 
-/** Bóia selecionada pela URL; inválida/ausente cai na primeira e pede correção da URL. */
+/** Boia selecionada pela URL; inválida/ausente cai na primeira e pede correção da URL. */
 export function resolverSelecao(buoys, codigoUrl) {
   if (!buoys?.length) return { codigo: null, corrigir: false };
   if (codigoUrl && buoys.some((b) => b.codigo === codigoUrl)) return { codigo: codigoUrl, corrigir: false };

@@ -6,7 +6,7 @@ import { serialValido } from './deviceIds';
 import { sensorDiagnosis, formatCoords } from './buoyRuntime';
 import { LAGOA_LABEL, normalizeModo } from '../services/buoyRegistry';
 
-// Lógica pura da página Bóias (sem React, sem I/O): linhas da tabela, rótulos de
+// Lógica pura da página Boias (sem React, sem I/O): linhas da tabela, rótulos de
 // calibração/manutenção e permissões de ação. `agoraMs` sempre vem de quem chama.
 
 /** Sensores que o firmware publica em <deviceId>/sensores. `name` é também a chave
@@ -17,7 +17,7 @@ export const SENSORES_BOIA = [
   { name: 'Termômetro', key: 'temperatura' },
 ];
 
-/** Formulário de cadastro de bóia, vazio. */
+/** Formulário de cadastro de boia, vazio. */
 export const FORM_VAZIO = { id: '', deviceId: '', name: '', lagoa: 'mundau', modo: 'bancada', lat: '', lng: '' };
 
 /** Formulário de edição a partir de uma entrada do registro (ausentes viram '' / padrão). */
@@ -47,7 +47,7 @@ export function divergeFirmware(saude) {
 }
 
 /**
- * Manutenção aberta na linha da bóia. `manutencao`: registro aberto | null |
+ * Manutenção aberta na linha da boia. `manutencao`: registro aberto | null |
  * 'erro' (leitura falhou) | undefined (ainda não lida). Falha nunca some.
  */
 export function rotuloManutencaoAberta(manutencao, agoraMs) {
@@ -61,7 +61,7 @@ export function rotuloManutencaoAberta(manutencao, agoraMs) {
 
 const PERMISSOES = { cadastro: ['admin'], manutencao: ['admin', 'operador'], calibracao: ['admin', 'operador'] };
 const MOTIVO_SEM_PERMISSAO = {
-  cadastro: 'Somente administradores cadastram, editam ou removem bóias.',
+  cadastro: 'Somente administradores cadastram, editam ou removem boias.',
   manutencao: 'Seu perfil não pode registrar manutenção.',
   calibracao: 'Seu perfil não pode registrar calibração.',
 };
@@ -81,7 +81,7 @@ export function hrefHistorico(codigo) {
 const DIAG_CLASSE = { ok: 'online', 'sem-valor': 'warning', 'sem-leitura': 'offline' };
 
 /**
- * Linha da tabela de uma bóia, derivada só do que é real: registro (identidade,
+ * Linha da tabela de uma boia, derivada só do que é real: registro (identidade,
  * posição), LWT, mensagens MQTT VIVAS desta sessão (retidas não contam) e, como na
  * Visão geral, as últimas leituras GRAVADAS (`ultimas`, InfluxDB) como piso da
  * "última leitura". Conexão e hora da leitura saem de resumoBoia (a mesma função da

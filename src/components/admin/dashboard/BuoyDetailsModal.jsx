@@ -26,7 +26,7 @@ export default function BuoyDetailsModal({ buoy, statusMsg, agoraMs, onClose }) 
   const dialogRef = useRef(null);
   const [dados, setDados] = useState({ codigo: null, blocos: null });
   // Blocos independentes ({ok, valor} | {ok:false, erro}); undefined = carregando
-  // (os dados guardados ainda são de outra bóia).
+  // (os dados guardados ainda são de outra boia).
   const blocos = dados.codigo === buoy.codigo ? dados.blocos : {};
 
   // foco no título ao abrir; devolve ao elemento anterior ao fechar
@@ -79,7 +79,7 @@ export default function BuoyDetailsModal({ buoy, statusMsg, agoraMs, onClose }) 
       <div className="bdm" role="dialog" aria-modal="true" aria-labelledby="bdm-title" ref={dialogRef}>
         <header className="bdm-head">
           <div>
-            <h2 id="bdm-title" tabIndex={-1} ref={titleRef}>Detalhes da bóia</h2>
+            <h2 id="bdm-title" tabIndex={-1} ref={titleRef}>Detalhes da boia</h2>
             <p className="bdm-sub">{buoy.nome} <span className="bdm-code">{buoy.codigo}</span></p>
           </div>
           <button type="button" className="bdm-close" onClick={onClose} aria-label="Fechar"><X size={20} /></button>

@@ -37,9 +37,9 @@ export const LIMITE_AUDITORIA = 200;
 
 /** Rótulos legíveis para a UI de filtro. */
 export const AUDIT_LABELS = {
-  [AUDIT.BOIA_CRIAR]:        'Bóia criada',
-  [AUDIT.BOIA_EDITAR]:       'Bóia editada',
-  [AUDIT.BOIA_REMOVER]:      'Bóia removida',
+  [AUDIT.BOIA_CRIAR]:        'Boia criada',
+  [AUDIT.BOIA_EDITAR]:       'Boia editada',
+  [AUDIT.BOIA_REMOVER]:      'Boia removida',
   [AUDIT.BOIA_REINICIAR]:    'Placa reiniciada (comando remoto)',
   [AUDIT.MANUTENCAO_INICIO]: 'Manutenção iniciada',
   [AUDIT.MANUTENCAO_FIM]:    'Manutenção finalizada',
@@ -114,7 +114,7 @@ export async function listarAuditoria({ operador, acao, limite = LIMITE_AUDITORI
 }
 
 /**
- * Eventos de uma entidade (ex.: código da bóia) para as ações dadas, mais
+ * Eventos de uma entidade (ex.: código da boia) para as ações dadas, mais
  * recente primeiro. Lança em erro de leitura.
  */
 export async function listarAuditoriaDaEntidade(entidade, acoes, limite) {

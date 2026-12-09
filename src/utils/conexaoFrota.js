@@ -4,13 +4,13 @@ import { mensagemDaSessao, resumoBoia } from './dashboardView';
 import { serialValido } from './deviceIds';
 import { normalizeModo } from '../services/buoyRegistry';
 
-// Entrada única de "conexão da bóia" para Status e Firmware (e a mesma que Visão
-// geral e Bóias já usam): registro + MQTT desta sessão + últimas leituras GRAVADAS
-// (InfluxDB). Sem a leitura gravada, a bóia aparecia "online, sem leitura" nos
+// Entrada única de "conexão da boia" para Status e Firmware (e a mesma que Visão
+// geral e Boias já usam): registro + MQTT desta sessão + últimas leituras GRAVADAS
+// (InfluxDB). Sem a leitura gravada, a boia aparecia "online, sem leitura" nos
 // primeiros segundos dessas telas, até chegar a primeira mensagem ao vivo.
 
 /**
- * Estado de conexão e hora da última leitura de uma bóia do cadastro, pela mesma
+ * Estado de conexão e hora da última leitura de uma boia do cadastro, pela mesma
  * função da Visão geral (resumoBoia). `mensagens`/`chegadas` = messages/receivedAt
  * do useMqtt; `ultimas` = leituras gravadas só dos seriais dela.
  * @returns {{serial: string|null, modo: string, estado: string, ultimaMs: number|null}}
@@ -26,7 +26,7 @@ export function conexaoDoRegistro({ registro, mensagens, chegadas, ultimas = [],
 
 /**
  * Firmware, RSSI e uptime do /status, já formatados, com a idade da mensagem.
- * Mensagem retida: `idade` null (a chegada marca o subscribe, não a bóia) e
+ * Mensagem retida: `idade` null (a chegada marca o subscribe, não a boia) e
  * `retida` true. Ausente/inválido = null em cada campo.
  */
 export function saudeDoStatus({ status, chegada, agoraMs }) {
@@ -43,7 +43,7 @@ export function saudeDoStatus({ status, chegada, agoraMs }) {
 }
 
 /**
- * Bóias da tela de Firmware. Enquanto o cadastro carrega e não há lista, vazio:
+ * Boias da tela de Firmware. Enquanto o cadastro carrega e não há lista, vazio:
  * a semente (`fleet`) não é a frota e não deve piscar como se fosse. Identidade do
  * cadastro; `fleet` só completa metadados por código. deviceId inválido = null.
  */
@@ -58,5 +58,5 @@ export function frotaDoOta({ registro, carregando, fleet }) {
   }));
 }
 
-/** Colunas da tabela "Bóias" da tela Status (o detalhe de dispositivo mora na ficha da bóia). */
+/** Colunas da tabela "Boias" da tela Status (o detalhe de dispositivo mora na ficha da boia). */
 export const COLUNAS_STATUS_BOIAS = ['Código', 'Nome', 'Modo', 'Conexão', 'Última leitura', 'Última gravação Influx'];

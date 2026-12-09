@@ -119,7 +119,7 @@ export default function ContextoPage() {
       <RegistryErrorBanner error={isFallback ? erroRegistro : null} onRetry={reload} />
 
       <div className="ctx-controls glass">
-        <label>Bóia
+        <label>Boia
           <select value={buoy?.codigo ?? ''} onChange={e => setBuoy(e.target.value)}>
             {buoys.map(b => <option key={b.codigo} value={b.codigo}>{b.codigo} — {b.nome}</option>)}
           </select>

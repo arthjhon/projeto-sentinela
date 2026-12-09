@@ -487,7 +487,7 @@
   justify-content: flex-end;
 }
 
-/* ── Modal "Nova bóia" / "Editar": Lagoa+Modo e Lat+Long lado a lado ── */
+/* ── Modal "Nova boia" / "Editar": Lagoa+Modo e Lat+Long lado a lado ── */
 .boia-form-grid { gap: var(--sp-4); }
 .boia-form-grid .form-group-full { grid-column: 1 / -1; }
 .boia-form-grid small { font-size: var(--fs-xs); }

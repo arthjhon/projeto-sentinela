@@ -10,7 +10,7 @@ import { rotuloManutencaoAberta } from '../../../utils/boiasView';
 const INDICADOR = { ok: 'online', warn: 'warning', bad: 'offline', neutral: 'planejada' };
 
 /**
- * Linha da tabela de Bóias (identidade, localização, conexão, bateria, última
+ * Linha da tabela de Boias (identidade, localização, conexão, bateria, última
  * leitura e a manutenção aberta com os dias decorridos) mais o detalhe quando
  * expandida (`children`). A conexão vem pronta de montarLinhaBoia/estadoConexao.
  */
@@ -27,7 +27,7 @@ export default function BuoyRow({ linha, expandida, onToggle, healthRows, manute
             className="expand-btn"
             onClick={alternar}
             aria-expanded={expandida}
-            aria-label={`${expandida ? 'Recolher' : 'Expandir'} detalhes da bóia ${linha.id}`}
+            aria-label={`${expandida ? 'Recolher' : 'Expandir'} detalhes da boia ${linha.id}`}
           >
             {expandida ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
           </button>

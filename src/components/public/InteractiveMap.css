@@ -302,7 +302,7 @@
   color: #64748b;
 }
 
-/* ── Pulse ring (bóias ao vivo) ─────────────────────────────── */
+/* ── Pulse ring (boias ao vivo) ─────────────────────────────── */
 .imap-pulse-ring {
   animation: ring-pulse 1.6s ease-out infinite;
 }

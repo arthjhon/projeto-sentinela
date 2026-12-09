@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { fetchNamed } from '../services/influxql';
 
-// Leituras gravadas no InfluxDB nas últimas 24h, somando todas as bóias.
+// Leituras gravadas no InfluxDB nas últimas 24h, somando todas as boias.
 // Conta um campo (ph) por mensagem de /sensores — cada publicação do firmware
 // é uma leitura. Consulta nomeada /influx/q/leituras-24h (token no servidor).
 

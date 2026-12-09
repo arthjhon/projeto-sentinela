@@ -9,7 +9,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ── Controles: fonte, altura e foco ─────────────────────────────
-   Inclui os portais do admin (Modal, detalhes da bóia), que ficam fora de
+   Inclui os portais do admin (Modal, detalhes da boia), que ficam fora de
    .admin-container. :where() zera a especificidade: qualquer classe da tela
    ajusta tamanho/peso por cima; só o padrão do navegador (Arial, 13 px) perde. */
 :where(.admin-container, .crud-modal-overlay, .bdm-overlay) :where(button, input, select, textarea) {
@@ -234,7 +234,7 @@
 /* Badge de tom 'info' (estadoMeta / dashboardView.TOM_CLASSE) */
 .sh-info { background: rgba(59, 130, 246, 0.1); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.25); }
 
-/* ── Tabela de lista (Bóias, Status) ─────────────────────────── */
+/* ── Tabela de lista (Boias, Status) ─────────────────────────── */
 .sensors-list {
   padding: 1.5rem;
   overflow-x: auto;

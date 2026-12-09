@@ -15,7 +15,7 @@ import { FORM_VAZIO, permissaoAcao, formDoRegistro } from '../../utils/boiasView
 import PageToolbar from '../../components/admin/PageToolbar';
 import './SensorsPage.css';
 
-// Casca da página Bóias: busca, cadastro/remoção e a tabela. Os dados vêm de
+// Casca da página Boias: busca, cadastro/remoção e a tabela. Os dados vêm de
 // useFleetRows; cada linha e cada detalhe são componentes em components/admin/boias/.
 const SensorsPage = () => {
   const { currentUser } = useAuth();
@@ -30,7 +30,7 @@ const SensorsPage = () => {
   const [formulario, setFormulario] = useState(null); // { inicial, editando }
   const [aRemover, setARemover] = useState(null);
   const [removendo, setRemovendo] = useState(false);
-  // Notas da manutenção por bóia: sobrevivem a fechar o painel, recolher a linha ou filtrar a busca.
+  // Notas da manutenção por boia: sobrevivem a fechar o painel, recolher a linha ou filtrar a busca.
   const [notasManut, setNotasManut] = useState({});
 
   const cadastro = permissaoAcao(currentUser?.role, 'cadastro');
@@ -45,19 +45,19 @@ const SensorsPage = () => {
     try {
       reg = (await getBuoyRegistry()).find((r) => r.codigo === linha.id);
     } catch (err) {
-      addToast(`Não foi possível ler o registro de bóias: ${err.message}`, 'error');
+      addToast(`Não foi possível ler o registro de boias: ${err.message}`, 'error');
       return;
     }
-    // Removida em outra sessão: recusa a edição em vez de recriar a bóia ao salvar.
+    // Removida em outra sessão: recusa a edição em vez de recriar a boia ao salvar.
     if (!reg) {
-      addToast(`A bóia ${linha.id} não está mais no registro: foi removida em outra sessão.`, 'error');
+      addToast(`A boia ${linha.id} não está mais no registro: foi removida em outra sessão.`, 'error');
       reloadRegistry();
       return;
     }
     setFormulario({ editando: true, inicial: formDoRegistro({ ...reg, nome: reg.nome ?? linha.nome }) });
   };
 
-  // Registro primeiro: a tabela é derivada dele, então a bóia só some da lista quando
+  // Registro primeiro: a tabela é derivada dele, então a boia só some da lista quando
   // a remoção foi gravada. Parte de uma cópia fresca (saveBuoyRegistry substitui o array inteiro).
   const confirmarRemocao = async () => {
     if (removendo) return;
@@ -69,9 +69,9 @@ const SensorsPage = () => {
       await saveBuoyRegistry(fresh.filter((r) => r.codigo !== id));
       logAcao(AUDIT.BOIA_REMOVER, id, { nome: alvo?.nome, deviceId: alvo?.deviceId });
       if (expandedId === id) setExpandedId(null);
-      addToast(`Bóia ${id} removida do registro.`, 'success');
+      addToast(`Boia ${id} removida do registro.`, 'success');
     } catch (err) {
-      addToast(`Falha ao remover a bóia: ${err.message}`, 'error');
+      addToast(`Falha ao remover a boia: ${err.message}`, 'error');
     } finally {
       setRemovendo(false);
       setARemover(null);
@@ -99,8 +99,8 @@ const SensorsPage = () => {
           <Search size={18} className="text-muted" />
           <input
             type="text"
-            aria-label="Buscar bóia"
-            placeholder="Buscar bóia..."
+            aria-label="Buscar boia"
+            placeholder="Buscar boia..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -115,11 +115,11 @@ const SensorsPage = () => {
           disabled={!cadastro.permitido || Boolean(registryError)}
           title={cadastro.motivo ?? (registryError ? 'Cadastro indisponível: não dá para cadastrar com o registro ilegível.' : undefined)}
         >
-          <Plus size={18} /> Nova Bóia
+          <Plus size={18} /> Nova Boia
         </button>
       </PageToolbar>
 
-      {!cadastro.permitido && <p className="acao-aviso text-muted" id="aviso-cadastro">Nova Bóia, Editar e Remover desabilitados: {cadastro.motivo}</p>}
+      {!cadastro.permitido && <p className="acao-aviso text-muted" id="aviso-cadastro">Nova Boia, Editar e Remover desabilitados: {cadastro.motivo}</p>}
 
       <RegistryErrorBanner error={registryError} onRetry={reloadRegistry} />
 
@@ -136,7 +136,7 @@ const SensorsPage = () => {
 
       {aRemover && (
         <Modal
-          title="Remover Bóia"
+          title="Remover Boia"
           size="sm"
           onClose={() => setARemover(null)}
           dismissible={!removendo}
@@ -144,13 +144,13 @@ const SensorsPage = () => {
             <>
               <button type="button" className="btn-table" onClick={() => setARemover(null)} disabled={removendo}>Cancelar</button>
               <button type="button" className="btn-primary danger-btn" onClick={confirmarRemocao} disabled={removendo}>
-                {removendo ? 'Removendo...' : 'Sim, Apagar a Bóia'}
+                {removendo ? 'Removendo...' : 'Sim, Apagar a Boia'}
               </button>
             </>
           )}
         >
           <p>
-            A bóia {aRemover} sai do registro (mapa, painel e assinaturas MQTT). As leituras já gravadas e o
+            A boia {aRemover} sai do registro (mapa, painel e assinaturas MQTT). As leituras já gravadas e o
             histórico de manutenção continuam no banco. Deseja prosseguir?
           </p>
         </Modal>
@@ -172,7 +172,7 @@ const SensorsPage = () => {
             {filtradas.length === 0 && (
               <tr>
                 <td colSpan="6" className="text-muted fleet-vazio">
-                  {registryLoading ? 'Carregando bóias...' : searchTerm ? 'Nenhuma bóia encontrada.' : 'Nenhuma bóia cadastrada.'}
+                  {registryLoading ? 'Carregando boias...' : searchTerm ? 'Nenhuma boia encontrada.' : 'Nenhuma boia cadastrada.'}
                 </td>
               </tr>
             )}

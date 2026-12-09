@@ -12,7 +12,7 @@ const SHOW_KODELAB = true;
 const fmt = (n) => (n == null ? '—' : n.toLocaleString('pt-BR'));
 
 const SupportersPage = () => {
-  // Números do bloco de impacto vêm dos dados, não de texto fixo: bóias do
+  // Números do bloco de impacto vêm dos dados, não de texto fixo: boias do
   // registro (com deviceId = instalada), leituras gravadas nas últimas 24h e dias
   // desde a primeira leitura (mesmo contador da página Apoie).
   const { buoys, loading: carregandoBoias } = useBuoyRegistry();
@@ -65,7 +65,7 @@ const SupportersPage = () => {
           <div className="impact-card glass">
             <span className="impact-number">{carregandoBoias ? <Skeleton className="skeleton-inline" w="1.6ch" h="0.9em" /> : ativas}</span>
             <span className="impact-label">
-              {ativas === 1 ? 'Bóia Instalada' : 'Bóias Instaladas'}
+              {ativas === 1 ? 'Boia Instalada' : 'Boias Instaladas'}
               {planejadas > 0 && <><br />+ {planejadas} em Expansão</>}
             </span>
           </div>
@@ -96,7 +96,7 @@ const SupportersPage = () => {
           <div className="area-card glass">
             <Cpu size={32} color="var(--warning)" />
             <h4>Hardware & Sensoriamento</h4>
-            <p>Projeto e montagem das bóias com ESP32-S3 (Heltec WiFi LoRa 32 V3) e sensores de turbidez, temperatura e pH, em calibração para as águas salobras do estuário alagoano.</p>
+            <p>Projeto e montagem das boias com ESP32-S3 (Heltec WiFi LoRa 32 V3) e sensores de turbidez, temperatura e pH, em calibração para as águas salobras do estuário alagoano.</p>
           </div>
           <div className="area-card glass">
             <Wifi size={32} color="var(--success)" />
@@ -118,7 +118,7 @@ const SupportersPage = () => {
           <div className="area-card glass">
             <Laptop size={32} color="var(--primary)" />
             <h4>Parceria Tecnológica</h4>
-            <p>Contribua com hardware, software ou infraestrutura para a expansão e manutenção das bóias de monitoramento em campo.</p>
+            <p>Contribua com hardware, software ou infraestrutura para a expansão e manutenção das boias de monitoramento em campo.</p>
           </div>
           <div className="area-card glass">
             <DollarSign size={32} color="var(--warning)" />

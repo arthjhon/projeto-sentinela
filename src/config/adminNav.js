@@ -22,7 +22,7 @@ const SECOES = Object.freeze([
     titulo: 'Monitoramento',
     itens: [
       { to: '/admin/dashboard', label: 'Visão geral', icon: LayoutDashboard },
-      { to: '/admin/boias', label: 'Bóias', icon: ActivitySquare },
+      { to: '/admin/boias', label: 'Boias', icon: ActivitySquare },
       { to: '/admin/contexto', label: 'Contexto ambiental', icon: CloudRain },
       { to: '/admin/status', label: 'Status do sistema', icon: HeartPulse },
     ],

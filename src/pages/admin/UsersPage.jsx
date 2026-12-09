@@ -358,7 +358,7 @@ const UsersPage = () => {
           <div className="form-group mt-2">
             <label>Nível Sistêmico de Acesso</label>
             <select value={formData.role} disabled={editingUser?.id === currentUser.id} title={editingUser?.id === currentUser.id ? 'Você não pode alterar o seu próprio nível de acesso' : undefined} onChange={e => setFormData({...formData, role: e.target.value})}>
-              <option value="admin">Administrador (Total / CRUD Bóias e Usuários)</option>
+              <option value="admin">Administrador (Total / CRUD Boias e Usuários)</option>
               <option value="operador">Operador (Acesso aos Sensores e Testes Manuais)</option>
               <option value="visualizador">Visualizador (Somente Leitura de Painéis e Gráficos)</option>
             </select>

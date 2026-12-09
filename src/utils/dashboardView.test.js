@@ -192,7 +192,7 @@ describe('resumoBoia', () => {
     expect(r.modo).toBe('bancada');
   });
 
-  it('sem deviceId: sem hardware e sem saúde de outra bóia', () => {
+  it('sem deviceId: sem hardware e sem saúde de outra boia', () => {
     const r = resumoBoia({
       buoy: { codigo: 'MG-01', deviceId: null }, mqtt: {}, ultimas: [],
       healthRows: [{ device_id: null, sensor: 'ph', estado: 'falha' }], agoraMs,
@@ -249,7 +249,7 @@ describe('extremos24h', () => {
   });
 });
 
-describe('conexão com o broker do painel (sem broker não se afirma estado da bóia)', () => {
+describe('conexão com o broker do painel (sem broker não se afirma estado da boia)', () => {
   const agoraMs = 1_000_000;
   const base = { deviceId: 'snt-0001', ultimaMs: agoraMs - 120_000, agoraMs };
   it('broker conectado: segue o LWT', () => {
@@ -268,7 +268,7 @@ describe('conexão com o broker do painel (sem broker não se afirma estado da b
   it('sem serial continua sem-hardware, com ou sem broker', () => {
     expect(conexaoDaBoia({ deviceId: null, agoraMs, brokerConectado: false })).toBe('sem-hardware');
   });
-  it('rótulo neutro que não culpa a bóia', () => {
+  it('rótulo neutro que não culpa a boia', () => {
     expect(rotuloConexao('sem-broker', 'há 3 min')).toEqual({ texto: 'painel sem conexão com o broker', tom: 'neutral' });
   });
   it('resumoBoia repassa o estado do broker', () => {
@@ -375,7 +375,7 @@ describe('textoSemSaude (card e painel dizem o mesmo)', () => {
 
 describe('serial fora do formato (DEVICE_RE) = sem serial válido', () => {
   const agoraMs = Date.parse('2026-11-22T12:00:00Z');
-  it('resumoBoia: sem hardware e sem saúde de outra bóia', () => {
+  it('resumoBoia: sem hardware e sem saúde de outra boia', () => {
     const r = resumoBoia({
       buoy: { codigo: 'SM-01', deviceId: 'ab c', modo: 'campo' }, mqtt: {}, ultimas: [],
       healthRows: [{ device_id: 'ab c', sensor: 'ph', estado: 'falha' }], agoraMs,
@@ -385,7 +385,7 @@ describe('serial fora do formato (DEVICE_RE) = sem serial válido', () => {
   });
 });
 
-describe('conexão de bóia de bancada (mesma regra de buoyConnection)', () => {
+describe('conexão de boia de bancada (mesma regra de buoyConnection)', () => {
   const agoraMs = 1_000_000;
   const buoy = { codigo: 'SM-09', deviceId: 'snt-0009', modo: 'bancada' };
   it('desligada: bancada-offline, nunca offline vermelho', () => {

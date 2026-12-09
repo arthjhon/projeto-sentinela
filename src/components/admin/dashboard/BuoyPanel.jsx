@@ -25,10 +25,10 @@ const PARAM = Object.fromEntries(WATER_PARAMS.map((p) => [p.key, p]));
 const celula = (v, campo) => (num(v) === null ? '—' : formatValor(v, campo));
 
 /**
- * Tudo da bóia selecionada: um card por sensor, gráfico com período e CSV,
+ * Tudo da boia selecionada: um card por sensor, gráfico com período e CSV,
  * sistema da placa, eventos do detector e últimas coletas. Montado com
- * key = código: trocar de bóia zera o estado (buffer ao vivo, abas, período).
- * `mqtt` = {lwt, sensores, status} da própria bóia; `ultimas` = leituras
+ * key = código: trocar de boia zera o estado (buffer ao vivo, abas, período).
+ * `mqtt` = {lwt, sensores, status} da própria boia; `ultimas` = leituras
  * gravadas (30 dias) só dos seriais dela, mais recente primeiro.
  */
 export default function BuoyPanel({
@@ -158,7 +158,7 @@ export default function BuoyPanel({
 
         <div className={`chart-body${graficoVazio ? ' is-vazio' : ''}`}>
           {!ids.length ? (
-            <div className="chart-empty"><span>Bóia sem serial cadastrado: não há histórico.</span></div>
+            <div className="chart-empty"><span>Boia sem serial cadastrado: não há histórico.</span></div>
           ) : historico.error ? (
             <div className="chart-empty">
               <span>Não foi possível carregar o histórico.</span><small>{historico.error}</small>
@@ -168,7 +168,7 @@ export default function BuoyPanel({
           ) : serie.length === 0 ? (
             <div className="chart-empty">
               <span>Sem leituras de {paramTexto} em {PERIODS[periodo].label}.</span>
-              <small>Escolha um período maior ou verifique se a bóia está publicando.</small>
+              <small>Escolha um período maior ou verifique se a boia está publicando.</small>
             </div>
           ) : (
             <ResponsiveContainer width="100%" height="100%">
@@ -198,7 +198,7 @@ export default function BuoyPanel({
           </div>
           {serial
             ? <HealthEvents deviceId={serial} modo={resumo.modo} />
-            : <p className="text-muted">Bóia sem serial cadastrado: sem eventos.</p>}
+            : <p className="text-muted">Boia sem serial cadastrado: sem eventos.</p>}
         </section>
 
         <section className="dash-section glass">
@@ -210,7 +210,7 @@ export default function BuoyPanel({
           </div>
           {ultimasErro && <p className="chart-export-error" role="status">Não foi possível ler as últimas coletas ({ultimasErro}).</p>}
           {ultimas.length === 0 ? (
-            <p className="text-muted">{ids.length ? 'Sem leituras gravadas nos últimos 30 dias.' : 'Bóia sem serial cadastrado.'}</p>
+            <p className="text-muted">{ids.length ? 'Sem leituras gravadas nos últimos 30 dias.' : 'Boia sem serial cadastrado.'}</p>
           ) : (
             <div className="dash-table-wrap">
               <table className="dash-table">

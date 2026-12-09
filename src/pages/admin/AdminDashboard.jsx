@@ -23,10 +23,10 @@ import './AdminDashboard.css';
 
 const POLL_MS = 60_000;
 
-// Visão geral: a frota primeiro (um card por bóia do cadastro), o clima e o
-// aporte de água doce, depois tudo da bóia selecionada. Seleção no endereço (?boia=<codigo>) para link e "voltar".
+// Visão geral: a frota primeiro (um card por boia do cadastro), o clima e o
+// aporte de água doce, depois tudo da boia selecionada. Seleção no endereço (?boia=<codigo>) para link e "voltar".
 // Só dado real: sem leitura aparece como "sem leitura", nunca 0 nem valor de
-// outra bóia.
+// outra boia.
 
 const AdminDashboard = () => {
   const { buoys, loading: registryLoading, error: registryError, reload: reloadRegistry } = useBuoyRegistry();
@@ -66,7 +66,7 @@ const AdminDashboard = () => {
   const codigos = useMemo(() => buoys.map((b) => b.codigo), [buoys]);
   const codigosKey = codigos.join('|');
   usePolling(async ({ isCurrent }) => {
-    // Manutenção aberta: UMA consulta para a frota inteira (não uma por bóia).
+    // Manutenção aberta: UMA consulta para a frota inteira (não uma por boia).
     const [h, j, m] = await Promise.allSettled([fetchSensorHealth(), fetchWorkerJobs(), manutencoesAbertas(codigos)]);
     if (!isCurrent()) return;
     setHealthRows(h.status === 'fulfilled' ? h.value : null);
@@ -74,14 +74,14 @@ const AdminDashboard = () => {
     setManutencao(m.status === 'fulfilled' ? m.value : Object.fromEntries(codigos.map((c) => [c, 'erro'])));
   }, POLL_MS, [codigosKey]);
 
-  // ── Últimas leituras gravadas, por bóia, só dos seriais DELA ───────────────
+  // ── Últimas leituras gravadas, por boia, só dos seriais DELA ───────────────
   // Valor de antes da primeira mensagem MQTT (até 30 dias). A fila é compartilhada com
-  // o clima e o painel da bóia (mín./máx. e status), para não passar do limite de
+  // o clima e o painel da boia (mín./máx. e status), para não passar do limite de
   // conexões do proxy.
   const [fila] = useState(criarFilaSerial);
   const { ultimas, erros: ultimasErros, recarregar: recarregarUltimas } = useUltimasLeituras(buoys, { fila });
 
-  // ── MQTT por bóia e resumo de cada card ─────────────────────────────────────
+  // ── MQTT por boia e resumo de cada card ─────────────────────────────────────
   const itens = useMemo(() => buoys.map((buoy) => {
     const d = serialValido(buoy); // serial fora do formato = sem serial: não assina MQTT com ele
     const mqtt = d ? {
@@ -101,9 +101,9 @@ const AdminDashboard = () => {
 
   const atual = itens.find((i) => i.buoy.codigo === selecao.codigo) ?? null;
 
-  // ── Modal "Detalhes da bóia" ───────────────────────────────────────
-  // `detalhes` = bóia do modal, ou null. O modal recebe a última mensagem
-  // /status da bóia nesta sessão (com _recebidoEm): itens[...].mqtt.status.
+  // ── Modal "Detalhes da boia" ───────────────────────────────────────
+  // `detalhes` = boia do modal, ou null. O modal recebe a última mensagem
+  // /status da boia nesta sessão (com _recebidoEm): itens[...].mqtt.status.
   const [detalhes, setDetalhes] = useState(null);
   // estável: o modal reassina o keydown quando onClose muda (o relógio re-renderiza a cada 5 s)
   const fecharDetalhes = useCallback(() => setDetalhes(null), []);
@@ -111,7 +111,7 @@ const AdminDashboard = () => {
   return (
     <div className="dashboard-content-area">
       {/* Conexão do painel com o broker: selo no início da faixa da página
-          (some quando conectado; sem bóia cadastrada não há o que assinar). */}
+          (some quando conectado; sem boia cadastrada não há o que assinar). */}
       <PageToolbar
         inicio={aviso && buoys.length > 0 && (
           <span
@@ -120,7 +120,7 @@ const AdminDashboard = () => {
           >
             {aviso === 'conectando'
               ? 'Conectando ao broker MQTT…'
-              : 'Painel sem conexão com o broker MQTT: o estado das bóias e os valores ao vivo ficam parados até reconectar.'}
+              : 'Painel sem conexão com o broker MQTT: o estado das boias e os valores ao vivo ficam parados até reconectar.'}
           </span>
         )}
       />
@@ -128,12 +128,12 @@ const AdminDashboard = () => {
       <RegistryErrorBanner error={registryError} onRetry={reloadRegistry} />
 
       {registryLoading && !buoys.length ? (
-        <p className="text-muted">Carregando cadastro de bóias…</p>
+        <p className="text-muted">Carregando cadastro de boias…</p>
       ) : !buoys.length ? (
         <div className="dash-empty glass">
-          <h3>Nenhuma bóia cadastrada</h3>
-          <p className="text-muted">Cadastre a primeira bóia para ver os dados aqui.</p>
-          <Link to="/admin/boias/frota" className="btn-table">Ir para Bóias</Link>
+          <h3>Nenhuma boia cadastrada</h3>
+          <p className="text-muted">Cadastre a primeira boia para ver os dados aqui.</p>
+          <Link to="/admin/boias/frota" className="btn-table">Ir para Boias</Link>
         </div>
       ) : (
         <>

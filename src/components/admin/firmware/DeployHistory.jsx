@@ -31,7 +31,7 @@ export default function DeployHistory({ deploys, error, agoraMs }) {
         <div className="ota-history-wrap glass">
           <table className="sensors-table ota-history-table">
             <thead>
-              <tr><th>Versão</th><th>Bóia</th><th>Status</th><th>Operador</th><th>Quando</th></tr>
+              <tr><th>Versão</th><th>Boia</th><th>Status</th><th>Operador</th><th>Quando</th></tr>
             </thead>
             <tbody>
               {deploys.map(d => {
@@ -39,7 +39,7 @@ export default function DeployHistory({ deploys, error, agoraMs }) {
                 return (
                   <tr key={d.id}>
                     <td data-label="Versão">{d.versao}</td>
-                    <td data-label="Bóia">{d.boia_id}</td>
+                    <td data-label="Boia">{d.boia_id}</td>
                     <td data-label="Status"><span className={`badge ${TOM_CLASSE[rotulo.tom]}`}>{rotulo.texto}</span></td>
                     <td data-label="Operador">{d.operador_nome || '—'}</td>
                     <td data-label="Quando">{formatDataHora(d.data_deploy)}</td>

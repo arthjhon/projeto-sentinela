@@ -12,7 +12,7 @@ describe('topicsForRegistry', () => {
     { codigo: 'MG-01', nome: 'C', lagoa: 'manguaba', lat: -9.3, lng: -35.3, deviceId: 'esp_c' },
   ];
 
-  it('gera tópicos só para bóias com deviceId, um por suffix', () => {
+  it('gera tópicos só para boias com deviceId, um por suffix', () => {
     expect(topicsForRegistry(buoys)).toEqual([
       'esp_a/sensores', 'esp_a/status', 'esp_a/availability',
       'esp_c/sensores', 'esp_c/status', 'esp_c/availability',
@@ -43,7 +43,7 @@ describe('codigoEmUso', () => {
     expect(codigoEmUso(codigos, 'FIX-01')).toBe(false);
   });
 
-  it('edição: a bóia pode manter o próprio código, mas não pegar o de outra', () => {
+  it('edição: a boia pode manter o próprio código, mas não pegar o de outra', () => {
     expect(codigoEmUso(codigos, 'SM-02', 'SM-02')).toBe(false);
     expect(codigoEmUso(codigos, 'SM-01', 'SM-02')).toBe(true);
   });
@@ -56,7 +56,7 @@ describe('upsertRegistryEntry', () => {
     { codigo: 'MG-01', nome: 'C', deviceId: null },
   ];
 
-  it('edição substitui no lugar, sem mover a bóia para o fim', () => {
+  it('edição substitui no lugar, sem mover a boia para o fim', () => {
     const out = upsertRegistryEntry(list, 'SM-01', { codigo: 'SM-01', nome: 'A2', deviceId: 'esp_novo' });
     expect(out.map(r => r.codigo)).toEqual(['SM-01', 'SM-02', 'MG-01']);
     expect(out[0]).toEqual({ codigo: 'SM-01', nome: 'A2', deviceId: 'esp_novo' });
@@ -72,12 +72,12 @@ describe('upsertRegistryEntry', () => {
     expect(out.map(r => r.codigo)).toEqual(['SM-01', 'SM-02', 'MG-01', 'FIX-01']);
   });
 
-  it('edição de bóia que sumiu da lista (apagada em outra sessão) acrescenta ao fim', () => {
+  it('edição de boia que sumiu da lista (apagada em outra sessão) acrescenta ao fim', () => {
     const out = upsertRegistryEntry(list, 'APAGADA', { codigo: 'APAGADA', nome: 'E', deviceId: null });
     expect(out.map(r => r.codigo)).toEqual(['SM-01', 'SM-02', 'MG-01', 'APAGADA']);
   });
 
-  it('bloqueia cadastro com código existente e renomear para código de outra bóia', () => {
+  it('bloqueia cadastro com código existente e renomear para código de outra boia', () => {
     expect(() => upsertRegistryEntry(list, null, { codigo: 'SM-01', nome: 'X', deviceId: null })).toThrow(/SM-01/);
     expect(() => upsertRegistryEntry(list, 'SM-02', { codigo: 'SM-01', nome: 'B', deviceId: null })).toThrow(/SM-01/);
   });
@@ -91,7 +91,7 @@ describe('upsertRegistryEntry', () => {
 describe('getMqttTopics — default de suffixes (spec: status real via availability)', () => {
   const comHardware = FLEET.filter(b => b.deviceId);
 
-  it('inscreve sensores, status e availability de cada bóia de FLEET com hardware', () => {
+  it('inscreve sensores, status e availability de cada boia de FLEET com hardware', () => {
     expect(comHardware.length).toBeGreaterThan(0); // não passar "vazio"
     expect(getMqttTopics()).toEqual(comHardware.flatMap(b => [
       `${b.deviceId}/sensores`, `${b.deviceId}/status`, `${b.deviceId}/availability`,
@@ -104,7 +104,7 @@ describe('getMqttTopics — default de suffixes (spec: status real via availabil
 });
 
 describe('SEED_BUOYS (fallback do registro)', () => {
-  it('espelha FLEET: mesmo hardware e rótulo de lagoa igual ao location da bóia de mesmo código', () => {
+  it('espelha FLEET: mesmo hardware e rótulo de lagoa igual ao location da boia de mesmo código', () => {
     for (const seed of SEED_BUOYS) {
       const fleet = FLEET.find(f => f.id === seed.codigo);
       expect(fleet).toBeDefined();

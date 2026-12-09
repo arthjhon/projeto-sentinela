@@ -49,7 +49,7 @@ const SettingsPageConteudo = () => {
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
 
-  // Raio de coleta desenhado ao redor das bóias no mapa público
+  // Raio de coleta desenhado ao redor das boias no mapa público
   const [raio, setRaio] = useState('');
   const [salvandoRaio, setSalvandoRaio] = useState(false);
 
@@ -142,15 +142,15 @@ const SettingsPageConteudo = () => {
             {mockDesconhecido
               ? 'Não foi possível ler o estado atual. O site público pode estar mostrando dados simulados: o interruptor fica bloqueado até a leitura funcionar.'
               : mockEnabled
-                ? 'A dashboard de monitoramento exibe dados simulados enquanto a bóia não está em operação.'
-                : 'A dashboard usa os dados reais da bóia via MQTT.'}
+                ? 'A dashboard de monitoramento exibe dados simulados enquanto a boia não está em operação.'
+                : 'A dashboard usa os dados reais da boia via MQTT.'}
           </p>
           {mockDesconhecido && (
             <button type="button" className="btn-table" onClick={recarregarMock}>Tentar de novo</button>
           )}
           <p className="settings-hint">
             Vale para <strong>todos os visitantes</strong> do site, não só para este navegador.
-            Deixe desligado com a bóia em operação; ligue só para demonstrações. O histórico
+            Deixe desligado com a boia em operação; ligue só para demonstrações. O histórico
             simulado é limpo ao desligar.
           </p>
         </div>
@@ -236,7 +236,7 @@ const SettingsPageConteudo = () => {
         </div>
 
         <div className="settings-card-body">
-          <p>Tamanho da área de cobertura desenhada ao redor de cada bóia no mapa de <strong>Monitoramento</strong>.</p>
+          <p>Tamanho da área de cobertura desenhada ao redor de cada boia no mapa de <strong>Monitoramento</strong>.</p>
           {erroRaio && (
             <p className="settings-hint text-danger" role="alert">
               Não foi possível ler o raio atual ({erroRaio}); salvar fica bloqueado para não gravar o padrão por cima.{' '}

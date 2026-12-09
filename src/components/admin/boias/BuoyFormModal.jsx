@@ -10,12 +10,12 @@ import {
 // Grava a entrada no registro dinâmico (map_buoys) a partir de uma cópia FRESCA do
 // servidor: `saveBuoyRegistry` substitui o array inteiro (sem merge no servidor) e
 // o registro do closure pode estar stale. Edição substitui a entrada no lugar (a
-// ordem decide a bóia em destaque do mapa público). Lança, sem gravar, se o código
-// novo é de outra bóia ou se a bóia em edição foi removida em outra sessão.
+// ordem decide a boia em destaque do mapa público). Lança, sem gravar, se o código
+// novo é de outra boia ou se a boia em edição foi removida em outra sessão.
 async function syncRegistryEntry(codigoOriginal, entry) {
   const fresh = await getBuoyRegistry();
   if (codigoOriginal && !fresh.some((r) => r.codigo === codigoOriginal)) {
-    throw new Error(`a bóia ${codigoOriginal} foi removida do registro em outra sessão`);
+    throw new Error(`a boia ${codigoOriginal} foi removida do registro em outra sessão`);
   }
   const previous = codigoOriginal ? fresh.find((r) => r.codigo === codigoOriginal) : null;
   // Troca de serial: o id antigo vai para deviceIdsAnteriores (histórico do Influx).
@@ -25,7 +25,7 @@ async function syncRegistryEntry(codigoOriginal, entry) {
 }
 
 /**
- * Cadastro/edição de bóia. `inicial` = dados do formulário (FORM_VAZIO ou o
+ * Cadastro/edição de boia. `inicial` = dados do formulário (FORM_VAZIO ou o
  * registro fresco lido por quem abriu); `editando` = true quando é edição.
  * Se gravar falhar, nada muda e o modal continua aberto. `salvando` impede o envio duplo.
  */
@@ -58,7 +58,7 @@ export default function BuoyFormModal({ inicial, editando, codigosExistentes, on
     }
     if (codigoEmUso(codigosExistentes, codigo, codigoAtual)) {
       setErros({ id: true });
-      addToast(`Já existe uma bóia com o código ${codigo}.`, 'error');
+      addToast(`Já existe uma boia com o código ${codigo}.`, 'error');
       return;
     }
     const motivoCodigo = motivoCodigoInvalido(codigo);
@@ -81,8 +81,8 @@ export default function BuoyFormModal({ inicial, editando, codigosExistentes, on
         codigo, nome, lagoa: form.lagoa, modo: form.modo, lat: Number(form.lat), lng: Number(form.lng), deviceId: deviceId || null,
       });
     } catch (err) {
-      addToast(`Bóia não salva: ${err.message}`, 'error');
-      onFalha?.(); // mostra o estado real (bóia criada ou removida por outra sessão)
+      addToast(`Boia não salva: ${err.message}`, 'error');
+      onFalha?.(); // mostra o estado real (boia criada ou removida por outra sessão)
       setSalvando(false);
       return;
     }
@@ -90,10 +90,10 @@ export default function BuoyFormModal({ inicial, editando, codigosExistentes, on
     // da linha do tempo em onSaved já enxergue o evento. "Salvando..." segue visível.
     if (editando) {
       await logAcao(AUDIT.BOIA_EDITAR, codigo, { nome, deviceId, modo: form.modo });
-      addToast('Cadastro da bóia atualizado.', 'success');
+      addToast('Cadastro da boia atualizado.', 'success');
     } else {
       await logAcao(AUDIT.BOIA_CRIAR, codigo, { nome, deviceId, modo: form.modo });
-      addToast('Bóia cadastrada.', 'success');
+      addToast('Boia cadastrada.', 'success');
     }
     onSaved(codigo);
     onClose();
@@ -101,7 +101,7 @@ export default function BuoyFormModal({ inicial, editando, codigosExistentes, on
 
   return (
     <Modal
-      title={editando ? 'Editar Registros da Bóia' : 'Cadastrar Novo Sistema (Bóia)'}
+      title={editando ? 'Editar Registros da Boia' : 'Cadastrar Novo Sistema (Boia)'}
       onClose={onClose}
       dismissible={!salvando}
       onSubmit={salvar}
@@ -109,7 +109,7 @@ export default function BuoyFormModal({ inicial, editando, codigosExistentes, on
         <>
           <button type="button" className="btn-table" onClick={onClose} disabled={salvando}>Cancelar</button>
           <button type="submit" className="btn-primary" disabled={salvando}>
-            {salvando ? 'Salvando...' : editando ? 'Salvar Modificações' : 'Implantar Bóia'}
+            {salvando ? 'Salvando...' : editando ? 'Salvar Modificações' : 'Implantar Boia'}
           </button>
         </>
       )}

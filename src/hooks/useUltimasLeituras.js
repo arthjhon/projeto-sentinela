@@ -5,9 +5,9 @@ import { criarFilaSerial } from '../utils/filaSerial';
 import { deviceIdsOf } from '../utils/deviceIds';
 
 /**
- * Últimas leituras gravadas (InfluxDB, até 30 dias) por bóia, só dos seriais dela:
+ * Últimas leituras gravadas (InfluxDB, até 30 dias) por boia, só dos seriais dela:
  * a entrada que, junto do MQTT, define a conexão (conexaoDoRegistro). Uma consulta
- * por bóia, em sequência pela fila serial (limite de conexões do proxy), ao abrir e
+ * por boia, em sequência pela fila serial (limite de conexões do proxy), ao abrir e
  * a cada `pollMs`. `fila` pode ser repassada para dividir o limite com outras
  * consultas da tela (ex.: clima); sem ela, a tela ganha a sua.
  *

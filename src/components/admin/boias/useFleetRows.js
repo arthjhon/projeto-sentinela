@@ -13,8 +13,8 @@ const POLL_MS = 60_000;
 const RELOGIO_MS = 5000;
 
 /**
- * Tudo que a tabela de Bóias precisa, pronto: registro (map_buoys), MQTT desta
- * sessão, saúde do detector e manutenção aberta de cada bóia. As linhas saem de
+ * Tudo que a tabela de Boias precisa, pronto: registro (map_buoys), MQTT desta
+ * sessão, saúde do detector e manutenção aberta de cada boia. As linhas saem de
  * montarLinhaBoia (pura, testada); nada fica no navegador e falha de leitura
  * vira estado explícito (`healthError`, manutenção 'erro'), nunca um default.
  */
@@ -23,7 +23,7 @@ export function useFleetRows() {
   const registry = useBuoyRegistry();
   const { buoys: registryBuoys } = registry;
 
-  // Bóia cadastrada só no registro (deviceId novo, ainda não em FLEET): inscreve o tópico.
+  // Boia cadastrada só no registro (deviceId novo, ainda não em FLEET): inscreve o tópico.
   useEffect(() => {
     if (registryBuoys.length) addTopics(topicsForRegistry(registryBuoys));
   }, [registryBuoys, addTopics]);
@@ -62,7 +62,7 @@ export function useFleetRows() {
   }, [codigos]);
   usePolling(() => carregarManutencoes(), POLL_MS, [codigosKey]);
 
-  // Últimas leituras gravadas por bóia (mesma fonte da Visão geral, Status e Firmware):
+  // Últimas leituras gravadas por boia (mesma fonte da Visão geral, Status e Firmware):
   // piso da "última leitura" e do estado de conexão logo após o carregamento.
   const { ultimas } = useUltimasLeituras(registryBuoys, { pollMs: POLL_MS });
 

@@ -70,7 +70,7 @@ describe('permissaoAcao', () => {
 });
 
 describe('hrefHistorico', () => {
-  it('leva ao painel com a bóia selecionada', () => {
+  it('leva ao painel com a boia selecionada', () => {
     expect(hrefHistorico('SM-01')).toBe('/admin/dashboard?boia=SM-01');
     expect(hrefHistorico('A B&c')).toBe('/admin/dashboard?boia=A%20B%26c');
   });
@@ -82,7 +82,7 @@ describe('montarLinhaBoia', () => {
     registro, mensagens: {}, chegadas: {}, agoraMs: AGORA, brokerConectado: true, ...extra,
   });
 
-  it('leitura retida não conta: bóia fica sem leitura, sensores sem leitura', () => {
+  it('leitura retida não conta: boia fica sem leitura, sensores sem leitura', () => {
     const l = montarLinhaBoia(base({
       mensagens: { 'snt-0001/sensores': { ph: 7, turbidez: 1, temperatura: 27 }, 'snt-0001/availability': 'online' },
       chegadas: { 'snt-0001/sensores': { at: AGORA - 1000, prevAt: null, retained: true } },
@@ -169,7 +169,7 @@ describe('montarLinhaBoia', () => {
       expect(l.conexao).toBe('online');
       expect(l.idadeLeitura).toBe(20_000);
     });
-    it('sensores usam o mesmo limiar da conexão: 45 s com a bóia online = ok; passou de 60 s = sem leitura', () => {
+    it('sensores usam o mesmo limiar da conexão: 45 s com a boia online = ok; passou de 60 s = sem leitura', () => {
       const chegadas = (idade) => ({ 'snt-0001/sensores': { at: AGORA - idade, prevAt: null, retained: false } });
       const msg = { 'snt-0001/sensores': { ph: 7, turbidez: 1, temperatura: 27 }, 'snt-0001/availability': 'online' };
       const a = montarLinhaBoia(base({ mensagens: msg, chegadas: chegadas(45_000) }));

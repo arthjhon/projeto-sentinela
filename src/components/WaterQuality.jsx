@@ -8,7 +8,7 @@ import './WaterQuality.css';
 // Figma (dez/2026): medidos em cima (selo em degradê, borda direita
 // amarelo → ciano); planejados embaixo (selo e borda direita tracejados).
 // Planejados = sensores comprados no plano do Centelha (itens C1 e C2).
-// Coliformes ficam de fora: é análise de laboratório, não sensor da bóia.
+// Coliformes ficam de fora: é análise de laboratório, não sensor da boia.
 // Fontes das faixas: pH, OD e salinidade da CONAMA 357 (águas salobras);
 // temperatura e turbidez são critério do projeto (explicado em /entenda).
 
@@ -67,7 +67,7 @@ const WaterQuality = () => {
       <header className="wq-header">
         <h2 className="wq-title">O que <span className="wq-hl">observamos</span> no estuário</h2>
         <p className="wq-subtitle">
-          Os indicadores que definem a saúde das lagoas e do sururu. Três deles já são medidos pela bóia em tempo real;
+          Os indicadores que definem a saúde das lagoas e do sururu. Três deles já são medidos pela boia em tempo real;
           os demais estão planejados para as próximas etapas do projeto.
         </p>
       </header>
@@ -77,7 +77,7 @@ const WaterQuality = () => {
           <article key={param.id} className="parameter-card param-monitored">
             <div className="param-header">
               <div className="param-icon" aria-hidden="true">{param.icon}</div>
-              <span className="status-badge">Monitorado pela Bóia</span>
+              <span className="status-badge">Monitorado pela Boia</span>
             </div>
             <h3 className="param-title">{param.title}</h3>
             <span className="param-range-label">Faixa de referência</span>

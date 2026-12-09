@@ -327,7 +327,7 @@ const ChangelogPageConteudo = () => {
               className={formErrors.titulo ? 'changelog-input-error' : ''}
               value={formData.titulo}
               onChange={(e) => { setFormData({ ...formData, titulo: e.target.value }); setFormErrors({ ...formErrors, titulo: false }); }}
-              placeholder="Ex: 3ª bóia entrou em operação"
+              placeholder="Ex: 3ª boia entrou em operação"
             />
           </div>
 

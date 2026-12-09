@@ -93,10 +93,10 @@ describe('fetchHistoryCsv', () => {
     expect(out.truncated).toBe(true);
   });
 
-  it('exige bóia e período válidos, sem chamar fetch', async () => {
+  it('exige boia e período válidos, sem chamar fetch', async () => {
     const f = vi.fn();
     vi.stubGlobal('fetch', f);
-    await expect(fetchHistoryCsv('24h', undefined, 'SM-01')).rejects.toThrow(/bóia/);
+    await expect(fetchHistoryCsv('24h', undefined, 'SM-01')).rejects.toThrow(/boia/);
     await expect(fetchHistoryCsv('9d', 'esp_sururu', 'SM-01')).rejects.toThrow(/Período/);
     expect(f).not.toHaveBeenCalled();
   });
@@ -141,7 +141,7 @@ describe('export com vários seriais (união)', () => {
     expect(out.truncated).toBe(true);
   });
 
-  it('bóia sem serial válido falha fechado: 0 linhas, sem consulta (nunca a frota)', async () => {
+  it('boia sem serial válido falha fechado: 0 linhas, sem consulta (nunca a frota)', async () => {
     const f = vi.fn();
     vi.stubGlobal('fetch', f);
     for (const ids of [[], '', ['a"b']]) {
@@ -151,10 +151,10 @@ describe('export com vários seriais (união)', () => {
     expect(f).not.toHaveBeenCalled();
   });
 
-  it('null (sem bóia) é erro: não há export da frota', async () => {
+  it('null (sem boia) é erro: não há export da frota', async () => {
     const f = vi.fn();
     vi.stubGlobal('fetch', f);
-    await expect(fetchHistoryCsv('24h', null, 'SM-01')).rejects.toThrow(/bóia/);
+    await expect(fetchHistoryCsv('24h', null, 'SM-01')).rejects.toThrow(/boia/);
     expect(f).not.toHaveBeenCalled();
   });
 });

@@ -14,10 +14,10 @@ const ts = () => new Date().toLocaleTimeString('pt-BR', {
 });
 
 /**
- * Orquestra o deploy OTA (upload -> insert -> Edge Function -> espera da bóia).
+ * Orquestra o deploy OTA (upload -> insert -> Edge Function -> espera da boia).
  * A lógica de estados está em services/otaDeployState.js (testada); aqui só
  * há efeitos: timeout de 120 s em 'waiting', fechamento da linha do histórico
- * quando a bóia responde e limpeza do .bin órfão (M6).
+ * quando a boia responde e limpeza do .bin órfão (M6).
  *
  * @param {object} p
  * @param {object} p.messages   estado de useMqtt (último payload por tópico)
@@ -27,7 +27,7 @@ const ts = () => new Date().toLocaleTimeString('pt-BR', {
 export function useOtaDeploy({ messages, receivedAt, onSettled }) {
   const [state, dispatch] = useReducer(otaReducer, initialState);
   const [uploadProgress, setUploadProgress] = useState(0);
-  // Bump a cada evento novo da bóia: 'downloading' longo reinicia o timeout.
+  // Bump a cada evento novo da boia: 'downloading' longo reinicia o timeout.
   const [eventN, setEventN] = useState(0);
   const seenOtaRef = useRef({});
   const runRef = useRef(createRequestToken());
@@ -38,7 +38,7 @@ export function useOtaDeploy({ messages, receivedAt, onSettled }) {
 
   const log = useCallback((message) => dispatch({ type: 'log', message, ts: ts() }), []);
 
-  // ── ota/status da bóia do deploy em curso ──
+  // ── ota/status da boia do deploy em curso ──
   const { phase, deployId, deviceId } = state;
   useEffect(() => {
     if (!deviceId) return;
@@ -56,7 +56,7 @@ export function useOtaDeploy({ messages, receivedAt, onSettled }) {
     dispatch({ type: 'device_status', status });
     if (faseDoStatus(status)) setEventN(n => n + 1);
 
-    // Fecha o registro conforme a bóia reporta o desfecho; sem isso a linha
+    // Fecha o registro conforme a boia reporta o desfecho; sem isso a linha
     // ficaria 'pendente' para sempre.
     if (deployId && (status === 'success' || status === 'error')) {
       supabase
@@ -73,7 +73,7 @@ export function useOtaDeploy({ messages, receivedAt, onSettled }) {
     }
   }, [messages, receivedAt, deployId, deviceId, phase, log]);
 
-  // ── Timeout: comando enviado e a bóia não responde ──
+  // ── Timeout: comando enviado e a boia não responde ──
   useEffect(() => {
     if (phase !== 'waiting') return undefined;
     const id = setTimeout(() => {
@@ -105,7 +105,7 @@ export function useOtaDeploy({ messages, receivedAt, onSettled }) {
       setUploadProgress(100);
       log(`Upload concluído: ${up.path}`);
 
-      // 2. Linha do deploy, ANTES do comando (uma recusa rápida da bóia
+      // 2. Linha do deploy, ANTES do comando (uma recusa rápida da boia
       // chegaria antes do insert e deixaria a linha pendente).
       const { data: row, error: insErr } = await supabase
         .from('firmware_deploys')

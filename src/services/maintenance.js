@@ -43,7 +43,7 @@ export const SEM_MANUTENCAO_ABERTA = 'SEM_MANUTENCAO_ABERTA';
 
 /**
  * Abre uma manutenção. O índice único do schema garante que só exista uma
- * aberta por bóia — se já houver, o insert falha e devolvemos a mensagem.
+ * aberta por boia — se já houver, o insert falha e devolvemos a mensagem.
  */
 export async function iniciarManutencao(boiaId, motivo) {
   const op = await operadorAtual();
@@ -59,9 +59,9 @@ export async function iniciarManutencao(boiaId, motivo) {
     .single();
 
   if (error) {
-    // 23505 = unique_violation -> já existe manutenção aberta para esta bóia
+    // 23505 = unique_violation -> já existe manutenção aberta para esta boia
     if (error.code === '23505') {
-      throw new Error('Esta bóia já está em modo manutenção.');
+      throw new Error('Esta boia já está em modo manutenção.');
     }
     throw new Error(error.message);
   }
@@ -70,7 +70,7 @@ export async function iniciarManutencao(boiaId, motivo) {
   return data;
 }
 
-/** Registro aberto (id, motivo) da bóia; lança se a leitura falhar ou não houver. */
+/** Registro aberto (id, motivo) da boia; lança se a leitura falhar ou não houver. */
 async function buscarAberta(boiaId) {
   const { data: aberta, error } = await supabase
     .from('maintenance_logs')
@@ -80,7 +80,7 @@ async function buscarAberta(boiaId) {
     .maybeSingle();
   if (error) throw new Error(error.message);
   if (!aberta) {
-    throw Object.assign(new Error('Não há manutenção aberta para esta bóia.'), { code: SEM_MANUTENCAO_ABERTA });
+    throw Object.assign(new Error('Não há manutenção aberta para esta boia.'), { code: SEM_MANUTENCAO_ABERTA });
   }
   return aberta;
 }
@@ -96,7 +96,7 @@ async function fecharRegistro(id, campos) {
   return data;
 }
 
-/** Fecha a manutenção aberta da bóia (preenche timestamp_fim). */
+/** Fecha a manutenção aberta da boia (preenche timestamp_fim). */
 export async function finalizarManutencao(boiaId, observacao) {
   const aberta = await buscarAberta(boiaId);
   const data = await fecharRegistro(aberta.id, {
@@ -120,7 +120,7 @@ export function montarCancelamento(aberta, fimIso, notas) {
 /**
  * Cancela a manutenção aberta de verdade: fecha o registro (timestamp_fim = agora)
  * com a nota "cancelada" (mais as notas já digitadas, se houver; não exige notas).
- * A bóia sai de "em manutenção" no painel e no worker; o registro fica no histórico.
+ * A boia sai de "em manutenção" no painel e no worker; o registro fica no histórico.
  */
 export async function cancelarManutencao(boiaId, notas) {
   const aberta = await buscarAberta(boiaId);
@@ -130,7 +130,7 @@ export async function cancelarManutencao(boiaId, notas) {
 }
 
 /**
- * Histórico de manutenções da bóia, mais recente primeiro, até `limite` registros.
+ * Histórico de manutenções da boia, mais recente primeiro, até `limite` registros.
  */
 export async function listarManutencoes(boiaId, limite) {
   const { data, error } = await supabase
@@ -144,7 +144,7 @@ export async function listarManutencoes(boiaId, limite) {
 }
 
 /**
- * Manutenção aberta da bóia, se houver (para a UI saber o estado real). Com
+ * Manutenção aberta da boia, se houver (para a UI saber o estado real). Com
  * mais de uma aberta (maybeSingle lançaria), vale a mais recente: continua "aberta".
  */
 export async function manutencaoAberta(boiaId) {
@@ -161,7 +161,7 @@ export async function manutencaoAberta(boiaId) {
 }
 
 /**
- * Manutenção aberta de várias bóias numa só consulta (timestamp_fim nulo).
+ * Manutenção aberta de várias boias numa só consulta (timestamp_fim nulo).
  * @returns {Promise<Record<string, object|null>>} codigo -> registro mais recente aberto | null
  */
 export async function manutencoesAbertas(codigos) {
@@ -206,7 +206,7 @@ export async function registrarCalibracao(boiaId, sensorKey, observacao) {
   return data;
 }
 
-/** Calibrações da bóia, mais recente primeiro. */
+/** Calibrações da boia, mais recente primeiro. */
 export async function listarCalibracoes(boiaId, limite) {
   const { data, error } = await supabase
     .from('sensor_calibrations')
@@ -232,7 +232,7 @@ export function ultimaCalibracaoPorSensor(rows) {
 }
 
 /**
- * Última calibração de cada sensor da bóia.
+ * Última calibração de cada sensor da boia.
  * @returns {Promise<Record<string, object>>} sensor_key -> registro
  */
 export async function ultimasCalibracoes(boiaId) {

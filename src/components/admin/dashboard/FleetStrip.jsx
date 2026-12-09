@@ -24,7 +24,7 @@ function ValorLinha({ campo, atual, agoraMs }) {
 }
 
 /**
- * Um card por bóia do cadastro; clicar seleciona, "Detalhes" abre o modal.
+ * Um card por boia do cadastro; clicar seleciona, "Detalhes" abre o modal.
  * Cabeçalho numa linha (nome, código, selos; "Detalhes" posicionado à direita,
  * irmão do botão de seleção: botão dentro de botão não vale), uma linha com os
  * três valores e um rodapé curto (última leitura, saúde dos sensores).

@@ -8,7 +8,7 @@ import { topicsForRegistry, SEED_BUOYS } from '../../services/buoyRegistry';
 import { getSetting, MAP_COLLECTION_RADIUS_KEY } from '../../services/settings';
 import { collectionRings, normalizeCollectionRadius, effectiveOuterRadius, DEFAULT_COLLECTION_RADIUS_M } from '../../utils/collectionRadius';
 
-// Anéis de coleta de uma bóia. Filho do MapContainer para ler a escala do mapa
+// Anéis de coleta de uma boia. Filho do MapContainer para ler a escala do mapa
 // e reagir ao zoom: o anel externo tem um piso em pixels (effectiveOuterRadius)
 // para não sumir atrás do marcador no zoom inicial; ao aproximar, o raio real
 // em metros volta a mandar. Os internos seguem a proporção do externo efetivo.
@@ -39,7 +39,7 @@ import {
 import { TILES } from '../../config/mapTiles';
 import './InteractiveMap.css';
 
-// Basemap (Carto com key, senão Esri): config/mapTiles.js, compartilhada com o modal da bóia.
+// Basemap (Carto com key, senão Esri): config/mapTiles.js, compartilhada com o modal da boia.
 
 const PARAMS = [
   { key: 'ph',          label: 'pH',         icon: Droplet,    unit: '' },
@@ -131,12 +131,12 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
     return () => { ativo = false; };
   }, []);
 
-  // Registro dinâmico de bóias
+  // Registro dinâmico de boias
   const { buoys: registryBuoys, loading: registryLoading } = useBuoyRegistry();
 
   // Transforma dados do registro para formato do mapa. Enquanto o registro
-  // carrega, parte da semente (mesmas 3 bóias de antes) — sem mapa vazio no
-  // primeiro paint. Registro vazio depois de carregado = mapa sem bóias. Se a
+  // carrega, parte da semente (mesmas 3 boias de antes) — sem mapa vazio no
+  // primeiro paint. Registro vazio depois de carregado = mapa sem boias. Se a
   // leitura falhar, o hook já devolve a última lista boa ou a semente.
   const BUOYS_CONFIG = useMemo(() =>
     (registryLoading && registryBuoys.length === 0 ? SEED_BUOYS : registryBuoys).map(b => ({
@@ -148,7 +148,7 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
     })),
   [registryBuoys, registryLoading]);
 
-  // MQTT: dados ao vivo de todas as bóias com hardware cadastrado
+  // MQTT: dados ao vivo de todas as boias com hardware cadastrado
   const { messages, addTopics } = useMqtt(getMqttTopics());
 
   // Sincroniza tópicos MQTT com registro
@@ -169,9 +169,9 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
       // sobrescreve com dado real do MQTT quando em modo ao vivo (se tiver hardware)
       if (liveMode && b.deviceId) {
         const live = messages[`${b.deviceId}/sensores`];
-        // O LWT manda no status: leitura em memória não prova que a bóia segue
+        // O LWT manda no status: leitura em memória não prova que a boia segue
         // viva, e "offline" vale mesmo sem leitura nesta sessão — o firmware
-        // retém só o availability (não /sensores), então uma bóia caída chega
+        // retém só o availability (não /sensores), então uma boia caída chega
         // só com "offline", e o snapshot mock diria "online".
         const offline = messages[`${b.deviceId}/availability`] === 'offline';
         if (live) {
@@ -237,7 +237,7 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
 
   const currentTs = HISTORY[sliderIdx]?.timestamp;
 
-  // "Ao vivo" = alguma bóia do mapa com availability online (LWT), não a
+  // "Ao vivo" = alguma boia do mapa com availability online (LWT), não a
   // conexão deste navegador ao broker.
   const anyBuoyOnline = BUOYS_CONFIG.some(
     b => b.deviceId && messages[`${b.deviceId}/availability`] === 'online'
@@ -317,7 +317,7 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
                   <CollectionRings center={buoy.coords} outerRadiusM={collectionRadius} color={heatColor} />
                 )}
 
-                {/* Anel pulsante para bóias ao vivo */}
+                {/* Anel pulsante para boias ao vivo */}
                 {isLive && (
                   <CircleMarker
                     center={buoy.coords}
@@ -333,7 +333,7 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
                   />
                 )}
 
-                {/* Marcador principal da bóia */}
+                {/* Marcador principal da boia */}
                 <CircleMarker
                   center={buoy.coords}
                   radius={isPlanned ? 8 : 9}
@@ -418,7 +418,7 @@ const InteractiveMap = ({ activeArea = 'mundau' }) => {
                   </Popup>
                 </CircleMarker>
 
-                {/* Label fixa com ID da bóia */}
+                {/* Label fixa com ID da boia */}
                 <Tooltip
                   direction="bottom"
                   offset={[0, 12]}

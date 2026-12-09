@@ -18,7 +18,7 @@ const MONITORAMENTO = {
   titulo: 'Monitoramento',
   itens: [
     ['/admin/dashboard', 'Visão geral'],
-    ['/admin/boias', 'Bóias'],
+    ['/admin/boias', 'Boias'],
     ['/admin/contexto', 'Contexto ambiental'],
     ['/admin/status', 'Status do sistema'],
   ],
@@ -58,14 +58,14 @@ describe('navParaPerfil', () => {
 });
 
 describe('abasDaSecao', () => {
-  it('Bóias: admin vê Frota e Firmware', () => {
+  it('Boias: admin vê Frota e Firmware', () => {
     expect(abasDaSecao('boias', 'admin')).toEqual([
       { to: 'frota', label: 'Frota' },
       { to: 'firmware', label: 'Firmware' },
     ]);
   });
 
-  it('Bóias: operador vê só Frota', () => {
+  it('Boias: operador vê só Frota', () => {
     expect(abasDaSecao('boias', 'operador')).toEqual([{ to: 'frota', label: 'Frota' }]);
   });
 
@@ -144,20 +144,20 @@ describe('tituloDaRota', () => {
   });
 
   it('subrota (aba) usa o rótulo da seção', () => {
-    expect(tituloDaRota('/admin/boias/frota', 'admin')).toBe('Bóias');
-    expect(tituloDaRota('/admin/boias/firmware', 'visualizador')).toBe('Bóias');
-    expect(tituloDaRota('/admin/boias/frota', 'operador')).toBe('Bóias');
+    expect(tituloDaRota('/admin/boias/frota', 'admin')).toBe('Boias');
+    expect(tituloDaRota('/admin/boias/firmware', 'visualizador')).toBe('Boias');
+    expect(tituloDaRota('/admin/boias/frota', 'operador')).toBe('Boias');
     expect(tituloDaRota('/admin/config/operadores', 'admin')).toBe('Configurações');
   });
 
-  it('ficha da bóia usa o título da seção e não muda as abas', () => {
-    expect(tituloDaRota('/admin/boias/SM-01', 'admin')).toBe('Bóias');
+  it('ficha da boia usa o título da seção e não muda as abas', () => {
+    expect(tituloDaRota('/admin/boias/SM-01', 'admin')).toBe('Boias');
     expect(abasDaSecao('boias', 'operador')).toEqual([{ to: 'frota', label: 'Frota' }]);
   });
 
   it('índice da seção, antes do redirect, já tem título', () => {
-    expect(tituloDaRota('/admin/boias', 'admin')).toBe('Bóias');
-    expect(tituloDaRota('/admin/boias/', 'admin')).toBe('Bóias');
+    expect(tituloDaRota('/admin/boias', 'admin')).toBe('Boias');
+    expect(tituloDaRota('/admin/boias/', 'admin')).toBe('Boias');
   });
 
   it('operador em Configurações vê "Auditoria" (a única aba dele)', () => {

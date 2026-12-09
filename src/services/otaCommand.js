@@ -4,9 +4,9 @@
 
 const MESSAGES = {
   not_pending: 'O deploy não está pendente (já foi enviado ou encerrado).',
-  invalid_boia_id: 'Identificador da bóia inválido.',
-  no_device: 'A bóia selecionada não possui dispositivo associado.',
-  bad_device: 'O identificador do dispositivo da bóia é inválido.',
+  invalid_boia_id: 'Identificador da boia inválido.',
+  no_device: 'A boia selecionada não possui dispositivo associado.',
+  bad_device: 'O identificador do dispositivo da boia é inválido.',
   bad_path: 'O caminho do arquivo de firmware é inválido.',
   bad_sha: 'O SHA-256 do firmware está ausente ou inválido.',
   no_version: 'A versão do firmware não foi informada.',
@@ -80,7 +80,7 @@ export async function requestOtaCommand(supabaseClient, deployId) {
 }
 
 /**
- * Pede à Edge Function o reinício remoto da placa da bóia. Não toca em
+ * Pede à Edge Function o reinício remoto da placa da boia. Não toca em
  * firmware_deploys. `sentAt` em ms (a função devolve segundos). Nunca lança.
  * @returns {Promise<{ok: true, sentAt: number, id: string|undefined} | {ok: false, code: string, status: number|null, message: string}>}
  */
@@ -105,8 +105,8 @@ export async function requestRebootCommand(supabaseClient, boiaId) {
 }
 
 /**
- * Último deploy de firmware com sucesso da bóia (boia_id = código do cadastro),
- * ou null. Usado pelo modal de detalhes quando a bóia ainda não mandou status.
+ * Último deploy de firmware com sucesso da boia (boia_id = código do cadastro),
+ * ou null. Usado pelo modal de detalhes quando a boia ainda não mandou status.
  */
 export async function ultimoDeploy(supabaseClient, boiaId) {
   const { data, error } = await supabaseClient
@@ -148,7 +148,7 @@ const RECUSA_PRE_PUBLICACAO = new Set([
  * O .bin só é apagado em recusa anterior à publicação (4xx ou código conhecido
  * da função). Nunca em 5xx nem erro de rede: 502 broker_unavailable pode ser o
  * "mqtt timeout" depois de um publish QoS 1 que o broker já entregou (504/546
- * do gateway idem), e a bóia ainda estaria baixando o arquivo.
+ * do gateway idem), e a boia ainda estaria baixando o arquivo.
  */
 export function deveRemoverBin(result) {
   if (!result || result.ok !== false) return false;
@@ -167,7 +167,7 @@ export async function listarDeploys(supabaseClient, limit = 20) {
   return data ?? [];
 }
 
-/** Deploys de uma bóia (mais recentes primeiro). Lança em erro de leitura. */
+/** Deploys de uma boia (mais recentes primeiro). Lança em erro de leitura. */
 export async function listarDeploysDaBoia(supabaseClient, boiaId, limite) {
   const { data, error } = await supabaseClient
     .from('firmware_deploys')

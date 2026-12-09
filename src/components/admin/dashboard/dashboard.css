@@ -1,4 +1,4 @@
-/* Visão geral do painel admin: faixa da frota, painel da bóia e sistema. */
+/* Visão geral do painel admin: faixa da frota, painel da boia e sistema. */
 
 .dash-small { font-size: var(--fs-xs); }
 
@@ -93,7 +93,7 @@
 
 .fc-detalhes { position: absolute; top: var(--sp-3); right: var(--card-pad); }
 
-/* ── Painel da bóia ─────────────────────────────────────── */
+/* ── Painel da boia ─────────────────────────────────────── */
 .buoy-panel { display: flex; flex-direction: column; gap: var(--sp-4); min-width: 0; }
 
 .bp-head {
@@ -256,7 +256,7 @@
 .chart-tooltip-time { font-size: var(--fs-xs); color: var(--text-subtle); font-family: 'Courier New', monospace; }
 .chart-tooltip-value { font-size: var(--fs-md); font-weight: 700; color: #e2e8f0; }
 
-/* ── Sistema da bóia ─────────────────────────────────────── */
+/* ── Sistema da boia ─────────────────────────────────────── */
 .sys-disp { margin: 0; font-size: var(--fs-sm); }
 .sys-disp strong { font-family: var(--font-mono); font-size: var(--fs-md); color: #fff; }
 .sys-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--sp-3); }
