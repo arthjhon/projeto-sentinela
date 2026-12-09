@@ -1,8 +1,19 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Fish, ShieldAlert, HeartPulse } from 'lucide-react';
 import './MarineLife.css';
 
 const MarineLife = () => {
+  // As ondas e a antena só se mexem com a ilustração na tela; fora dela, pausam.
+  const cenaRef = useRef(null);
+  const [emTela, setEmTela] = useState(false);
+  useEffect(() => {
+    const el = cenaRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const obs = new IntersectionObserver(([e]) => setEmTela(e.isIntersecting));
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <section id="marine-life" className="marine-life-section">
       <div className="marine-content">
@@ -44,7 +55,7 @@ const MarineLife = () => {
         </div>
         
         <div className="marine-visual">
-          <div className="lagoon-scene">
+          <div className={`lagoon-scene${emTela ? ' em-tela' : ''}`} ref={cenaRef}>
             <svg viewBox="0 0 360 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Ilustração do ecossistema da lagoa com bóia de monitoramento">
               <defs>
                 <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">

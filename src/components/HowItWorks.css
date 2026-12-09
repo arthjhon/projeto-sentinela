@@ -218,19 +218,6 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
-/* ── Brilho percorrendo os ícones ───────── */
-@media (prefers-reduced-motion: no-preference) {
-  .how-icon {
-    animation: how-glow 6s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 1.2s);
-  }
-}
-
-@keyframes how-glow {
-  0%, 20%, 100% { box-shadow: 0 0 22px rgba(42, 216, 255, 0.55), 0 0 4px rgba(245, 198, 16, 0.5); }
-  10% { box-shadow: 0 0 38px rgba(42, 216, 255, 0.95), 0 0 14px rgba(245, 198, 16, 0.8); }
-}
-
 /* ── Tablet / celular ───────────────────── */
 @media (max-width: 960px) {
   .how-steps { grid-template-columns: repeat(2, 1fr); row-gap: 3rem; }
