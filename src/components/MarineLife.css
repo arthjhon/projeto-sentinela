@@ -127,7 +127,7 @@
 }
 
 /* ── Animações ──────────────────────────────────────── */
-/* Só o essencial e sutil: as ondas e a antena da bóia piscando (mostra que
+/* Só o essencial e sutil: as ondas e a antena da boia piscando (mostra que
    ela transmite). Peixes, selos de dados e bolhas ficam parados. E tudo pausa
    quando a ilustração sai da tela (classe .em-tela, posta pelo MarineLife.jsx). */
 .wave-top {
