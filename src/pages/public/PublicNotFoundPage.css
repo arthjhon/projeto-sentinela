@@ -1,10 +1,40 @@
+/* 404 no mesmo cenário do hero da Home: o farol de ponta a ponta, subindo por
+   baixo do menu fixo, e a base esfumando no índigo antes do rodapé. */
 .not-found-public {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--nav-space, 112px));
+  min-height: 560px;
+  min-height: max(560px, 100svh);
+  padding: calc(var(--nav-space, 112px) + 2rem) 1.25rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--indigo);
+}
+
+.not-found-public::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/login-background.jpg') var(--nf-bg-x, 30%) center / cover no-repeat;
+  background-image: image-set(
+    url('/login-background.webp') type('image/webp'),
+    url('/login-background.jpg') type('image/jpeg')
+  );
+  opacity: 0.8;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  pointer-events: none;
+}
+
+.not-found-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: 0.75rem;
-  min-height: 60vh;
   text-align: center;
 }
 
@@ -31,7 +61,8 @@
 .not-found-text {
   max-width: 34rem;
   margin: 0 0 1rem;
-  color: var(--text-muted);
+  /* mais claro que o --text-muted: fica sobre a ilustração */
+  color: rgba(255, 255, 255, 0.85);
   overflow-wrap: anywhere;
 }
 .not-found-text code {
@@ -44,4 +75,9 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
+}
+
+/* No celular, o mesmo enquadramento do hero da Home */
+@media (max-width: 600px) {
+  .not-found-public { --nf-bg-x: 22%; }
 }

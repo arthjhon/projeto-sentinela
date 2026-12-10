@@ -20,18 +20,22 @@ const PublicNotFoundPage = () => {
   }, []);
 
   return (
-    <div className="public-page-container not-found-public">
-      <span className="not-found-icon" aria-hidden="true"><Compass size={40} /></span>
-      <p className="not-found-code">404</p>
-      <h1>Página não encontrada</h1>
-      <p className="not-found-text">
-        O endereço <code>{pathname}</code> não existe ou mudou de lugar.
-      </p>
-      <div className="not-found-actions">
-        <Link to="/" className="hero-btn hero-btn-primary">Ir para o início</Link>
-        <Link to="/monitoramento" className="hero-btn hero-btn-secondary">Ver o monitoramento</Link>
+    // Tela cheia com a ilustração do farol ao fundo, como o hero da Home
+    // (sem parallax nem animação).
+    <section className="not-found-public">
+      <div className="not-found-content">
+        <span className="not-found-icon" aria-hidden="true"><Compass size={40} /></span>
+        <p className="not-found-code">404</p>
+        <h1>Página não encontrada</h1>
+        <p className="not-found-text">
+          O endereço <code>{pathname}</code> não existe ou mudou de lugar.
+        </p>
+        <div className="not-found-actions">
+          <Link to="/" className="hero-btn hero-btn-primary">Ir para o início</Link>
+          <Link to="/monitoramento" className="hero-btn hero-btn-secondary">Ver o monitoramento</Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
