@@ -62,7 +62,7 @@ def test_no_campo_buoy_is_ok_with_detail():
     bancada = Buoy("SM-09", "devb", "bancada", None)
     row = check_ingestao(FakeSink({"devb": ago(minutes=3)}), [bancada], NOW)
     assert row.estado == "ok"
-    assert row.detalhe.startswith("Nenhuma bóia em campo") and "há 3 min" in row.detalhe
+    assert row.detalhe.startswith("Nenhuma boia em campo") and "há 3 min" in row.detalhe
     row = check_ingestao(FakeSink({}), [], NOW)
     assert row.estado == "ok" and "nenhum ponto em 24 h" in row.detalhe
     # a campo buoy without deviceId is not evaluated

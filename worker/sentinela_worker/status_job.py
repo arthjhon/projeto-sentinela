@@ -93,10 +93,10 @@ def check_ingestao(sink, registry, now: datetime) -> StatusRow:
     campo = [b for b in registry if b.modo == "campo" and b.device_id]
     if not campo:
         if last:
-            detalhe = ("Nenhuma bóia em campo — último ponto recebido "
+            detalhe = ("Nenhuma boia em campo — último ponto recebido "
                        + human_age(now - max(last.values())))
         else:
-            detalhe = "Nenhuma bóia em campo — nenhum ponto em 24 h"
+            detalhe = "Nenhuma boia em campo — nenhum ponto em 24 h"
         return StatusRow("telegraf_ingestao", "ok", detalhe, dados, now)
     estado, problemas, oldest = "ok", [], timedelta(0)
     for b in campo:
@@ -118,7 +118,7 @@ def check_ingestao(sink, registry, now: datetime) -> StatusRow:
             if b_estado == "falha" or estado == "ok":
                 estado = b_estado
     if estado == "ok":
-        detalhe = f"{len(campo)} bóia(s) em campo; ponto mais antigo {human_age(oldest)}"
+        detalhe = f"{len(campo)} boia(s) em campo; ponto mais antigo {human_age(oldest)}"
     else:
         detalhe = "; ".join(problemas)
     return StatusRow("telegraf_ingestao", estado, detalhe, dados, now)
@@ -136,7 +136,7 @@ def run_status(now: datetime, sink, pg_conn_factory, version: str,
         registry = load_registry(conn)
     except Exception as exc:
         ingestao = StatusRow("telegraf_ingestao", "falha",
-                             f"registro de bóias ilegível: {_short(exc)}", None, now)
+                             f"registro de boias ilegível: {_short(exc)}", None, now)
     else:
         ingestao = check_ingestao(sink, registry, now)
     rows = [check_influx(sink, now), ingestao, check_worker(version, started_at, now)]
