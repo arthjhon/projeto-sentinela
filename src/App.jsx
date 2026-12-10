@@ -12,6 +12,7 @@ const SupportUsPage = lazy(() => import('./pages/public/SupportUsPage'));
 const MonitoringPage = lazy(() => import('./pages/public/MonitoringPage'));
 const DataGuidePage = lazy(() => import('./pages/public/DataGuidePage'));
 const PublicNotFoundPage = lazy(() => import('./pages/public/PublicNotFoundPage'));
+const LinksPage = lazy(() => import('./pages/public/LinksPage'));
 const LoginPage = lazy(() => import('./pages/LoginPage'));
 
 const AdminProviders = lazy(() => import('./components/AdminProviders'));
@@ -67,6 +68,9 @@ function App() {
           {/* Endereço público desconhecido: 404 com links de volta */}
           <Route path="*" element={lazyElement(PublicNotFoundPage)} />
         </Route>
+
+        {/* Página de links ("link na bio"): tela própria, sem menu nem rodapé */}
+        <Route path="/links" element={lazyElement(LinksPage)} />
 
         {/* Auth and Admin Routes */}
         <Route element={lazyElement(AdminProviders)}>
