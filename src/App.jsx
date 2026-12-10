@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { REDIRECTS_LEGADOS, legacyTarget, ehPerfilAuditoria } from './config/adminNav';
+import { isLinksHost } from './config/site';
 
 import './App.css';
 import { PageSkeleton } from './components/Skeleton';
@@ -49,6 +50,18 @@ function LegacyRedirect({ antigo }) {
 }
 
 function App() {
+  // links.sentinela.eco.br: o mesmo build, mas qualquer caminho mostra só a
+  // página de links (os botões dela levam ao site principal).
+  if (isLinksHost(window.location.hostname)) {
+    return (
+      <BrowserRouter>
+        <Routes>
+          <Route path="*" element={lazyElement(LinksPage)} />
+        </Routes>
+      </BrowserRouter>
+    );
+  }
+
   return (
     <BrowserRouter>
       <Routes>
@@ -69,7 +82,8 @@ function App() {
           <Route path="*" element={lazyElement(PublicNotFoundPage)} />
         </Route>
 
-        {/* Página de links ("link na bio"): tela própria, sem menu nem rodapé */}
+        {/* Página de links ("link na bio"): tela própria, sem menu nem rodapé.
+            Endereço público é links.sentinela.eco.br; /links fica para o dev. */}
         <Route path="/links" element={lazyElement(LinksPage)} />
 
         {/* Auth and Admin Routes */}

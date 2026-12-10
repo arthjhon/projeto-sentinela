@@ -1,21 +1,23 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Activity, BookOpen, HeartHandshake, Users, Globe, ChevronRight } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { CONTACT_EMAIL, INSTAGRAM, GITHUB_URL } from '../../config/contact';
+import { SITE_URL } from '../../config/site';
 import '../../styles/glass.css';
 import './LinksPage.css';
 
 // Página de links (estilo "link na bio") para o Instagram e materiais impressos.
 // Fica fora do PublicLayout de propósito: sem menu nem rodapé, só a lista.
+// Servida em links.sentinela.eco.br (e em /links no site); por isso os botões
+// usam URL absoluta do site principal.
 // O cenário é o mesmo da 404 e do hero da Home (farol sobre o índigo).
 // Canais externos vêm de src/config/contact.js; e-mail vazio = sem ícone.
 const LINKS = [
-  { to: '/monitoramento', icon: Activity, title: 'Monitoramento', desc: 'Painel público com as medições da boia', primary: true },
-  { to: '/entenda', icon: BookOpen, title: 'Entenda os dados', desc: 'O que temperatura, pH e turbidez dizem sobre a lagoa' },
-  { to: '/apoie', icon: HeartHandshake, title: 'Apoie o projeto', desc: 'Como ajudar o Sentinela a crescer' },
-  { to: '/equipe', icon: Users, title: 'Equipe', desc: 'Quem faz o Projeto Sentinela' },
-  { to: '/', icon: Globe, title: 'Site do projeto', desc: 'Página inicial' },
+  { href: `${SITE_URL}/monitoramento`, icon: Activity, title: 'Monitoramento', desc: 'Painel público com as medições da boia', primary: true },
+  { href: `${SITE_URL}/entenda`, icon: BookOpen, title: 'Entenda os dados', desc: 'O que temperatura, pH e turbidez dizem sobre a lagoa' },
+  { href: `${SITE_URL}/apoie`, icon: HeartHandshake, title: 'Apoie o projeto', desc: 'Como ajudar o Sentinela a crescer' },
+  { href: `${SITE_URL}/equipe`, icon: Users, title: 'Equipe', desc: 'Quem faz o Projeto Sentinela' },
+  { href: `${SITE_URL}/`, icon: Globe, title: 'Site do projeto', desc: 'sentinela.eco.br' },
 ];
 
 const SOCIAIS = [
@@ -42,16 +44,16 @@ const LinksPage = () => {
         </header>
 
         <ul className="links-list">
-          {LINKS.map(({ to, icon, title, desc, primary }) => (
-            <li key={to}>
-              <Link to={to} className={`links-item${primary ? ' links-item-primary' : ''}`}>
+          {LINKS.map(({ href, icon, title, desc, primary }) => (
+            <li key={href}>
+              <a href={href} className={`links-item${primary ? ' links-item-primary' : ''}`}>
                 <span className="links-item-icon" aria-hidden="true">{React.createElement(icon, { size: 22 })}</span>
                 <span className="links-item-text">
                   <span className="links-item-title">{title}</span>
                   <span className="links-item-desc">{desc}</span>
                 </span>
                 <ChevronRight className="links-item-chevron" size={18} aria-hidden="true" />
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
