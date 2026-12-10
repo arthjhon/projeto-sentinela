@@ -9,7 +9,7 @@ import { Skeleton } from '../../components/Skeleton';
 
 const IMPACT_STATS = [
   { value: 'P&D',  label: 'Fase Atual' },
-  { value: '1',    label: 'Bóia Protótipo' },
+  { value: '1',    label: 'Boia Protótipo' },
   { value: '5',    label: 'Parâmetros Planejados' },
 ];
 
@@ -24,25 +24,25 @@ const FUNDING_ITEMS = [
   {
     icon: <Cpu size={22} />,
     color: 'var(--warning)',
-    title: 'Hardware & Sensores',
+    title: 'Equipamentos e sensores',
     desc: 'ESP32, sensores de pH, turbidez, temperatura, oxigênio dissolvido e componentes eletrônicos.',
   },
   {
     icon: <Wifi size={22} />,
     color: 'var(--primary)',
-    title: 'Conectividade IoT',
-    desc: 'Chips 4G/LTE (SIM7600) e planos de dados para transmissão contínua das bóias em campo.',
+    title: 'Conexão das boias',
+    desc: 'Chips 4G/LTE (SIM7600) e planos de dados para transmissão contínua das boias em campo.',
   },
   {
     icon: <Cloud size={22} />,
     color: '#818cf8',
-    title: 'Infraestrutura Cloud',
+    title: 'Servidores e dados na nuvem',
     desc: 'Hospedagem, banco de dados em nuvem (Supabase / InfluxDB) e broker MQTT.',
   },
   {
     icon: <Wrench size={22} />,
     color: 'var(--success)',
-    title: 'Manutenção de Campo',
+    title: 'Manutenção em campo',
     desc: 'Baterias, case IP67, deslocamentos para instalação e substituição de componentes nas lagoas.',
   },
 ];
@@ -131,7 +131,9 @@ const SupportUsPage = () => {
         <div className="funding-grid">
           {FUNDING_ITEMS.map((item, i) => (
             <div key={i} className="funding-card glass">
-              <div className="funding-icon" style={{ color: item.color, background: `${item.color}18` }}>
+              {/* color-mix: "var(--warning)18" não é cor válida, e só o ícone com
+                  cor fixa (#818cf8) ganhava fundo */}
+              <div className="funding-icon" style={{ color: item.color, background: `color-mix(in srgb, ${item.color} 10%, transparent)` }}>
                 {item.icon}
               </div>
               <div>
@@ -152,7 +154,7 @@ const SupportUsPage = () => {
           <Handshake size={32} color="var(--primary)" style={{ marginBottom: '1rem' }} />
           <h2>Colabore com o projeto</h2>
           <p className="panel-desc">
-            Quem conhece as lagoas, faz análises de água ou trabalha com dados ambientais pode ajudar a bóia a medir melhor.
+            Quem conhece as lagoas, faz análises de água ou trabalha com dados ambientais pode ajudar a boia a medir melhor.
           </p>
 
           <ul className="benefits-list">
@@ -162,7 +164,7 @@ const SupportUsPage = () => {
               </div>
               <div>
                 <strong>Laboratórios e universidades</strong>
-                <p>Análises de referência para calibrar os sensores e validar as leituras da bóia.</p>
+                <p>Análises de referência para calibrar os sensores e validar as leituras da boia.</p>
               </div>
             </li>
             <li>
@@ -194,7 +196,7 @@ const SupportUsPage = () => {
         <div className="support-panel glass">
           <div className="panel-badge corp-badge">Patrocínio</div>
           <Building2 size={32} color="var(--warning)" style={{ marginBottom: '1rem' }} />
-          <h2>Parceria Corporativa</h2>
+          <h2>Parceria com empresas</h2>
           <p className="panel-desc">
             Empresas parceiras têm visibilidade na plataforma, nos materiais acadêmicos e nos relatórios técnicos publicados pela UMJ.
           </p>
@@ -214,7 +216,7 @@ const SupportUsPage = () => {
                 <Cpu size={18} />
               </div>
               <div>
-                <strong>Doação de Hardware</strong>
+                <strong>Doação de equipamentos</strong>
                 <p>Empresas de IoT, energia solar ou eletrônica podem apoiar fornecendo componentes.</p>
               </div>
             </li>

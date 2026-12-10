@@ -139,6 +139,9 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
+  /* cada card na altura do próprio conteúdo: esticado à altura do vizinho,
+     o card de parceria abria um vão grande antes do botão */
+  align-items: start;
 }
 
 @media (max-width: 700px) {
@@ -254,7 +257,8 @@
   border-radius: 8px;
   transition: background 0.2s, box-shadow 0.2s, text-shadow 0s;
   text-shadow: none;
-  margin-top: auto;
+  /* fica logo abaixo da lista (antes, margin-top: auto o empurrava para o
+     fundo do card e abria um vão) */
 }
 
 .contact-cta:hover {
