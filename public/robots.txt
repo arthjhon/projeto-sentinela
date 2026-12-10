@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /admin
 Disallow: /login
 
-Sitemap: https://sentinela.arthlabs.dev/sitemap.xml
+Sitemap: https://sentinela.eco.br/sitemap.xml

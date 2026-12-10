@@ -131,7 +131,9 @@ Passo a passo, rotação de senha e restauração: `infra/README.md` (seções "
 ## Deploy & Alta Disponibilidade
 
 ### Produção
-O site roda em **`sentinela.arthlabs.dev`**, servido por nginx numa VM da UMJ por trás de um **Cloudflare Tunnel** (sem expor portas). O deploy é automático: todo push na branch `main` dispara o GitHub Actions (`deploy.yml`), que **builda no próprio runner** (`npm ci` + `vite build`, com as variáveis `VITE_*` vindas dos *secrets* do repositório) e envia só o `dist/` para a VM por **rsync** — o runner entra na tailnet via `tailscale/github-action` e usa uma chave SSH presa por `rrsync` ao diretório do site (sem shell no servidor). Nada é compilado na VM.
+O site roda em **`sentinela.eco.br`**, servido por nginx numa VM da UMJ por trás de um **Cloudflare Tunnel** (sem expor portas). O deploy é automático: todo push na branch `main` dispara o GitHub Actions (`deploy.yml`), que **builda no próprio runner** (`npm ci` + `vite build`, com as variáveis `VITE_*` vindas dos *secrets* do repositório) e envia só o `dist/` para a VM por **rsync** — o runner entra na tailnet via `tailscale/github-action` e usa uma chave SSH presa por `rrsync` ao diretório do site (sem shell no servidor). Nada é compilado na VM.
+
+Desde 2026-12-10 o domínio é `sentinela.eco.br` (`www.` redireciona para ele); `sentinela.arthlabs.dev` responde 301 para o domínio novo. API e broker têm aliases em `api.sentinela.eco.br` e `mqtt.sentinela.eco.br`, mas `supabase.arthlabs.dev` e `mqtt.arthlabs.dev` continuam no ar e **não** podem virar redirect: o firmware da bóia tem esses hosts fixos (`MQTT_URI` e o prefixo de OTA em `config.h`).
 
 Secrets esperados pelo workflow: `TAILSCALE_AUTHKEY`, `SSH_KEY_UMJ_RSYNC`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_MQTT_BROKER_URL` e, opcional, `VITE_CARTO_BASEMAPS_KEY`.
 
@@ -139,7 +141,7 @@ Secrets esperados pelo workflow: `TAILSCALE_AUTHKEY`, `SSH_KEY_UMJ_RSYNC`, `VITE
 Para resiliência, uma cópia estática do site é publicada no **GitHub Pages** a cada push na `main` (workflow `pages.yml`). Um **Cloudflare Worker** fica na frente do domínio e faz o roteamento:
 
 ```
-Visitante → sentinela.arthlabs.dev (Cloudflare Worker)
+Visitante → sentinela.eco.br (Cloudflare Worker)
    ├─ VM no ar  → origem real (tunnel → VM)            → site completo
    └─ VM caída  → GitHub Pages (estático) + banner     → modo limitado
 ```
