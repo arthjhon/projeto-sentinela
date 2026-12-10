@@ -1,0 +1,239 @@
+/* Página de links: coluna única centralizada, no cenário da 404 e do hero da
+   Home (farol de ponta a ponta, base esfumando no índigo). Os itens usam o
+   vidro de glass.css e o primeiro leva o degradê ciano do .hero-btn-primary. */
+.links-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  padding: clamp(2rem, 6vh, 4rem) 1.25rem 2.5rem;
+  background: var(--indigo);
+  font-family: var(--font-mono);
+  color: #fff;
+}
+
+.links-page::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('/login-background.jpg') var(--links-bg-x, 30%) center / cover no-repeat;
+  background-image: image-set(
+    url('/login-background.webp') type('image/webp'),
+    url('/login-background.jpg') type('image/jpeg')
+  );
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  pointer-events: none;
+}
+
+.links-column {
+  width: 100%;
+  max-width: 32rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+/* ── Cabeçalho ─────────────────────────── */
+.links-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.links-logo {
+  width: 112px;
+  height: auto;
+}
+
+.links-title {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: #fff;
+}
+
+.links-tagline {
+  max-width: 26rem;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  /* mais claro que o --text-muted: fica sobre a ilustração */
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Lista ─────────────────────────────── */
+.links-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.links-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  border-radius: 14px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass-shine), rgba(255, 255, 255, 0.1);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+}
+
+.links-item:hover {
+  color: #fff;
+  text-shadow: none;
+  transform: translateY(-2px);
+  background: var(--glass-shine), rgba(255, 255, 255, 0.16);
+}
+
+.links-item:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Texto índigo sobre o ciano: branco aqui dava contraste de 1,4:1 na ponta
+   clara do degradê (o mínimo é 4,5:1); índigo fica entre 5,2:1 e 14:1. */
+.links-item-primary {
+  border-color: rgba(42, 243, 255, 0.55);
+  background: linear-gradient(90deg, #2af3ff, #199299);
+  background: linear-gradient(90deg in oklch, #2af3ff, #199299);
+  color: var(--indigo);
+}
+
+.links-item-primary:hover {
+  background: linear-gradient(90deg, #2af3ff, #199299);
+  background: linear-gradient(90deg in oklch, #2af3ff, #199299);
+  filter: brightness(1.08);
+  color: var(--indigo);
+}
+
+.links-item-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(11, 6, 44, 0.45);
+  color: var(--cyan);
+}
+
+.links-item-primary .links-item-icon {
+  background: rgba(11, 6, 44, 0.85);
+  color: var(--cyan);
+}
+
+.links-item-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+}
+
+.links-item-title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.links-item-desc {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.links-item-primary .links-item-desc {
+  color: var(--indigo);
+}
+
+.links-item-chevron {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* ── Redes ─────────────────────────────── */
+.links-sociais {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.links-sociais a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 8px;
+  opacity: 0.85;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.links-sociais a:hover {
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.links-sociais a:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.links-sociais img {
+  display: block;
+  height: 32px;
+  width: auto;
+}
+
+/* ── Apoio ─────────────────────────────── */
+.links-apoio {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.links-apoio img {
+  display: block;
+  width: 440px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* No celular, o mesmo enquadramento do hero da Home */
+@media (max-width: 600px) {
+  .links-page { --links-bg-x: 22%; padding-inline: 1rem; }
+  .links-column { gap: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links-item,
+  .links-sociais a { transition: none; }
+  .links-item:hover,
+  .links-sociais a:hover { transform: none; }
+}
