@@ -13,9 +13,9 @@ import './LinksPage.css';
 // O cenário é o mesmo da 404 e do hero da Home (farol sobre o índigo).
 // Canais externos vêm de src/config/contact.js; e-mail vazio = sem ícone.
 const LINKS = [
-  { href: `${SITE_URL}/monitoramento`, icon: Activity, title: 'Monitoramento', desc: 'Painel público com as medições da boia', primary: true },
-  { href: `${SITE_URL}/entenda`, icon: BookOpen, title: 'Entenda os dados', desc: 'O que temperatura, pH e turbidez dizem sobre a lagoa' },
-  { href: `${SITE_URL}/apoie`, icon: HeartHandshake, title: 'Apoie o projeto', desc: 'Como ajudar o Sentinela a crescer' },
+  { href: `${SITE_URL}/monitoramento`, icon: Activity, title: 'Monitoramento', desc: 'As medições da boia nas lagoas', primary: true },
+  { href: `${SITE_URL}/entenda`, icon: BookOpen, title: 'Entenda os dados', desc: 'O que cada medida diz sobre a lagoa' },
+  { href: `${SITE_URL}/apoie`, icon: HeartHandshake, title: 'Apoie a causa', desc: 'Como ajudar o Sentinela a crescer' },
   { href: `${SITE_URL}/equipe`, icon: Users, title: 'Equipe', desc: 'Quem faz o Projeto Sentinela' },
   { href: `${SITE_URL}/`, icon: Globe, title: 'Site do projeto', desc: 'sentinela.eco.br' },
 ];

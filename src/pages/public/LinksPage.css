@@ -110,18 +110,20 @@
   outline-offset: 3px;
 }
 
+/* Texto índigo sobre o ciano: branco aqui dava contraste de 1,4:1 na ponta
+   clara do degradê (o mínimo é 4,5:1); índigo fica entre 5,2:1 e 14:1. */
 .links-item-primary {
   border-color: rgba(42, 243, 255, 0.55);
   background: linear-gradient(90deg, #2af3ff, #199299);
   background: linear-gradient(90deg in oklch, #2af3ff, #199299);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: var(--indigo);
 }
 
 .links-item-primary:hover {
   background: linear-gradient(90deg, #2af3ff, #199299);
   background: linear-gradient(90deg in oklch, #2af3ff, #199299);
   filter: brightness(1.08);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+  color: var(--indigo);
 }
 
 .links-item-icon {
@@ -137,8 +139,8 @@
 }
 
 .links-item-primary .links-item-icon {
-  background: rgba(11, 6, 44, 0.3);
-  color: #fff;
+  background: rgba(11, 6, 44, 0.85);
+  color: var(--cyan);
 }
 
 .links-item-text {
@@ -163,7 +165,7 @@
 }
 
 .links-item-primary .links-item-desc {
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--indigo);
 }
 
 .links-item-chevron {
