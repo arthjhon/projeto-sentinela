@@ -10,7 +10,6 @@ import { useMockMode, makeMockReading, makeMockStatus } from '../../config/mockD
 import InteractiveMap from '../../components/public/InteractiveMap';
 import WaterQualityIndex from '../../components/monitoring/WaterQualityIndex';
 import ShareableSnapshot from '../../components/monitoring/ShareableSnapshot';
-import SemaphoreCards from '../../components/monitoring/SemaphoreCards';
 import ThresholdLineChart from '../../components/monitoring/ThresholdLineChart';
 import InteractiveChart from '../../components/monitoring/InteractiveChart';
 import DeviceHealth from '../../components/monitoring/DeviceHealth';
@@ -21,16 +20,16 @@ import './MonitoringPage.css';
 
 const ICONS = { temperatura: Thermometer, ph: Droplet, turbidez: Activity };
 const MAX_HISTORY = 120;
-// Tópicos por bóia: leituras, saúde do device e o LWT (availability) que decide
+// Tópicos por boia: leituras, saúde do device e o LWT (availability) que decide
 // o status real. O mesmo array na montagem (FLEET, síncrono) e no registro —
-// sem availability na montagem, o status das bóias do FLEET esperava a leitura
+// sem availability na montagem, o status das boias do FLEET esperava a leitura
 // do registro terminar (e não chegava se ela ficasse pendurada).
 const TOPIC_SUFFIXES = ['sensores', 'status', 'availability'];
 
 const MonitoringPage = () => {
   usePageMeta(
     'Monitoramento — Projeto Sentinela',
-    'Leituras ao vivo de temperatura, pH e turbidez da bóia do Projeto Sentinela nas lagoas de Alagoas.',
+    'Leituras ao vivo de temperatura, pH e turbidez da boia do Projeto Sentinela nas lagoas de Alagoas.',
   );
   const [history, setHistory] = useState([]);
   const [paused, setPaused] = useState(false);
@@ -42,7 +41,7 @@ const MonitoringPage = () => {
   const { buoys: registryBuoys, loading: registryLoading } = useBuoyRegistry();
   // Mesma regra de hoje (primeira com deviceId, senão a primeira da lista).
   // Enquanto o registro carrega vale o equivalente do FLEET (síncrono);
-  // carregado e vazio (admin apagou todas) = nenhuma bóia em destaque — o
+  // carregado e vazio (admin apagou todas) = nenhuma boia em destaque — o
   // FLEET não volta a valer. Do registro vêm identidade (id/name/deviceId) e
   // lagoa (rótulo via LAGOA_LABEL); o FLEET de mesmo código (id === codigo) só
   // completa o que o registro não guarda (hoje só o rótulo). Bateria vem só do
@@ -113,7 +112,7 @@ const MonitoringPage = () => {
   const isOnline = BUOY.deviceId && messages[`${BUOY.deviceId}/availability`] === 'online';
   const isLive = mockEnabled || isOnline;
   const subtitle = !BUOY.id
-    ? 'Nenhuma bóia cadastrada'
+    ? 'Nenhuma boia cadastrada'
     : BUOY.location ? `${BUOY.id} · ${BUOY.name} — ${BUOY.location}` : `${BUOY.id} · ${BUOY.name}`;
 
   // 5.5 — snapshot compartilhável dos cards principais
@@ -209,7 +208,11 @@ const MonitoringPage = () => {
                   {val != null ? val.toFixed(param.decimals) : '--'}
                   {param.unit && <span className="metric-unit">{param.unit}</span>}
                 </div>
-                <span className="metric-hint">
+                {/* Status da leitura (ideal/atenção/crítico) com a cor do
+                    semáforo: antes isso vinha numa segunda fileira de cards
+                    que repetia os mesmos valores. */}
+                <span className={`metric-hint${c ? ' has-status' : ''}`} style={c ? { '--s': c.color } : undefined}>
+                  {c && <span className="metric-status-dot" aria-hidden="true" />}
                   {c ? c.text : (!BUOY.deviceId ? 'sem hardware' : !isOnline ? 'sem sinal' : 'aguardando…')}
                 </span>
               </div>
@@ -231,7 +234,6 @@ const MonitoringPage = () => {
         quando={carimboData}
       />
 
-      <SemaphoreCards reading={latestData} />
       <InteractiveChart history={history} paused={paused} onTogglePause={() => setPaused(p => !p)} />
       <ThresholdLineChart history={history} />
       <div className="mon-two-col">
@@ -244,9 +246,9 @@ const MonitoringPage = () => {
       <div className="mon-map-section glass">
         <div className="mon-map-header">
           <MapPin size={18} color="var(--primary)" />
-          <h3>Digital Twin — Mapa de Telemetria</h3>
+          <h3>Onde estão as boias</h3>
         </div>
-        <p className="mon-map-desc">Frota do CEMM em coordenadas reais: 1 protótipo ativo (SM-01) + 2 pontos de expansão georreferenciados.</p>
+        <p className="mon-map-desc">A boia em teste (SM-01) e os 2 pontos das lagoas onde as próximas boias serão instaladas, nos locais reais.</p>
         <InteractiveMap activeArea="comparativo" />
       </div>
     </div>

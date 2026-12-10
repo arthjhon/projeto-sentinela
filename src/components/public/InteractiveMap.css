@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   InteractiveMap — Estilos do Digital Twin / Mapa Interativo
+   InteractiveMap — Estilos do mapa das boias
    Integrado ao tema dark/glassmorphism do Projeto Sentinela
 ═══════════════════════════════════════════════════════════════ */
 
@@ -302,7 +302,7 @@
   color: #64748b;
 }
 
-/* ── Pulse ring (bóias ao vivo) ─────────────────────────────── */
+/* ── Pulse ring (boias ao vivo) ─────────────────────────────── */
 .imap-pulse-ring {
   animation: ring-pulse 1.6s ease-out infinite;
 }
