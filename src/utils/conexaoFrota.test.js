@@ -24,7 +24,7 @@ describe('conexaoDoRegistro (mesma entrada da Visão geral)', () => {
     expect(conexaoDoRegistro({ registro: semSerial, mensagens: {}, chegadas: {}, agoraMs: AGORA }).estado).toBe('sem-hardware');
     expect(conexaoDoRegistro({ registro: campo, mensagens: {}, chegadas: {}, agoraMs: AGORA, brokerConectado: false }).estado).toBe('sem-broker');
   });
-  it('paridade: igual a resumoBoia (Visão geral) e a montarLinhaBoia (Bóias) em toda a matriz', () => {
+  it('paridade: igual a resumoBoia (Visão geral) e a montarLinhaBoia (Boias) em toda a matriz', () => {
     const chegadaViva = { at: AGORA - 5_000, retained: false };
     const cenarios = [];
     for (const lwt of [undefined, 'online', 'offline']) {
@@ -42,7 +42,7 @@ describe('conexaoDoRegistro (mesma entrada da Visão geral)', () => {
       const got = conexaoDoRegistro({ registro: reg, mensagens, chegadas, ultimas: ult, agoraMs: AGORA, brokerConectado: broker });
       const overview = resumoBoia({
         buoy: reg,
-        // a Visão geral só monta o mqtt da bóia com serial válido
+        // a Visão geral só monta o mqtt da boia com serial válido
         mqtt: reg.deviceId ? { lwt, sensores: mensagemDaSessao(mensagens['snt-0001/sensores'], cheg) } : {},
         ultimas: ult, healthRows: [], agoraMs: AGORA, brokerConectado: broker,
       });
@@ -60,7 +60,7 @@ describe('saudeDoStatus (idade de firmware/RSSI/uptime)', () => {
     const s = saudeDoStatus({ status, chegada: { at: AGORA - 30_000, retained: false }, agoraMs: AGORA });
     expect(s).toMatchObject({ firmware: 'v5.1', rssi: '-65 dBm (bom)', uptime: '2 h 0 min', idade: 'há 30 s', retida: false });
   });
-  it('retida: sem idade (a chegada é do subscribe, não da bóia) e marcada', () => {
+  it('retida: sem idade (a chegada é do subscribe, não da boia) e marcada', () => {
     const s = saudeDoStatus({ status, chegada: { at: AGORA - 30_000, retained: true }, agoraMs: AGORA });
     expect(s.idade).toBeNull();
     expect(s.retida).toBe(true);
@@ -88,7 +88,7 @@ describe('frotaDoOta', () => {
     const [b] = frotaDoOta({ registro: [{ ...registro[0], deviceId: 'esp; drop' }], carregando: false, fleet });
     expect(b.deviceId).toBeNull();
   });
-  it('carregado e vazio: nenhuma bóia', () => {
+  it('carregado e vazio: nenhuma boia', () => {
     expect(frotaDoOta({ registro: [], carregando: false, fleet })).toEqual([]);
   });
 });

@@ -6,7 +6,7 @@ import { healthForDevice, jobStaleness, jobTitle } from '../services/sensorHealt
 import { normalizeModo } from '../services/buoyRegistry';
 import { WATER_PARAMS } from '../config/waterQuality';
 
-// Formatação e resumo da visão geral (faixa da frota e painel da bóia).
+// Formatação e resumo da visão geral (faixa da frota e painel da boia).
 // Puro: sem React, sem I/O; `agoraMs` sempre vem de quem chama.
 
 export const CAMPOS = ['temperatura', 'ph', 'turbidez'];
@@ -38,7 +38,7 @@ export function ultimaLeituraMs({ sensores, ultimas } = {}) {
 }
 
 /**
- * Conexão da bóia no painel: adapta o registro (`deviceId` = serial válido ou
+ * Conexão da boia no painel: adapta o registro (`deviceId` = serial válido ou
  * vazio) à função única estadoConexao. `modo` 'bancada' vira 'bancada-offline'
  * em vez de 'offline'. Sem `brokerConectado`, vale conectado.
  */
@@ -127,7 +127,7 @@ export function rotuloOrigem(atual, agoraMs) {
   return 'nem no MQTT nem no histórico gravado';
 }
 
-/** Texto de "sem saúde para mostrar": leitura falhou x bóia sem linhas (mesmo texto no card e no painel). */
+/** Texto de "sem saúde para mostrar": leitura falhou x boia sem linhas (mesmo texto no card e no painel). */
 export const textoSemSaude = (indisponivel) => (indisponivel ? 'saúde indisponível' : 'sem avaliação');
 
 /**
@@ -188,8 +188,8 @@ export function resumoColeta(jobs, agora) {
 }
 
 /**
- * Resumo de uma bóia para o card e o painel. `mqtt` = {lwt, sensores} da
- * própria bóia; `brokerConectado` = useMqtt().connected; `ultimas` = leituras gravadas só dos seriais dela. Saúde pelo
+ * Resumo de uma boia para o card e o painel. `mqtt` = {lwt, sensores} da
+ * própria boia; `brokerConectado` = useMqtt().connected; `ultimas` = leituras gravadas só dos seriais dela. Saúde pelo
  * serial atual (healthForDevice, com a precedência de bancada do cadastro).
  */
 export function resumoBoia({ buoy, mqtt, ultimas, healthRows, agoraMs, brokerConectado = true }) {

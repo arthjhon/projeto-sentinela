@@ -1,4 +1,4 @@
-// Basemap compartilhado do mapa público e do modal "Detalhes da bóia".
+// Basemap compartilhado do mapa público e do modal "Detalhes da boia".
 // CartoDB Dark Matter exige key desde 2026 (gratuita, sem conta:
 // carto.com/basemaps/apikey — tiles sem key chegam com marca d'água "API KEY
 // REQUIRED"). Com VITE_CARTO_BASEMAPS_KEY definida usa o Carto; sem ela cai no

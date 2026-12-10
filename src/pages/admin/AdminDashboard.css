@@ -1,7 +1,7 @@
 /* .dashboard-content-area vive em AdminLayout.css (comum a todas as páginas
    admin). Os componentes da visão geral usam components/admin/dashboard/dashboard.css. */
 
-/* Nenhuma bóia cadastrada: estado vazio curto (uma linha + ação) */
+/* Nenhuma boia cadastrada: estado vazio curto (uma linha + ação) */
 .dash-empty {
   display: flex;
   flex-wrap: wrap;
@@ -15,7 +15,7 @@
 .dash-empty p { margin: 0; font-size: var(--fs-sm); }
 .dash-empty .btn-table { margin-left: auto; }
 
-/* Conexão do PAINEL com o broker (não é estado de bóia): selo no PageToolbar.
+/* Conexão do PAINEL com o broker (não é estado de boia): selo no PageToolbar.
    O texto de "desconectado" é uma frase: pode quebrar no celular, então o selo
    usa o raio de controle em vez da pílula. */
 .badge.dash-broker {

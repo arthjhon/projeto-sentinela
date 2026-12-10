@@ -1,6 +1,6 @@
 import { DEVICE_RE } from '../services/influxQueries';
 
-// Helpers puros (sem Supabase) para o histórico de uma bóia que trocou de
+// Helpers puros (sem Supabase) para o histórico de uma boia que trocou de
 // número de série. Cada id vira o parâmetro `device` de uma consulta nomeada
 // (/influx/q/*): só passa o que casa com DEVICE_ID_RE, o mesmo formato aceito
 // pelo broker e pelo proxy (fonte única: DEVICE_RE de influxQueries.js).
@@ -16,7 +16,7 @@ export function normalizeDeviceIds(input) {
   return out;
 }
 
-/** Serial atual da bóia se estiver no formato aceito (DEVICE_ID_RE); senão null. Card, painel e MQTT usam este. */
+/** Serial atual da boia se estiver no formato aceito (DEVICE_ID_RE); senão null. Card, painel e MQTT usam este. */
 export function serialValido(buoy) {
   const id = buoy?.deviceId;
   return typeof id === 'string' && DEVICE_ID_RE.test(id) ? id : null;
@@ -42,10 +42,10 @@ export function applyDeviceIdChange(entry, newDeviceId) {
 
 /**
  * Escopo de uma consulta do histórico. Contrato explícito: `null`/`undefined`
- * = sem bóia selecionada (frota inteira, devolve null). Qualquer outro valor
- * (string ou array, inclusive vazio ou só com ids inválidos) = uma bóia foi
+ * = sem boia selecionada (frota inteira, devolve null). Qualquer outro valor
+ * (string ou array, inclusive vazio ou só com ids inválidos) = uma boia foi
  * selecionada, e falha fechado: devolve só os ids válidos, possivelmente [],
- * e [] significa "nada", nunca "todas as bóias".
+ * e [] significa "nada", nunca "todas as boias".
  * @returns {string[]|null}
  */
 export function deviceScope(input) {

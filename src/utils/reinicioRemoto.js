@@ -25,7 +25,7 @@ export function permissaoReinicio({ role, isFallback, serial, conexao, firmware 
   if (role === 'visualizador') return nega('Indisponível no modo demonstração.');
   if (role !== 'admin') return nega('Somente administradores reiniciam a placa.');
   if (isFallback) return nega('Cadastro indisponível: ficha só leitura.');
-  if (!serial) return nega('Bóia sem placa cadastrada.');
+  if (!serial) return nega('Boia sem placa cadastrada.');
   if (conexao !== 'online') return nega('A placa precisa estar online.');
   if (!parseVersao(firmware)) return nega('Versão do firmware desconhecida.');
   if (!firmwareSuportaReinicio(firmware)) {

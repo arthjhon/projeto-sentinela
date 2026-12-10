@@ -2,9 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { manutencaoAberta, ultimasCalibracoes } from '../../../services/maintenance';
 
 /**
- * Dados persistidos de UMA bóia (manutenção aberta e
+ * Dados persistidos de UMA boia (manutenção aberta e
  * última calibração por sensor). Vive dentro do detalhe expandido: ao fechar a
- * linha o estado some, e cada bóia tem o seu (nada vaza entre bóias).
+ * linha o estado some, e cada boia tem o seu (nada vaza entre boias).
  * `error` preenchido = leitura falhou: a UI mostra "indisponível", não "nenhum registro".
  */
 export function useBuoyDetails(codigo) {

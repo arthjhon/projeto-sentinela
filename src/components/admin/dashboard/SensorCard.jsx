@@ -7,7 +7,7 @@ import { rotuloSemLeitura } from './semLeitura';
 const PARAM = Object.fromEntries(WATER_PARAMS.map((p) => [p.key, p]));
 
 /**
- * Um sensor da bóia selecionada: valor atual, faixa de qualidade, saúde do
+ * Um sensor da boia selecionada: valor atual, faixa de qualidade, saúde do
  * detector e mín./máx. das últimas 24 h. `saude` = linha do sensor em
  * healthForDevice (ou null); `extremos` = {min, max} | null (sem leitura) | undefined (carregando) | 'erro'.
  * Sem valor, o card vira uma linha só ("sem leitura desde HH:MM"), com a saúde

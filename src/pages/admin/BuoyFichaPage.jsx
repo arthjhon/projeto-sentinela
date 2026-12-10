@@ -129,13 +129,13 @@ export default function BuoyFichaPage() {
   });
 
   if (resolvido.tipo === 'carregando') {
-    return <div className="dashboard-content-area"><p className="text-muted" role="status">Carregando bóia…</p></div>;
+    return <div className="dashboard-content-area"><p className="text-muted" role="status">Carregando boia…</p></div>;
   }
   if (resolvido.tipo === 'nao-encontrada') {
     return (
       <div className="dashboard-content-area">
         <section className="ficha-bloco glass">
-          <h2>Bóia não encontrada</h2>
+          <h2>Boia não encontrada</h2>
           <p>O código {codigo} não está no cadastro.</p>
           <Link className="btn-table" to="/admin/boias/frota">Voltar à Frota</Link>
         </section>
@@ -147,7 +147,7 @@ export default function BuoyFichaPage() {
       <div className="dashboard-content-area">
         <RegistryErrorBanner error={registry.error} onRetry={registry.reload} />
         <section className="ficha-bloco glass">
-          <p>Cadastro indisponível: não foi possível confirmar a bóia {codigo}.</p>
+          <p>Cadastro indisponível: não foi possível confirmar a boia {codigo}.</p>
           <Link className="btn-table" to="/admin/boias/frota">Voltar à Frota</Link>
         </section>
       </div>

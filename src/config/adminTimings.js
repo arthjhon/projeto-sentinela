@@ -1,5 +1,5 @@
 // Tempos do painel admin num lugar só (antes eram números soltos em cada tela).
-// Limiares de conexão da bóia ficam em utils/buoyConnection.js (SEM_LEITURA_MS).
+// Limiares de conexão da boia ficam em utils/buoyConnection.js (SEM_LEITURA_MS).
 
 /** Relógio das telas ("há X s" recalculado). */
 export const CLOCK_TICK_MS = 5_000;

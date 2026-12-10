@@ -9,26 +9,26 @@ export const FLEET = [
     deviceId: 'snt-0001',
     // ids antigos da placa: leituras gravadas neles continuam no histórico
     deviceIdsAnteriores: ['esp_sururu'],
-    name: 'Bóia Mundaú Centro',
+    name: 'Boia Mundaú Centro',
     location: 'Lagoa Mundaú',
   },
   {
     id: 'SM-02',
     deviceId: null,
-    name: 'Bóia Mundaú Sul',
+    name: 'Boia Mundaú Sul',
     location: 'Lagoa Mundaú',
   },
   {
     id: 'MG-01',
     deviceId: null,
-    name: 'Bóia Manguaba Norte',
+    name: 'Boia Manguaba Norte',
     location: 'Lagoa Manguaba',
   },
 ];
 
 // Retorna tópicos MQTT de todos os devices com hardware cadastrado.
 // suffixes: substrings após o deviceId (ex: ['sensores', 'status']). O default
-// inclui 'availability' (LWT do firmware — status real da bóia) e é o mesmo de
+// inclui 'availability' (LWT do firmware — status real da boia) e é o mesmo de
 // topicsForRegistry (services/buoyRegistry.js): os dois ficam em sincronia.
 export const getMqttTopics = (suffixes = ['sensores', 'status', 'availability']) =>
   FLEET

@@ -1,4 +1,4 @@
-// Raio de "coleta" desenhado ao redor de cada bóia no mapa (anéis do heatmap).
+// Raio de "coleta" desenhado ao redor de cada boia no mapa (anéis do heatmap).
 // O admin ajusta só o anel externo, em metros; os internos mantêm a proporção
 // original dos anéis (1 : 0,55 : 0,22). A leitura dos sensores é pontual —
 // o padrão de 200 m é só a área representativa, não o alcance do sensor.
@@ -37,7 +37,7 @@ export const MIN_OUTER_RING_PX = 28;
  * Raio externo efetivo (m) para desenhar: o real, ou o piso em pixels
  * convertido para metros no zoom atual — o que for maior.
  * @param {number} outerRadiusM  raio configurado, em metros
- * @param {number} metersPerPixel escala do mapa no centro da bóia
+ * @param {number} metersPerPixel escala do mapa no centro da boia
  * @param {number} [minPx]        piso em pixels (raio)
  */
 export function effectiveOuterRadius(outerRadiusM, metersPerPixel, minPx = MIN_OUTER_RING_PX) {

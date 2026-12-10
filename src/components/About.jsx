@@ -32,7 +32,7 @@ const About = () => {
         <div className="about-stats">
           <div className="stat-item">
             <span className="stat-value">1</span>
-            <span className="stat-label">Bóia protótipo</span>
+            <span className="stat-label">Boia protótipo</span>
           </div>
           <div className="stat-item">
             <span className="stat-value">P&amp;D</span>

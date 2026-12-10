@@ -31,7 +31,7 @@ export function SerialRows({ buoy }) {
 }
 
 /**
- * Lista "Dispositivo": o que a bóia informou no último /status desta sessão (com a idade
+ * Lista "Dispositivo": o que a boia informou no último /status desta sessão (com a idade
  * da mensagem). `deployBloco` = {ok, valor}|{ok:false, erro}|undefined (carregando): fallback
  * do firmware quando não houve /status.
  */

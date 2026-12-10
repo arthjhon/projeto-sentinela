@@ -28,7 +28,7 @@ describe('permissaoReinicio', () => {
   it('fallback', () => expect(permissaoReinicio({ ...ok, isFallback: true }).motivo)
     .toBe('Cadastro indisponível: ficha só leitura.'));
   it('sem serial', () => expect(permissaoReinicio({ ...ok, serial: null }).motivo)
-    .toBe('Bóia sem placa cadastrada.'));
+    .toBe('Boia sem placa cadastrada.'));
   it('offline', () => expect(permissaoReinicio({ ...ok, conexao: 'offline' }).motivo)
     .toBe('A placa precisa estar online.'));
   it('firmware desconhecido', () => expect(permissaoReinicio({ ...ok, firmware: null }).motivo)

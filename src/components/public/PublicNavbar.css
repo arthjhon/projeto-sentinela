@@ -130,17 +130,19 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* 1ª animação de cada lista: entrada, uma vez (a linha se desenha e o ponto
-     acompanha a ponta). 2ª: o pulso a cada 5 s, começando aos 2,5 s. As três
+     acompanha a ponta). 2ª: o pulso a cada 5 s, começando aos 2,5 s, só 3
+     vezes (o menu não fica se mexendo o tempo todo; como ele não recarrega
+     entre as páginas, são 3 pulsos por visita, não por página). As três
      partes do pulso usam o mesmo ciclo e o mesmo atraso, então andam juntas. */
   .apoie-traco::before {
     animation:
       apoieDesenha 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieAcende 5s linear 2.5s infinite;
+      apoieAcende 5s linear 2.5s 3;
   }
   .apoie-traco::after {
     animation:
       apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieCometa 5s linear 2.5s infinite;
+      apoieCometa 5s linear 2.5s 3;
   }
 
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
@@ -154,7 +156,7 @@
       background: linear-gradient(105deg, #fff 42%, #c8f6ff 47%, var(--cyan) 50%, #fff7d6 53%, #fff 58%) 120% 0 / 200% 100% repeat-x;
       -webkit-background-clip: text;
       background-clip: text;
-      animation: apoieTextoBrilho 5s linear 2.5s infinite;
+      animation: apoieTextoBrilho 5s linear 2.5s 3;
     }
   }
 
@@ -164,7 +166,7 @@
   .nav-btn-apoie:focus-visible .apoie-traco::after {
     animation:
       apoiePonto 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.6s both,
-      apoieCometa 5s linear 2.5s infinite,
+      apoieCometa 5s linear 2.5s 3,
       apoiePontoHover 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }

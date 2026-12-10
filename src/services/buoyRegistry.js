@@ -13,12 +13,12 @@ export const LAGOA_LABEL = { mundau: 'Lagoa Mundaú', manguaba: 'Lagoa Manguaba'
 // registro não pode ser lido (ver useBuoyRegistry). Coordenadas decimais, as mesmas
 // hoje hardcoded em InteractiveMap.jsx.
 export const SEED_BUOYS = [
-  { codigo: 'SM-01', nome: 'Bóia Mundaú Centro', lagoa: 'mundau',   lat: -9.6559, lng: -35.7701, deviceId: FLEET.find(f => f.id === 'SM-01')?.deviceId ?? null, deviceIdsAnteriores: FLEET.find(f => f.id === 'SM-01')?.deviceIdsAnteriores ?? [] },
-  { codigo: 'SM-02', nome: 'Bóia Mundaú Sul',     lagoa: 'mundau',   lat: -9.6862, lng: -35.7847, deviceId: FLEET.find(f => f.id === 'SM-02')?.deviceId ?? null },
-  { codigo: 'MG-01', nome: 'Bóia Manguaba Norte', lagoa: 'manguaba', lat: -9.5873, lng: -35.8394, deviceId: FLEET.find(f => f.id === 'MG-01')?.deviceId ?? null },
+  { codigo: 'SM-01', nome: 'Boia Mundaú Centro', lagoa: 'mundau',   lat: -9.6559, lng: -35.7701, deviceId: FLEET.find(f => f.id === 'SM-01')?.deviceId ?? null, deviceIdsAnteriores: FLEET.find(f => f.id === 'SM-01')?.deviceIdsAnteriores ?? [] },
+  { codigo: 'SM-02', nome: 'Boia Mundaú Sul',     lagoa: 'mundau',   lat: -9.6862, lng: -35.7847, deviceId: FLEET.find(f => f.id === 'SM-02')?.deviceId ?? null },
+  { codigo: 'MG-01', nome: 'Boia Manguaba Norte', lagoa: 'manguaba', lat: -9.5873, lng: -35.8394, deviceId: FLEET.find(f => f.id === 'MG-01')?.deviceId ?? null },
 ];
 
-/** Lista completa de bóias — do Supabase se já existir, senão a semente. */
+/** Lista completa de boias — do Supabase se já existir, senão a semente. */
 export async function getBuoyRegistry() {
   return getSetting(MAP_BUOYS_KEY, SEED_BUOYS);
 }
@@ -28,7 +28,7 @@ export async function saveBuoyRegistry(buoys) {
   return saveSetting(MAP_BUOYS_KEY, buoys);
 }
 
-/** Tópicos MQTT das bóias com deviceId, no mesmo formato de getMqttTopics (fleet.js). */
+/** Tópicos MQTT das boias com deviceId, no mesmo formato de getMqttTopics (fleet.js). */
 export function topicsForRegistry(buoys, suffixes = ['sensores', 'status', 'availability']) {
   return buoys
     .map(b => serialValido(b))
@@ -37,7 +37,7 @@ export function topicsForRegistry(buoys, suffixes = ['sensores', 'status', 'avai
 }
 
 /**
- * true se `codigo` já pertence a OUTRA bóia. `codigoAtual` é o código da bóia
+ * true se `codigo` já pertence a OUTRA boia. `codigoAtual` é o código da boia
  * em edição (ela pode manter o próprio código); null ao cadastrar uma nova.
  * Comparação exata: o chamador passa o código já normalizado (trim), o mesmo
  * valor que vai gravar.
@@ -50,15 +50,15 @@ export function codigoEmUso(codigos, codigo, codigoAtual = null) {
  * Grava `entry` na lista do registro sem mudar a ordem: substitui no lugar a
  * entrada `codigoOriginal` (edição, inclusive renomeando o código) ou acrescenta
  * ao fim (cadastro: `codigoOriginal` null). A ordem importa — "primeira com
- * deviceId" é a bóia em destaque da página pública e o foco padrão do
+ * deviceId" é a boia em destaque da página pública e o foco padrão do
  * dashboard. Lança erro se o código novo já pertence a outra entrada: salvar
- * sobrescreveria aquela bóia. Atenção: um `codigoOriginal` que não está mais na
+ * sobrescreveria aquela boia. Atenção: um `codigoOriginal` que não está mais na
  * lista (apagada em outra sessão com o modal aberto) também é acrescentado — a
- * bóia volta; para recusar, confira a presença dele na lista antes de chamar.
+ * boia volta; para recusar, confira a presença dele na lista antes de chamar.
  */
 export function upsertRegistryEntry(list, codigoOriginal, entry) {
   if (codigoEmUso(list.map(r => r.codigo), entry.codigo, codigoOriginal)) {
-    throw new Error(`já existe uma bóia com o código ${entry.codigo}`);
+    throw new Error(`já existe uma boia com o código ${entry.codigo}`);
   }
   return list.some(r => r.codigo === codigoOriginal)
     ? list.map(r => (r.codigo === codigoOriginal ? entry : r))

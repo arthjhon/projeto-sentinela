@@ -1,11 +1,11 @@
 // Regras para interpretar <deviceId>/ota/status no formulário de deploy.
 //
 // useMqtt guarda só o último payload de cada tópico, e o effect que lê esse
-// estado roda a cada mensagem MQTT (o status da bóia chega a cada 5 s). Sem
+// estado roda a cada mensagem MQTT (o status da boia chega a cada 5 s). Sem
 // estas regras o mesmo payload era tratado de novo a cada mensagem, e o
 // "success" retido de um OTA anterior — entregue pelo broker ao abrir a
 // página — travava o formulário em "success" e fechava o histórico de um
-// deploy novo antes de a bóia responder.
+// deploy novo antes de a boia responder.
 
 const DEPLOY_ACTIVE = ['sending', 'waiting'];
 

@@ -3,7 +3,7 @@ import { formatIdade, formatUptime, formatRssi } from './format';
 // formatUptime e formatRssi vivem em format.js; reexportados para quem já importa daqui.
 export { formatUptime, formatRssi };
 
-// Formatação do modal "Detalhes da bóia". Valor ausente devolve null: quem
+// Formatação do modal "Detalhes da boia". Valor ausente devolve null: quem
 // renderiza decide o texto ("sem leitura"); nunca se inventa número.
 
 const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
@@ -93,7 +93,7 @@ const bloco = (r) => (r.status === 'fulfilled'
  * Resultados de Promise.allSettled das 2 leituras do modal, na ordem
  * [manutencaoAberta, ultimoDeploy], em blocos independentes
  * {ok:true, valor} | {ok:false, erro}. Uma leitura que falha nunca vira
- * "nenhuma registrada": o bloco fica em erro. O histórico mora na ficha da bóia.
+ * "nenhuma registrada": o bloco fica em erro. O histórico mora na ficha da boia.
  */
 export function blocosDetalhes([aberta, deploy]) {
   return { aberta: bloco(aberta), deploy: bloco(deploy) };

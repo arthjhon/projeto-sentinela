@@ -30,8 +30,8 @@ function BotaoAcao({ permissao, className, onClick, btnRef, descrito, children }
 }
 
 /**
- * Detalhe expandido de uma bóia: coordenadas, sensores com calibração e ações
- * (o histórico e os dados do dispositivo moram na ficha da bóia). Os dados persistidos são desta bóia (useBuoyDetails) e
+ * Detalhe expandido de uma boia: coordenadas, sensores com calibração e ações
+ * (o histórico e os dados do dispositivo moram na ficha da boia). Os dados persistidos são desta boia (useBuoyDetails) e
  * somem ao fechar a linha.
  */
 export default function BuoyDetails({ linha, notas, onNotas, onEditar, onRemover, onMudou }) {

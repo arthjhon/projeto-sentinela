@@ -80,19 +80,19 @@ export function mergeExportRows(lists) {
 
 /**
  * Busca o histórico bruto do período e devolve o CSV pronto.
- * Uma consulta `export` por serial válido da bóia (atual + anteriores), em
+ * Uma consulta `export` por serial válido da boia (atual + anteriores), em
  * sequência (o nginx atende 1 export por vez); linhas unidas em ordem
  * cronológica. `truncated` = o servidor atingiu EXPORT_LIMIT em ALGUM serial:
  * há leituras mais ANTIGAS dele fora do arquivo (o servidor entrega as mais recentes).
- * Não há export da frota: `null` (sem bóia) é erro; bóia sem serial válido = 0 linhas, sem consulta.
+ * Não há export da frota: `null` (sem boia) é erro; boia sem serial válido = 0 linhas, sem consulta.
  * @param {string} period    chave de PERIODS (mesma janela do gráfico)
  * @param {string|string[]|null} deviceIds  deviceId atual (+ anteriores, ver deviceIdsOf)
- * @param {string} boiaId    id da bóia para a coluna boia_id (ex: SM-01)
+ * @param {string} boiaId    id da boia para a coluna boia_id (ex: SM-01)
  * @returns {Promise<{csv: string, rows: number, truncated: boolean}>}
  */
 export async function fetchHistoryCsv(period, deviceIds, boiaId) {
   if (!PERIODS[period]) throw new Error(`Período desconhecido: ${period}`);
-  if (deviceIds == null) throw new Error('Selecione uma bóia para exportar.');
+  if (deviceIds == null) throw new Error('Selecione uma boia para exportar.');
 
   // A coluna boia_id vem da FLEET, não da tag boia_id do Influx: a tag só
   // passou a ser gravada em 17/07, então o histórico anterior viria em branco.

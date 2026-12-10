@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { getSetting, saveSetting, MOCK_MODE_KEY } from '../services/settings';
 
 // ── Geradores de dados simulados ──────────────────────────────
-// Usados enquanto a bóia física ainda não está em operação.
+// Usados enquanto a boia física ainda não está em operação.
 // Random-walk em torno de valores saudáveis para parecer realista.
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));

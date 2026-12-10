@@ -34,7 +34,7 @@ export function mapHistorySeries(series) {
 }
 
 /**
- * Junta o histórico de vários seriais da mesma bóia (uma lista de
+ * Junta o histórico de vários seriais da mesma boia (uma lista de
  * mapHistorySeries por id) numa série só, em ordem cronológica. Se dois ids
  * caem na mesma janela (a troca de placa no meio de uma janela do GROUP BY),
  * o ponto vira a média simples das médias dos ids — não ponderada pelo número
@@ -58,7 +58,7 @@ export function mergeHistorySeries(lists) {
 
 /**
  * Busca o gráfico de um campo/período. `deviceIds` segue o contrato de
- * fetchNamedPerDevice: null = frota (uma consulta, sem device); bóia = uma
+ * fetchNamedPerDevice: null = frota (uma consulta, sem device); boia = uma
  * consulta por serial válido, unidas por mergeHistorySeries; sem serial
  * válido = [] sem consulta.
  */
@@ -82,11 +82,11 @@ export function mapUltimasSeries(series) {
  * Filtra por `topic`, e não pela tag `boia_id`, de propósito: boia_id só passou
  * a ser gravada quando foi adicionada ao telegraf.conf, então o histórico
  * anterior não a tem e sumiria do gráfico. `topic` existe em todo o histórico
- * (o mqtt_consumer sempre a grava) e é 1:1 com a bóia.
+ * (o mqtt_consumer sempre a grava) e é 1:1 com a boia.
  *
  * @param {string} field     temperatura | ph | turbidez
  * @param {string} period    chave de PERIODS
- * @param {string|string[]|null} deviceIds  deviceId atual (+ anteriores, ver deviceIdsOf); null = sem bóia selecionada (frota)
+ * @param {string|string[]|null} deviceIds  deviceId atual (+ anteriores, ver deviceIdsOf); null = sem boia selecionada (frota)
  */
 export function useInfluxHistory(field, period, deviceIds) {
   // chave estável: o array novo a cada render não pode refazer a busca
@@ -133,7 +133,7 @@ export function mergeUltimas(lists, limit = ULTIMAS_LIMIT) {
 }
 
 /**
- * Últimas 50 leituras brutas (sem agregação) de uma bóia, mais recentes primeiro,
+ * Últimas 50 leituras brutas (sem agregação) de uma boia, mais recentes primeiro,
  * somando o serial atual e os anteriores (uma consulta `ultimas` por id).
  * Mesmo filtro por `topic` do useInfluxHistory (feito no servidor). Não há
  * `ultimas` da frota: `null`, [] ou só ids inválidos = [] sem consulta.

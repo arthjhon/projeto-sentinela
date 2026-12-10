@@ -28,7 +28,7 @@ import DeployHistory from '../../components/admin/firmware/DeployHistory';
 import { ehPerfilGestao } from '../../config/adminNav';
 import './OtaPage.css';
 
-// 'availability' é o LWT do firmware (retido): status real de cada bóia. O
+// 'availability' é o LWT do firmware (retido): status real de cada boia. O
 // mesmo conjunto vale na montagem (FLEET) e na sincronia com o registro.
 const TOPIC_SUFFIXES = ['status', 'ota/status', 'availability'];
 const ALL_TOPICS = getMqttTopics(TOPIC_SUFFIXES);
@@ -88,10 +88,10 @@ const OtaPageConteudo = () => {
 
   const logBodyRef = useRef(null);
 
-  // ── Bóias (cadastro) ──
+  // ── Boias (cadastro) ──
   // Identidade (código, nome, deviceId válido) vem do cadastro; FLEET só completa
   // metadados pelo código. Enquanto o cadastro carrega a lista fica vazia: a
-  // semente não é a frota (frotaDoOta). Carregado e vazio = nenhuma bóia.
+  // semente não é a frota (frotaDoOta). Carregado e vazio = nenhuma boia.
   const frotaCarregando = registryLoading && !registryBuoys.length;
   const buoys = useMemo(
     () => frotaDoOta({ registro: registryBuoys, carregando: registryLoading, fleet: FLEET }),
@@ -100,7 +100,7 @@ const OtaPageConteudo = () => {
   // Últimas leituras gravadas: a mesma entrada de conexão da Visão geral.
   const { ultimas } = useUltimasLeituras(registryBuoys);
 
-  // Destinos de OTA: só bóias com dispositivo (deviceId null = bóia planejada).
+  // Destinos de OTA: só boias com dispositivo (deviceId null = boia planejada).
   const otaTargets = useMemo(() => buoys.filter(b => b.deviceId), [buoys]);
 
   // O padrão 'SM-01' (ou a escolha anterior) pode não estar entre os destinos:
@@ -162,7 +162,7 @@ const OtaPageConteudo = () => {
     if (!canDeploy) return;
     const target = targetBuoy;
     if (!target?.deviceId) {
-      appendLog('ERRO: bóia selecionada não possui dispositivo MQTT associado.');
+      appendLog('ERRO: boia selecionada não possui dispositivo MQTT associado.');
       return;
     }
     deploy({
@@ -176,7 +176,7 @@ const OtaPageConteudo = () => {
     clearForm();
   };
 
-  // ─── Dados ao vivo de cada bóia ──────────────────────────────────────────
+  // ─── Dados ao vivo de cada boia ──────────────────────────────────────────
   // Conexão: função única (conexaoDoRegistro = a da Visão geral: MQTT + última
   // leitura gravada). Firmware/RSSI/uptime vêm do /status, com a idade dele.
   const fleetStatus = buoys.map(buoy => {
@@ -207,7 +207,7 @@ const OtaPageConteudo = () => {
   const deployBlockedReason = readOnly
     ? MOTIVO_DEMO
     : !isAdmin ? 'Apenas administradores podem implantar firmware.'
-    : isFallback ? 'Cadastro de bóias indisponível: deploy bloqueado.'
+    : isFallback ? 'Cadastro de boias indisponível: deploy bloqueado.'
     : undefined;
 
   return (
@@ -227,8 +227,8 @@ const OtaPageConteudo = () => {
           </span>
         </h2>
 
-        {frotaCarregando && <p className="text-muted">Carregando cadastro de bóias…</p>}
-        {!frotaCarregando && fleetStatus.length === 0 && <p className="text-muted">Nenhuma bóia cadastrada.</p>}
+        {frotaCarregando && <p className="text-muted">Carregando cadastro de boias…</p>}
+        {!frotaCarregando && fleetStatus.length === 0 && <p className="text-muted">Nenhuma boia cadastrada.</p>}
         <div className="ota-fleet-grid">
           {fleetStatus.map(buoy => (
             <div key={buoy.id} className={`ota-device-card glass ${buoy.online ? 'card-online' : 'card-offline'}`}>
@@ -246,14 +246,14 @@ const OtaPageConteudo = () => {
                     {buoy.saude.uptime && <span><RotateCw size={13} /> {buoy.saude.uptime}</span>}
                     <span className="device-age text-muted">
                       {buoy.saude.idade ? `status recebido ${buoy.saude.idade}`
-                        : buoy.saude.retida ? 'status retido (sem hora da bóia)'
+                        : buoy.saude.retida ? 'status retido (sem hora da boia)'
                           : 'sem /status nesta sessão'}
                     </span>
                   </>
                 )}
               </div>
 
-              {/* Barra de progresso de OTA ativa nesta bóia */}
+              {/* Barra de progresso de OTA ativa nesta boia */}
               {buoy.otaPhase && buoy.otaPhase !== 'idle' && (
                 <div className="device-ota-progress">
                   <span className="ota-phase-label">{buoy.otaPhase}...</span>
@@ -281,9 +281,9 @@ const OtaPageConteudo = () => {
           {/* Coluna esquerda: formulário */}
           <div className="ota-form glass">
 
-            {/* Bóia alvo */}
+            {/* Boia alvo */}
             <div className="ota-field">
-              <label>Bóia Alvo</label>
+              <label>Boia Alvo</label>
               <select
                 value={targetBuoy?.id ?? ''}
                 onChange={e => setTargetBuoyId(e.target.value)}
@@ -297,7 +297,7 @@ const OtaPageConteudo = () => {
               </select>
               {targetBuoy?.deviceId && targetConexao && targetConexao !== 'online' && (
                 <span className="ota-field-warning">
-                  <AlertTriangle size={13} /> Bóia: {ROTULO_CONEXAO[targetConexao]} — o comando será enviado mas o device precisa estar conectado ao broker.
+                  <AlertTriangle size={13} /> Boia: {ROTULO_CONEXAO[targetConexao]} — o comando será enviado mas o device precisa estar conectado ao broker.
                 </span>
               )}
             </div>
@@ -402,7 +402,7 @@ const OtaPageConteudo = () => {
                 </>
               )}
               {phase === 'timeout' && (
-                <span className="ota-field-hint">Sem resposta da bóia em 120 s.</span>
+                <span className="ota-field-hint">Sem resposta da boia em 120 s.</span>
               )}
             </div>
             <AcaoAviso id="aviso-deploy">{deployBlockedReason && `Implantar Firmware desabilitado: ${deployBlockedReason}`}</AcaoAviso>
@@ -475,7 +475,7 @@ const OtaPageConteudo = () => {
 const OtaPage = () => {
   const { currentUser } = useAuth();
   if (!ehPerfilGestao(currentUser?.role)) {
-    return <AcessoNegado>Você não possui privilégios de Administrador para consultar o firmware das bóias.</AcessoNegado>;
+    return <AcessoNegado>Você não possui privilégios de Administrador para consultar o firmware das boias.</AcessoNegado>;
   }
   return <OtaPageConteudo />;
 };

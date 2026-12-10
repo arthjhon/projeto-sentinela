@@ -1,4 +1,4 @@
-// Camada de dados da página /admin/contexto: turbidez de uma bóia empilhada
+// Camada de dados da página /admin/contexto: turbidez de uma boia empilhada
 // sobre chuva/vazão/nível das estações da ANA, no mesmo eixo de tempo.
 import { DURACOES, INICIO_RE, T0_UTC } from './influxQueries';
 import { fetchNamed, fetchNamedPerDevice, rowsOf } from './influxql';
@@ -38,7 +38,7 @@ export function janelaAtualizada(janela, agora, minMs) {
   return agora.getTime() - janela.agora.getTime() >= minMs ? { ...janela, agora } : janela;
 }
 
-/** A busca só começa com o cadastro de bóias carregado (senão sairia com deviceIds vazio) e janela completa. */
+/** A busca só começa com o cadastro de boias carregado (senão sairia com deviceIds vazio) e janela completa. */
 export function podeBuscar({ registroCarregado, estacao, inicio, duracao }) {
   return Boolean(registroCarregado && estacao && inicio && duracao);
 }
@@ -165,7 +165,7 @@ export async function fetchAna(estacao, inicio, duracao, { signal } = {}) {
 }
 
 /**
- * Turbidez média da bóia na janela, unindo os seriais. `deviceIds` é sempre
+ * Turbidez média da boia na janela, unindo os seriais. `deviceIds` é sempre
  * array: [] ou só ids inválidos = [] sem consulta (nunca a frota).
  */
 export async function fetchTurbidezJanela(deviceIds, inicio, duracao, { signal } = {}) {
@@ -191,7 +191,7 @@ export async function carregarContexto({ deviceIds, estacao, inicio, duracao }, 
     ['ana', () => fetchAna(estacao, inicio, duracao, { signal })],
   ];
   // as duas séries entram em loading já, com dados limpos: nada da janela,
-  // estação ou bóia anterior pode ficar ao lado de um erro ou do novo eixo X
+  // estação ou boia anterior pode ficar ao lado de um erro ou do novo eixo X
   // Com `manterDados` (renovação periódica da mesma janela) os dados anteriores seguem
   // visíveis enquanto recarrega: só a primeira carga mostra "Carregando…".
   emit('turbidez', manterDados ? { loading: true, error: null } : { data: [], loading: true, error: null });

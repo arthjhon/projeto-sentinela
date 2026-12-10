@@ -24,7 +24,7 @@ export const estadoMeta = (estado) =>
   ESTADO_META[estado] ?? { label: String(estado ?? '—'), tone: 'neutral' };
 const metaOf = estadoMeta;
 
-/** Tom de um estado; bóia de bancada é sempre neutra (precedência do registro). */
+/** Tom de um estado; boia de bancada é sempre neutra (precedência do registro). */
 export const eventTone = (estado, modo) =>
   (modo === 'bancada' ? 'neutral' : estadoMeta(estado).tone);
 
@@ -34,7 +34,7 @@ const rank = (estado) => TONE_RANK[metaOf(estado).tone];
 
 /**
  * Sensores de um device e o pior estado (bad > warn > info > neutral > ok).
- * `modo` do REGISTRO tem precedência: bóia de bancada nunca escala, mesmo que
+ * `modo` do REGISTRO tem precedência: boia de bancada nunca escala, mesmo que
  * sobre uma linha antiga de sensor_health dizendo outra coisa.
  */
 export function healthForDevice(rows, deviceId, modo) {

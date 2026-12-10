@@ -151,7 +151,7 @@ describe('registrarCalibracao', () => {
   });
 });
 
-describe('leituras por bóia com limite', () => {
+describe('leituras por boia com limite', () => {
   it('listarManutencoes aplica .limit', async () => {
     chain.lista.listResult = [{ id: 1 }];
     expect(await listarManutencoes('SM-01', 100)).toEqual([{ id: 1 }]);

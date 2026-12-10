@@ -7,11 +7,11 @@ const INICIAL = {
 };
 
 /**
- * Turbidez da bóia + chuva/vazão/nível da estação ANA para a janela
+ * Turbidez da boia + chuva/vazão/nível da estação ANA para a janela
  * (inicio = YYYY-MM-DD de Maceió, duracao = 7d|30d|90d|180d). Qualquer mudança
  * de entrada aborta a busca anterior e recomeça. `atualizadoEm` (ms) muda a
  * cada escolha de janela e a cada refresh automático: busca de novo, até o novo "agora".
- * `registroCarregado` false adia a busca até o cadastro de bóias chegar.
+ * `registroCarregado` false adia a busca até o cadastro de boias chegar.
  * @returns {{turbidez: {data, loading, error}, ana: {data, loading, error}}}
  */
 export function useContextoAmbiental({ deviceIds, estacao, inicio, duracao, atualizadoEm, registroCarregado = true }) {

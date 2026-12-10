@@ -5,7 +5,7 @@ import { abasDaSecao } from '../../config/adminNav';
 import './AdminSection.css';
 
 /**
- * Seção do painel com abas que são rotas (Bóias, Configurações): faixa de abas
+ * Seção do painel com abas que são rotas (Boias, Configurações): faixa de abas
  * sob o cabeçalho + a aba atual. Com menos de 2 abas visíveis para o perfil, a
  * faixa não aparece.
  */

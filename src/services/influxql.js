@@ -51,18 +51,18 @@ export async function fetchNamed(name, params = {}, { signal } = {}) {
 }
 
 /**
- * Uma consulta nomeada no escopo de uma bóia que pode ter trocado de serial.
+ * Uma consulta nomeada no escopo de uma boia que pode ter trocado de serial.
  * As consultas do nginx são de um device só (sem lista, sem `q` livre), então
  * a união é feita aqui: uma chamada por id, e quem chama junta os resultados.
  *
  * Contrato de `deviceIds` (ver deviceScope em utils/deviceIds.js):
  * - `null`/`undefined` = frota: UMA chamada, sem `device`;
- * - string/array = só aquela bóia: uma chamada por id válido; sem id válido,
+ * - string/array = só aquela boia: uma chamada por id válido; sem id válido,
  *   nenhuma chamada e resultado vazio (falha fechado, nunca a frota).
  *
  * Em sequência, não em paralelo: o nginx limita conexões simultâneas por IP
  * (3, somando todos os endpoints) e o export a 1 no servidor inteiro; em
- * paralelo, uma bóia com vários seriais tomaria 429. Qualquer falha rejeita o
+ * paralelo, uma boia com vários seriais tomaria 429. Qualquer falha rejeita o
  * todo: histórico parcial (só um dos seriais) pareceria completo.
  *
  * @param {string} name      um de QUERY_NAMES

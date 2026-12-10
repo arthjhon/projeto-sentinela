@@ -2,7 +2,7 @@ import React from 'react';
 import { WifiOff } from 'lucide-react';
 
 /**
- * Aviso comum de "cadastro de bóias indisponível". Use com o resultado de
+ * Aviso comum de "cadastro de boias indisponível". Use com o resultado de
  * useBuoyRegistry: com `isFallback`, a lista exibida NÃO é o cadastro real
  * (última lista lida ou semente), e nenhuma tela deve apresentá-la como real.
  * Estilo em styles/admin-shared.css (carregado pelo AdminLayout).
@@ -18,7 +18,7 @@ export default function RegistryErrorBanner({ error, onRetry, children }) {
     <div className="badge badge-offline registry-error-banner" role="alert">
       <WifiOff size={14} aria-hidden="true" />
       <span>
-        Cadastro de bóias indisponível ({error}): a lista abaixo é provisória e pode não refletir o cadastro real.
+        Cadastro de boias indisponível ({error}): a lista abaixo é provisória e pode não refletir o cadastro real.
         {children ? ` ${children}` : ''}
       </span>
       {onRetry && <button type="button" className="btn-table btn-sm" onClick={onRetry}>Tentar de novo</button>}

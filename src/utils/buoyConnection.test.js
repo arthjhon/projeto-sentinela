@@ -94,7 +94,7 @@ describe('estadoConexao — bancada', () => {
   });
 });
 
-describe('estadoConexao — mesma bóia, mesmo estado (matriz completa)', () => {
+describe('estadoConexao — mesma boia, mesmo estado (matriz completa)', () => {
   it('is a pure function of its inputs and always returns a known state', () => {
     for (const modo of [undefined, 'campo', 'bancada']) {
       for (const lwt of [undefined, 'online', 'offline']) {

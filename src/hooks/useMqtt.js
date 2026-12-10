@@ -90,7 +90,7 @@ export function useMqtt(topics = []) {
 
   /**
    * Subscreve em tópicos adicionais após a montagem do hook.
-   * Útil quando novas bóias são cadastradas dinamicamente (ex.: registro
+   * Útil quando novas boias são cadastradas dinamicamente (ex.: registro
    * Supabase, cujo fetch normalmente resolve antes do 'connect' MQTT numa
    * montagem nova). Idempotente — chamadas repetidas com a mesma lista
    * (ex.: a cada atualização do registro) não geram subscribe duplicado.

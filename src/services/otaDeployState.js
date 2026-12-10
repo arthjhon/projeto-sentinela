@@ -2,7 +2,7 @@
 // estados, token de requisição, validação do nome do arquivo e o status
 // efetivo de uma linha de firmware_deploys.
 
-/** Sem resposta da bóia depois do comando enviado: libera o formulário. */
+/** Sem resposta da boia depois do comando enviado: libera o formulário. */
 export const WAIT_TIMEOUT_MS = 120_000;
 /** Deploy `pendente` mais velho que isto é exibido como "sem resposta". */
 export const PENDENTE_STALE_MS = 15 * 60_000;
@@ -40,7 +40,7 @@ export function otaReducer(state, action) {
     case 'deploy_created':
       return { ...state, phase: 'sending', deployId: action.deployId };
     case 'command_sent':
-      // Só sai de 'sending': uma recusa rápida da bóia (same_version, busy...)
+      // Só sai de 'sending': uma recusa rápida da boia (same_version, busy...)
       // pode chegar pelo WSS antes da resposta HTTP e já ter fechado a fase.
       return state.phase === 'sending' ? { ...state, phase: 'waiting' } : state;
     case 'device_status': {
@@ -51,7 +51,7 @@ export function otaReducer(state, action) {
     case 'timeout':
       if (state.phase !== 'waiting') return state;
       return addLog({ ...state, phase: 'timeout' }, action,
-        'Sem resposta da bóia em 120 s. O deploy segue pendente; confira o card da frota ou tente de novo.');
+        'Sem resposta da boia em 120 s. O deploy segue pendente; confira o card da frota ou tente de novo.');
     case 'fail':
       return addLog({ ...state, phase: 'error' }, action, `ERRO: ${action.message}`);
     case 'log':

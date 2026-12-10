@@ -75,7 +75,7 @@ function App() {
             <Route element={lazyElement(AdminLayout)}>
               <Route index element={<Navigate to="dashboard" replace />} />
               <Route path="dashboard" element={lazyElement(AdminDashboard)} />
-              <Route path="boias" element={lazyElement(AdminSection, { secao: 'boias', rotulo: 'Seções de Bóias' })}>
+              <Route path="boias" element={lazyElement(AdminSection, { secao: 'boias', rotulo: 'Seções de Boias' })}>
                 <Route index element={<Navigate to="frota" replace />} />
                 <Route path="frota" element={lazyElement(SensorsPage)} />
                 <Route element={lazyElement(RequireGestao)}>

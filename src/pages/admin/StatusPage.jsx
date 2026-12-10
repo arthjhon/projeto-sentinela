@@ -152,7 +152,7 @@ const StatusPage = () => {
       </div>
 
       <section className="status-section glass">
-        <h2>Bóias</h2>
+        <h2>Boias</h2>
         <div className="status-table-wrap">
           <table className="sensors-table status-buoys">
             <thead>
@@ -162,7 +162,7 @@ const StatusPage = () => {
             </thead>
             <tbody>
               {buoyRows.length === 0 && (
-                <tr><td colSpan={COLUNAS_STATUS_BOIAS.length} className="text-muted">Nenhuma bóia cadastrada.</td></tr>
+                <tr><td colSpan={COLUNAS_STATUS_BOIAS.length} className="text-muted">Nenhuma boia cadastrada.</td></tr>
               )}
               {buoyRows.map((b) => {
                 const writeIso = b.d ? writes[b.d] : null;

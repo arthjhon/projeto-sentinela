@@ -6,7 +6,7 @@ import { statusEfetivo, rotuloStatusDeploy } from '../services/otaDeployState';
 import { AUDIT } from '../services/auditLog';
 import { ehPerfilAuditoria } from '../config/adminNav';
 
-// Lógica pura da ficha da bóia (/admin/boias/:codigo): linha do tempo unificada,
+// Lógica pura da ficha da boia (/admin/boias/:codigo): linha do tempo unificada,
 // linhas de sensores e resolução da rota. Sem React, sem I/O; `agoraMs` vem de quem chama.
 
 export const LIMITE_POR_FONTE = 100;
@@ -224,7 +224,7 @@ export function linhasSensores({ saudeAtual, calibracoes, serial, modo, firmware
 
 // ---------- rota ----------
 
-/** Estado da ficha: "não encontrada" só depois do cadastro carregar; fallback sem a bóia = indisponível. */
+/** Estado da ficha: "não encontrada" só depois do cadastro carregar; fallback sem a boia = indisponível. */
 export function resolverFicha({ codigo, buoys, loading, isFallback }) {
   const buoy = (buoys ?? []).find((b) => b.codigo === codigo);
   if (buoy) return { tipo: 'encontrada', buoy };
