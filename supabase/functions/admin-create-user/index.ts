@@ -84,7 +84,8 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Apenas administradores podem criar novos usuários.' }, 403);
   }
 
-  const email = username.includes('@') ? username : `${username}@sentinela.app`;
+  // Mesmo domínio do login (src/utils/loginEmail.js). O endereço não recebe e-mail.
+  const email = username.includes('@') ? username : `${username}@sentinela.eco.br`;
 
   const { data: created, error: createError } = await admin.auth.admin.createUser({
     email,

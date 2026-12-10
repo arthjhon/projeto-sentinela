@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
+import { loginEmailCandidates } from '../utils/loginEmail';
 
 const AuthContext = createContext(null);
 
@@ -101,32 +102,20 @@ export const AuthProvider = ({ children }) => {
   }, [fetchUserProfile]);
 
   const login = async (username, password) => {
-    const normalizedInput = username.toLowerCase().trim();
-    const isEmail = normalizedInput.includes('@');
-    const primaryEmail = isEmail ? normalizedInput : `${normalizedInput}@sentinela.app`;
-
+    // Domínio atual primeiro, depois os legados (ver utils/loginEmail.js). Só
+    // passa ao próximo candidato em erro de credencial (400), não de rede.
     let authData = null;
     let signInError = null;
 
-    const primary = await supabase.auth.signInWithPassword({ email: primaryEmail, password });
-
-    if (primary.error) {
-      // Fallback para contas legadas: só tenta @sentinela.local se o input foi
-      // um username (sem @) E o erro foi de credencial (status 400), não de rede
-      const isCredentialError = primary.error.status === 400;
-      if (!isEmail && isCredentialError) {
-        const legacyEmail = `${normalizedInput}@sentinela.local`;
-        const fallback = await supabase.auth.signInWithPassword({ email: legacyEmail, password });
-        if (!fallback.error) {
-          authData = fallback.data;
-        } else {
-          signInError = primary.error;
-        }
-      } else {
-        signInError = primary.error;
+    for (const email of loginEmailCandidates(username)) {
+      const attempt = await supabase.auth.signInWithPassword({ email, password });
+      if (!attempt.error) {
+        authData = attempt.data;
+        signInError = null;
+        break;
       }
-    } else {
-      authData = primary.data;
+      signInError ??= attempt.error;
+      if (attempt.error.status !== 400) break;
     }
 
     if (signInError || !authData) {

@@ -50,8 +50,8 @@ describe('manutencaoAberta', () => {
 
 describe('nomeDoOperador', () => {
   it('usa o nome de exibição, nunca o username nem o e-mail (a demo lê estas tabelas)', () => {
-    expect(nomeDoOperador({ name: 'Ana Lima', username: 'ana' }, { email: 'ana@sentinela.app' })).toBe('Ana Lima');
-    expect(nomeDoOperador(null, { email: 'ana@sentinela.app' })).toBe('desconhecido');
+    expect(nomeDoOperador({ name: 'Ana Lima', username: 'ana' }, { email: 'ana@sentinela.eco.br' })).toBe('Ana Lima');
+    expect(nomeDoOperador(null, { email: 'ana@sentinela.eco.br' })).toBe('desconhecido');
     expect(nomeDoOperador(undefined, undefined)).toBe('desconhecido');
   });
 });

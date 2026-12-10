@@ -8,7 +8,7 @@ import { logAcao, AUDIT } from './auditLog';
 
 /**
  * Nome gravado junto do registro: nome de exibição, nunca username nem e-mail
- * (o e-mail é <username>@sentinela.app e a conta demo lê estas tabelas). O
+ * (o e-mail é <username>@sentinela.eco.br e a conta demo lê estas tabelas). O
  * servidor sobrescreve o valor por trigger a partir de profiles.name; este é
  * só o valor de partida, exigido pelo NOT NULL.
  */
