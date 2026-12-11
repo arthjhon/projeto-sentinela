@@ -201,10 +201,10 @@ const MonitoringPage = () => {
             return (
               <div key={param.key} className="metric-card glass" style={{ '--c': param.color }}>
                 <div className="metric-card-top">
-                  <Icon size={18} style={{ color: param.color }} />
+                  <Icon size={24} style={{ color: param.color }} aria-hidden="true" />
                   <span className="metric-label">{param.label}</span>
                 </div>
-                <div className="metric-value" style={{ color: param.color }}>
+                <div className="metric-value">
                   {val != null ? val.toFixed(param.decimals) : '--'}
                   {param.unit && <span className="metric-unit">{param.unit}</span>}
                 </div>

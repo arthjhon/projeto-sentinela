@@ -21,12 +21,10 @@ export default function MinMaxAvgBars({ history }) {
     <div className="mon-widget">
       <div className="mon-widget-title" style={{ justifyContent: 'space-between' }}>
         <span>Mín / Média / Máx</span>
-        <span style={{ display: 'flex', gap: 6 }}>
+        <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {WATER_PARAMS.map(x => (
-            <button key={x.key} onClick={() => setKey(x.key)}
-              style={{ fontSize: 11, padding: '3px 9px', borderRadius: 6, cursor: 'pointer',
-                border: `1px solid ${key === x.key ? x.color : 'rgba(255,255,255,.15)'}`,
-                background: key === x.key ? x.color + '22' : 'transparent', color: key === x.key ? x.color : '#8aa0b6' }}>
+            <button key={x.key} type="button" onClick={() => setKey(x.key)} aria-pressed={key === x.key}
+              className={`mon-pill${key === x.key ? ' is-on' : ''}`} style={{ '--c': x.color }}>
               {x.label}
             </button>
           ))}
@@ -35,12 +33,13 @@ export default function MinMaxAvgBars({ history }) {
       {!stats ? <div className="mon-empty">Sem leituras ainda…</div> : (
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-            <XAxis dataKey="label" tick={{ fill: '#8aa0b6', fontSize: 12 }} tickLine={false} />
-            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} tickLine={false} axisLine={false} domain={yDomain} allowDecimals />
+            <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
+            <XAxis dataKey="label" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} />
+            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={yDomain} allowDecimals
+              tickFormatter={v => +v.toFixed(p.decimals + 1)} />
             <Tooltip cursor={{ fill: 'rgba(255,255,255,0.03)' }}
               labelStyle={{ color: '#8aa0b6' }}
-              contentStyle={{ background: '#0D141F', color: '#e6f0fa', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, fontSize: 12 }}
+              contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 12 }}
               formatter={v => [`${v} ${p.unit}`, p.label]} />
             <Bar dataKey="value" radius={[6, 6, 0, 0]}>
               {data.map((_, i) => <Cell key={i} fill={p.color} fillOpacity={i === 1 ? 1 : 0.5} />)}

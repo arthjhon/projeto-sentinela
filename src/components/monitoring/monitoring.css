@@ -1,7 +1,41 @@
 .mon-widget { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-  border-radius: 14px; padding: 16px; }
-.mon-widget-title { font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
-  color: #8aa0b6; margin-bottom: 12px; display:flex; align-items:center; gap:8px; }
+  border-radius: 14px; padding: 20px 24px; }
+/* Título dos cards: texto normal (sem caixa-alta), branco. */
+.mon-widget-title { font-size: 1.05rem; font-weight: 600; color: rgba(255,255,255,0.9);
+  margin-bottom: 14px; display:flex; align-items:center; gap:10px; }
+.mon-widget-title-icon { flex: none; color: var(--yellow); }
+
+/* Pílulas de escolha do parâmetro: contorno azul; a escolhida ganha a cor
+   do parâmetro (--c) no contorno, no texto e num fundo leve. */
+.mon-pill { font-size: 0.85rem; padding: 5px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(120,160,255,0.3); background: rgba(15,26,74,0.6); color: rgba(255,255,255,0.75);
+  transition: border-color .2s, color .2s, background .2s; }
+.mon-pill:hover { border-color: rgba(120,160,255,0.55); color: #fff; }
+.mon-pill.is-on { border-color: var(--c); color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.mon-pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+/* Nos dois cards lado a lado (mín/méd/máx e distribuição), pílulas menores. */
+.mon-two-col .mon-pill { padding: 4px 10px; font-size: 0.78rem; }
+.mon-two-col .mon-widget-title { flex-wrap: wrap; }
+.mon-two-col .mon-widget-title > span:first-child { white-space: nowrap; }
+
+/* Legenda do gráfico ao vivo: bolinha na cor da linha + nome em branco.
+   Clicar esconde/mostra a linha. */
+.mon-legend { display: flex; gap: 22px; flex-wrap: wrap; }
+.mon-legend-btn { display: inline-flex; align-items: center; gap: 9px; padding: 4px 0; border: 0;
+  background: none; cursor: pointer; font-size: 0.95rem; font-weight: 600; color: #fff; }
+.mon-legend-btn .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.mon-legend-btn.is-off { color: rgba(255,255,255,0.4); text-decoration: line-through; }
+.mon-legend-btn.is-off .dot { background: rgba(255,255,255,0.2); }
+.mon-legend-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 6px; }
+
+/* "Ao vivo": pílula com ícone de pulso e bolinha verde (amarela pausado). */
+.mon-live-btn { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  cursor: pointer; font-size: 0.85rem; font-weight: 600; color: #fff;
+  border: 1px solid rgba(120,160,255,0.35); background: rgba(15,26,74,0.6); }
+.mon-live-btn:hover { border-color: rgba(120,160,255,0.6); }
+.mon-live-btn .dot { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.7); }
+.mon-live-btn.is-paused .dot { background: var(--yellow); box-shadow: 0 0 8px rgba(245,198,16,0.6); }
+.mon-live-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .mon-grid { display: grid; gap: 14px; }
 .mon-empty { color:#64748b; font-size:13px; text-align:center; padding:24px 0; }
 
