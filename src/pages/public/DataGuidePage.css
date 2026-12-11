@@ -159,13 +159,18 @@
 
 .guide-planned-badge {
   margin-left: auto;
-  padding: 0.15rem 0.6rem;
-  border-radius: 99px;
-  border: 1px dashed rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  /* Mesmo selo do /monitoramento: amarelo, sem tracejado. */
+  border: 1px solid rgba(245, 198, 16, 0.4);
+  border-radius: 28px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 10px;
   font-weight: 700;
-  color: #fff;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--yellow);
+  background: rgba(245, 198, 16, 0.12);
 }
 
 .guide-param-oque {
