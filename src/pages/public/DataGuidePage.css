@@ -73,6 +73,20 @@
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Borda fina em degradê, como a do card "Saúde do dispositivo" no
+   /monitoramento: ciano no canto de cima à esquerda, quase sumindo no meio,
+   amarelo no canto de baixo à direita (fundo no padding-box, degradê no
+   border-box). Seletor mais forte que o do vidro (.glass) do site público. */
+.public-shell .guide-steps .guide-step.glass {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #161a4a 0%, #12123c 100%) padding-box,
+    linear-gradient(115deg, rgba(42, 216, 255, 0.9) 0%, rgba(42, 216, 255, 0.45) 22%, rgba(120, 160, 255, 0.1) 42%, rgba(120, 160, 255, 0.08) 62%, rgba(245, 198, 16, 0.45) 82%, rgba(245, 198, 16, 0.9) 100%) border-box;
+  background:
+    linear-gradient(160deg in oklch, #161a4a 0%, #12123c 100%) padding-box,
+    linear-gradient(115deg in oklch, rgba(42, 216, 255, 0.9) 0%, rgba(42, 216, 255, 0.45) 22%, rgba(120, 160, 255, 0.1) 42%, rgba(120, 160, 255, 0.08) 62%, rgba(245, 198, 16, 0.45) 82%, rgba(245, 198, 16, 0.9) 100%) border-box;
+}
+
 .guide-step-icon,
 .guide-param-icon {
   display: inline-flex;
