@@ -5,6 +5,7 @@ import { isLinksHost } from './config/site';
 
 import './App.css';
 import { PageSkeleton } from './components/Skeleton';
+import LoginSkeleton from './pages/LoginSkeleton';
 
 const PublicLayout = lazy(() => import('./pages/public/PublicLayout'));
 const LandingPage = lazy(() => import('./pages/LandingPage'));
@@ -35,7 +36,11 @@ const AdminSection = lazy(() => import('./components/admin/AdminSection'));
 const RequireGestao = lazy(() => import('./components/admin/RequireGestao'));
 
 // Enquanto a rota (lazy) carrega: skeleton da página, não texto/spinner.
-const RouteLoader = () => <PageSkeleton />;
+// No /login é o skeleton da própria tela (fundo, card e logo de verdade).
+const RouteLoader = () => {
+  const { pathname } = useLocation();
+  return pathname.startsWith('/login') ? <LoginSkeleton /> : <PageSkeleton />;
+};
 
 const lazyElement = (Component, props = {}) => (
   <Suspense fallback={<RouteLoader />}>

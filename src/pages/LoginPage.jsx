@@ -5,7 +5,7 @@ import { Lock, User, LogIn, KeyRound, ShieldCheck } from 'lucide-react';
 import './LoginPage.css';
 // Efeito vidro — remova esta linha para voltar ao original.
 import '../styles/glass.css';
-import { PageSkeleton } from '../components/Skeleton';
+import LoginSkeleton from './LoginSkeleton';
 import { useNoIndex } from '../hooks/useNoIndex';
 
 const LoginPage = () => {
@@ -30,7 +30,7 @@ const LoginPage = () => {
   // do formulário de login antes do redirect pro dashboard.
   if (isLoading) {
     return (
-      <PageSkeleton variant="cartao" label="Carregando sessão" />
+      <LoginSkeleton label="Carregando sessão" />
     );
   }
 
