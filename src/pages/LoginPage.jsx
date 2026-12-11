@@ -6,6 +6,7 @@ import './LoginPage.css';
 // Efeito vidro — remova esta linha para voltar ao original.
 import '../styles/glass.css';
 import { PageSkeleton } from '../components/Skeleton';
+import { useNoIndex } from '../hooks/useNoIndex';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -21,6 +22,7 @@ const LoginPage = () => {
 
   const navigate = useNavigate();
   const { login, updatePassword, isAuthenticated, isLoading } = useAuth();
+  useNoIndex(); // tela de login fora dos buscadores
 
   // AuthProvider só existe neste subtree de rotas (login/admin) — toda vez
   // que se entra vindo de uma página pública ele remonta e reconfirma a

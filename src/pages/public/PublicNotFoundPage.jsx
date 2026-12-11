@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Compass } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
+import { useNoIndex } from '../../hooks/useNoIndex';
 import '../../components/Hero.css'; // .hero-btn
 import './PublicNotFoundPage.css';
 
@@ -11,13 +12,7 @@ const PublicNotFoundPage = () => {
   const { pathname } = useLocation();
   usePageMeta('Página não encontrada — Projeto Sentinela');
 
-  useEffect(() => {
-    const robots = document.createElement('meta');
-    robots.name = 'robots';
-    robots.content = 'noindex';
-    document.head.appendChild(robots);
-    return () => robots.remove();
-  }, []);
+  useNoIndex('noindex');
 
   return (
     // Tela cheia com a ilustração do farol ao fundo, como o hero da Home

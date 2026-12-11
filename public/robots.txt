@@ -1,5 +1,7 @@
 User-agent: *
-Disallow: /admin
-Disallow: /login
+# /admin e /login NÃO ficam em Disallow de propósito: o robô precisa abrir a
+# página para ver o noindex (X-Robots-Tag da Cloudflare + meta no app). Com
+# Disallow, o Google não lê o noindex e ainda pode indexar o endereço pelos links.
+Allow: /
 
 Sitemap: https://sentinela.eco.br/sitemap.xml

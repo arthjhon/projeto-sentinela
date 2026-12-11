@@ -2,9 +2,11 @@ import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { PageSkeleton } from './Skeleton';
+import { useNoIndex } from '../hooks/useNoIndex';
 
 const ProtectedRoute = () => {
   const { isAuthenticated, isLoading, authError } = useAuth();
+  useNoIndex(); // painel fora dos buscadores
 
   if (isLoading) {
     return (
