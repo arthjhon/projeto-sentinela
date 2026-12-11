@@ -216,7 +216,9 @@ const DataGuidePage = () => {
       <section className="guide-section" aria-labelledby="guide-limites">
         <div className="guide-limits glass">
           <h2 id="guide-limites" className="guide-title guide-title-left">
-            <ShieldAlert size={22} aria-hidden="true" /> O que estes dados não dizem
+            <ShieldAlert size={26} aria-hidden="true" />
+            <span className="guide-limits-sep" aria-hidden="true" />
+            <span>O que estes dados <span className="guide-destaque">não dizem</span></span>
           </h2>
           <ul>
             {LIMITES.map((t) => <li key={t}>{t}</li>)}
@@ -225,7 +227,7 @@ const DataGuidePage = () => {
       </section>
 
       <section className="guide-section" aria-labelledby="guide-faq">
-        <h2 id="guide-faq" className="guide-title">Perguntas frequentes</h2>
+        <h2 id="guide-faq" className="guide-title guide-faq-title">Perguntas <span className="guide-destaque">frequentes</span></h2>
         <div className="guide-faq">
           {FAQ.map((item) => (
             <details key={item.q} className="guide-faq-item">
