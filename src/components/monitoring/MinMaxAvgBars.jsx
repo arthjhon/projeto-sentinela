@@ -1,21 +1,19 @@
 import React, { useState } from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { WATER_PARAMS, sessionStats } from '../../config/waterQuality';
+import { WATER_PARAMS, sessionStats, escalaFaixa, formatParam } from '../../config/waterQuality';
 import './monitoring.css';
 
+// Mín / média / máx como FAIXA numa régua: o fundo mostra as faixas saudável
+// (verde) e de atenção (amarelo) do parâmetro, e os três valores caem nela.
+// Barras com eixo cortado exageravam a diferença (1 °C parecia o dobro); com
+// eixo no zero, 25–27 °C ficariam iguais. A régua mostra o que importa: a
+// variação e se ela está dentro do saudável.
 export default function MinMaxAvgBars({ history }) {
   const [key, setKey] = useState('temperatura');
   const p = WATER_PARAMS.find(x => x.key === key);
   const stats = sessionStats(history)[key];
-  const data = stats ? [
-    { label: 'Mín', value: +stats.min.toFixed(p.decimals) },
-    { label: 'Média', value: +stats.avg.toFixed(p.decimals) },
-    { label: 'Máx', value: +stats.max.toFixed(p.decimals) },
-  ] : [];
-
-  // Piso do eixo abaixo do mínimo para a barra "Mín" não ficar com altura zero.
-  const span = stats ? (stats.max - stats.min) || Math.max(Math.abs(stats.max) * 0.05, 0.5) : 1;
-  const yDomain = stats ? [stats.min - span, stats.max + span * 0.2] : [0, 1];
+  const e = stats ? escalaFaixa(key, stats) : null;
+  const { ideal, warning } = p.thresholds;
+  const marcas = e ? [...new Set([warning[0], ideal[0], ideal[1], warning[1]])] : [];
 
   return (
     <div className="mon-widget">
@@ -31,21 +29,35 @@ export default function MinMaxAvgBars({ history }) {
         </span>
       </div>
       {!stats ? <div className="mon-empty">Sem leituras ainda…</div> : (
-        <ResponsiveContainer width="100%" height={200}>
-          <BarChart data={data} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-            <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
-            <XAxis dataKey="label" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} />
-            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={yDomain} allowDecimals
-              tickFormatter={v => +v.toFixed(p.decimals + 1)} />
-            <Tooltip cursor={{ fill: 'rgba(255,255,255,0.03)' }}
-              labelStyle={{ color: '#8aa0b6' }}
-              contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 12 }}
-              formatter={v => [`${v} ${p.unit}`, p.label]} />
-            <Bar dataKey="value" radius={[6, 6, 0, 0]}>
-              {data.map((_, i) => <Cell key={i} fill={p.color} fillOpacity={i === 1 ? 1 : 0.5} />)}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+        <div className="mmr" style={{ '--c': p.color }}>
+          <dl className="mmr-valores">
+            <div><dt>Mín</dt><dd>{formatParam(key, stats.min)}</dd></div>
+            <div className="is-media"><dt>Média</dt><dd>{formatParam(key, stats.avg)}</dd></div>
+            <div><dt>Máx</dt><dd>{formatParam(key, stats.max)}</dd></div>
+          </dl>
+
+          <div className="mmr-regua" role="img"
+            aria-label={`${p.label}: mínimo ${formatParam(key, stats.min)}, média ${formatParam(key, stats.avg)}, máximo ${formatParam(key, stats.max)}. Faixa saudável de ${formatParam(key, ideal[0])} a ${formatParam(key, ideal[1])}.`}>
+            <span className="mmr-trilho" />
+            <span className="mmr-atencao" style={{ left: `${e.atencao.de}%`, width: `${e.atencao.ate - e.atencao.de}%` }} />
+            <span className="mmr-ideal" style={{ left: `${e.ideal.de}%`, width: `${e.ideal.ate - e.ideal.de}%` }} />
+            <span className="mmr-variacao" style={{ left: `${e.pos(stats.min)}%`, width: `${Math.max(0.6, e.pos(stats.max) - e.pos(stats.min))}%` }} />
+            <span className="mmr-ponto" style={{ left: `${e.pos(stats.min)}%` }} title={`Mín ${formatParam(key, stats.min)}`} />
+            <span className="mmr-ponto" style={{ left: `${e.pos(stats.max)}%` }} title={`Máx ${formatParam(key, stats.max)}`} />
+            <span className="mmr-ponto is-media" style={{ left: `${e.pos(stats.avg)}%` }} title={`Média ${formatParam(key, stats.avg)}`} />
+          </div>
+          <div className="mmr-marcas" aria-hidden="true">
+            {marcas.map(v => (
+              <span key={v} style={{ left: `${e.pos(v)}%` }}>{formatParam(key, v, { unidade: false, casas: Number.isInteger(v) ? 0 : 1 })}</span>
+            ))}
+          </div>
+
+          <p className="mmr-legenda">
+            <span><i className="mmr-leg-ideal" /> saudável</span>
+            <span><i className="mmr-leg-atencao" /> atenção</span>
+            <span><i className="mmr-leg-var" /> variação: {formatParam(key, stats.max - stats.min)}</span>
+          </p>
+        </div>
       )}
     </div>
   );

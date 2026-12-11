@@ -115,3 +115,38 @@
   font-size: 0.8rem;
   color: var(--warning);
 }
+
+/* ── Mín / Média / Máx em régua de faixas ─────────────────────────────────
+   Fundo: atenção (amarelo) e saudável (verde), as mesmas cores de estado do
+   card; por cima, a variação das leituras e os pontos na cor do parâmetro. */
+.mmr { display: flex; flex-direction: column; gap: 14px; padding-top: 4px; }
+.mmr-valores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.mmr-valores div { display: flex; flex-direction: column; gap: 2px; }
+.mmr-valores div:nth-child(2) { align-items: center; }
+.mmr-valores div:nth-child(3) { align-items: flex-end; }
+.mmr-valores dt { font-size: 0.78rem; color: rgba(255,255,255,0.65); }
+.mmr-valores dd { margin: 0; font-family: var(--font-mono); font-weight: 700; font-size: 1.05rem;
+  color: rgba(255,255,255,0.9); font-variant-numeric: tabular-nums; }
+.mmr-valores .is-media dd { font-size: 1.4rem; color: var(--c); }
+
+.mmr-regua { position: relative; height: 30px; margin: 6px 8px 0; }
+.mmr-trilho, .mmr-atencao, .mmr-ideal { position: absolute; top: 9px; height: 12px; border-radius: 999px; }
+.mmr-trilho { left: 0; right: 0; background: rgba(255,255,255,0.08); }
+.mmr-atencao { background: rgba(234,179,8,0.42); }
+.mmr-ideal { background: rgba(34,197,94,0.55); }
+.mmr-variacao { position: absolute; top: 13px; height: 4px; border-radius: 999px; background: var(--c); }
+.mmr-ponto { position: absolute; top: 8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: #0b1238; border: 3px solid var(--c); }
+.mmr-ponto.is-media { top: 4px; width: 22px; height: 22px; margin-left: -11px; background: var(--c);
+  border-color: #0b1238; box-shadow: 0 0 0 2px var(--c), 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); }
+
+.mmr-marcas { position: relative; height: 16px; margin: -6px 8px 0; }
+.mmr-marcas span { position: absolute; transform: translateX(-50%); font-family: var(--font-mono);
+  font-size: 0.72rem; color: rgba(255,255,255,0.6); white-space: nowrap; }
+
+.mmr-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); }
+.mmr-legenda span { display: inline-flex; align-items: center; gap: 6px; }
+.mmr-legenda i { display: inline-block; width: 12px; height: 8px; border-radius: 999px; }
+.mmr-leg-ideal { background: rgba(34,197,94,0.7); }
+.mmr-leg-atencao { background: rgba(234,179,8,0.6); }
+.mmr-leg-var { background: var(--c); }

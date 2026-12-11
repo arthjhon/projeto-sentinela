@@ -5,6 +5,7 @@ import { fetchPrevisao, fetchAnaRecente } from '../../../hooks/useClima';
 import { LIMITE_CHUVA_FORTE_MM } from '../../../utils/clima';
 import { formatMm, formatNum, formatTick, modeloClima } from '../../../utils/climaView';
 import { COR_GRADE, COR_TEXTO_SUTIL } from '../../../config/adminTheme';
+import { WATER_PARAMS } from '../../../config/waterQuality';
 import './dashboard.css';
 import './ClimaPanel.css';
 
@@ -17,7 +18,7 @@ import './ClimaPanel.css';
 const INTERVALO_MS = 30 * 60e3;
 const MIN_ENTRE_BUSCAS_MS = 60e3; // foco repetido na aba não dispara outra busca em seguida
 const COR_CHUVA = '#38bdf8';
-const COR_TEMP = '#ff7043'; // mesma cor da temperatura dos sensores
+const COR_TEMP = WATER_PARAMS.find((p) => p.key === 'temperatura').color; // mesma cor da temperatura dos sensores
 
 const BUSCAS = {
   lagoa: (signal) => fetchPrevisao('celmm', { signal }),

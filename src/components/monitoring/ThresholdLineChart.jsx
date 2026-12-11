@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceArea, ResponsiveContainer } from 'recharts';
 import { ChartColumn } from 'lucide-react';
-import { WATER_PARAMS } from '../../config/waterQuality';
+import { formatParam, WATER_PARAMS } from '../../config/waterQuality';
 import './monitoring.css';
 
 export default function ThresholdLineChart({ history }) {
@@ -40,11 +40,12 @@ export default function ThresholdLineChart({ history }) {
             <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
             <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'rgba(120,160,255,0.25)' }} interval="preserveStartEnd" tickMargin={8} />
-            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
+            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={['auto', 'auto']}
+              tickFormatter={v => v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} />
             <ReferenceArea y1={lo} y2={hi} fill="#22c55e" fillOpacity={0.10} stroke="#22c55e" strokeOpacity={0.25} strokeDasharray="3 3" />
             <Tooltip labelStyle={{ color: '#8aa0b6' }}
               contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 13 }}
-              formatter={v => [`${v?.toFixed(p.decimals)} ${p.unit}`, p.label]} />
+              separator=": " formatter={v => [formatParam(key, v), p.label]} />
             <Area type="monotone" dataKey={key} stroke={p.color} strokeWidth={3} fill={`url(#faixa-${key})`} fillOpacity={1} dot={false} connectNulls />
           </AreaChart>
         </ResponsiveContainer>

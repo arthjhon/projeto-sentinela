@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Brush, ResponsiveContainer } from 'recharts';
 import { Activity, Play } from 'lucide-react';
-import { WATER_PARAMS } from '../../config/waterQuality';
+import { WATER_PARAMS, formatParam } from '../../config/waterQuality';
 import './monitoring.css';
 
 export default function InteractiveChart({ history, paused, onTogglePause }) {
@@ -35,9 +35,11 @@ export default function InteractiveChart({ history, paused, onTogglePause }) {
             <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
             <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false}
               axisLine={{ stroke: 'rgba(120,160,255,0.25)' }} interval="preserveStartEnd" tickMargin={8} />
-            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
+            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={['auto', 'auto']}
+              tickFormatter={v => v.toLocaleString('pt-BR', { maximumFractionDigits: 2 })} />
             <Tooltip contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 12 }}
-              labelStyle={{ color: '#8aa0b6' }} />
+              labelStyle={{ color: 'rgba(255,255,255,0.75)' }} separator=": "
+              formatter={(v, nome, item) => [formatParam(item.dataKey, v), nome]} />
             {WATER_PARAMS.filter(p => visible[p.key]).map(p => (
               <Line key={p.key} type="monotone" dataKey={p.key} name={p.label} stroke={p.color}
                 strokeWidth={3} dot={false} connectNulls isAnimationActive={false} />

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classifyParam, computeWQI, sessionStats, histogramBins, WATER_PARAMS } from './waterQuality';
+import { classifyParam, computeWQI, sessionStats, histogramBins, formatParam, escalaFaixa, WATER_PARAMS } from './waterQuality';
 
 describe('classifyParam', () => {
   it('classifica pH dentro do ideal como good', () => {
@@ -67,5 +67,62 @@ describe('histogramBins', () => {
 describe('WATER_PARAMS', () => {
   it('tem os 3 parâmetros', () => {
     expect(WATER_PARAMS.map(p => p.key)).toEqual(['temperatura', 'ph', 'turbidez']);
+  });
+});
+
+describe('formatParam', () => {
+  it('usa vírgula, as casas do parâmetro e a unidade', () => {
+    expect(formatParam('temperatura', 26.25)).toBe('26,3 °C');
+    expect(formatParam('ph', 7.4)).toBe('7,40');
+    expect(formatParam('turbidez', 12, { unidade: false })).toBe('12,0');
+  });
+  it('sem valor vira travessão', () => {
+    expect(formatParam('ph', null)).toBe('—');
+  });
+});
+
+describe('histogramBins (rótulos)', () => {
+  it('rótulos não se repetem quando o passo é menor que as casas do parâmetro', () => {
+    const h = [26.4, 26.45, 26.5, 26.6, 26.7, 26.9].map((t) => ({ temperatura: t }));
+    const rotulos = histogramBins(h, 'temperatura', 8).map((b) => b.label);
+    expect(new Set(rotulos).size).toBe(rotulos.length);
+  });
+  it('cada bin tem início, fim e rótulo pt-BR', () => {
+    const bins = histogramBins([{ temperatura: 25.9 }, { temperatura: 26.7 }], 'temperatura', 2);
+    expect(bins[0]).toMatchObject({ inicio: 25.9, label: '25,9' });
+    expect(bins[0].fim).toBeCloseTo(26.3);
+    expect(bins[1].label).toBe('26,3');
+  });
+});
+
+describe('escalaFaixa', () => {
+  it('cobre a faixa de atenção e os dados, em porcentagem da régua', () => {
+    const e = escalaFaixa('temperatura', { min: 25.1, avg: 26.3, max: 26.8 });
+    expect(e.pos(e.lo)).toBeCloseTo(0);
+    expect(e.pos(e.hi)).toBeCloseTo(100);
+    expect(e.lo).toBeLessThanOrEqual(18);
+    expect(e.hi).toBeGreaterThanOrEqual(32);
+    expect(e.ideal.de).toBeLessThan(e.ideal.ate);
+    expect(e.pos(26.3)).toBeGreaterThan(e.ideal.de);
+    expect(e.pos(26.3)).toBeLessThan(e.ideal.ate);
+  });
+  it('estica a régua quando o dado sai da faixa de atenção', () => {
+    const e = escalaFaixa('turbidez', { min: 10, avg: 90, max: 180 });
+    expect(e.hi).toBeGreaterThanOrEqual(180);
+    expect(e.pos(180)).toBeLessThanOrEqual(100);
+  });
+  it('nenhum ponto sai da régua', () => {
+    const e = escalaFaixa('ph', { min: 2, avg: 7, max: 13 });
+    for (const v of [2, 7, 13]) {
+      expect(e.pos(v)).toBeGreaterThanOrEqual(0);
+      expect(e.pos(v)).toBeLessThanOrEqual(100);
+    }
+  });
+});
+
+describe('cores dos parâmetros', () => {
+  it('não usam as cores de estado (verde, amarelo, vermelho)', () => {
+    const estado = ['#22c55e', '#eab308', '#ef4444', '#f5c610', '#a3e635'];
+    for (const p of WATER_PARAMS) expect(estado).not.toContain(p.color.toLowerCase());
   });
 });
