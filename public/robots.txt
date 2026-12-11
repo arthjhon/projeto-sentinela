@@ -1,3 +1,9 @@
+# Robôs de prévia de link (Facebook, WhatsApp, Instagram): liberados de forma
+# explícita, como a Meta pede. Sem isso, o depurador dela mostrava 403.
+User-agent: facebookexternalhit
+User-agent: Facebot
+Allow: /
+
 User-agent: *
 # /admin e /login NÃO ficam em Disallow de propósito: o robô precisa abrir a
 # página para ver o noindex (X-Robots-Tag da Cloudflare + meta no app). Com
