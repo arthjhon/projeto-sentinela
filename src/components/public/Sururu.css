@@ -1,0 +1,185 @@
+/* Sururuzinho sentado no filete do título (ver Sururu.jsx).
+   .sururu         posição no filete + inclinação para o cursor
+   .sururu-img     corpo e casca (aberta) ou casca fechada; nela rodam a
+                   queda, o pulinho e o giro
+   .sururu-mao     a mão que acena (camada própria, gira no ombro)
+   .sururu-brilho  o sinal amarelo ao lado da mão
+   .sururu-olhos   recorte no formato dos olhos (máscara); dentro dele a
+   .sururu-iris    íris, que anda na direção do cursor
+   Todas as imagens têm o mesmo quadro (184 × 192, o triplo de 62 × 64) e o mesmo enquadramento:
+   casca de baixo e dobradiça no mesmo lugar, então se sobrepõem certinho. */
+
+/* Centro no centro do filete (que tem 60% da largura do título, até 380px,
+   centralizado). A imagem tem margem transparente embaixo: top 5px a
+   encosta na linha. */
+.sururu {
+  --sururu-inclina: 0deg;
+  position: absolute;
+  top: 5px;
+  left: calc(50% - 31px);
+  width: 62px;
+  height: 64px;
+  cursor: pointer;
+  transform: rotate(var(--sururu-inclina));
+  transform-origin: 50% 90%;
+  transition: transform 0.35s ease-out;
+}
+
+.sururu-img,
+.sururu-mao,
+.sururu-brilho,
+.sururu-iris {
+  display: block;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.sururu-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-image: url('/mascote/sururu-base.png');
+  background-image: image-set(url('/mascote/sururu-base.webp') type('image/webp'), url('/mascote/sururu-base.png') type('image/png'));
+  transform-origin: 50% 85%;
+}
+
+.sururu-mao,
+.sururu-brilho,
+.sururu-olhos,
+.sururu-iris {
+  position: absolute;
+  inset: 0;
+}
+
+/* Olhos: a íris (camada própria) anda até ~2px na direção do cursor
+   (--olho-x/--olho-y, do Sururu.jsx) e é cortada pelo formato dos olhos. */
+.sururu-olhos {
+  -webkit-mask: url('/mascote/sururu-olhos-mascara.png') center / contain no-repeat;
+  mask: url('/mascote/sururu-olhos-mascara.png') center / contain no-repeat;
+}
+
+.sururu-iris {
+  background-image: url('/mascote/sururu-iris.png');
+  background-image: image-set(url('/mascote/sururu-iris.webp') type('image/webp'), url('/mascote/sururu-iris.png') type('image/png'));
+  transform: translate(var(--olho-x, 0px), var(--olho-y, 0px));
+  transition: transform 0.18s ease-out;
+}
+
+/* Mão: gira em volta do ponto onde o braço foi cortado (o "ombro"). */
+.sururu-mao {
+  background-image: url('/mascote/sururu-mao.png');
+  background-image: image-set(url('/mascote/sururu-mao.webp') type('image/webp'), url('/mascote/sururu-mao.png') type('image/png'));
+  transform-origin: 19.5% 58%;
+}
+
+.sururu-brilho {
+  background-image: url('/mascote/sururu-brilho.png');
+  background-image: image-set(url('/mascote/sururu-brilho.webp') type('image/webp'), url('/mascote/sururu-brilho.png') type('image/png'));
+  transform-origin: 13% 29%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Esperando entrar na tela (cairAoAparecer): escondido até a queda. */
+  .sururu.is-espera .sururu-img { opacity: 0; }
+
+  /* Queda ao abrir a página: cai fechado e girando, bate na linha, quica,
+     assenta e abre a casca. Mão e sinal só voltam no aceno. */
+  .sururu.is-queda .sururu-img { animation: sururuQueda 2.2s 0.4s both; }
+  .sururu.is-queda :is(.sururu-mao, .sururu-brilho) { opacity: 0; }
+  .sururu.is-queda .sururu-olhos { animation: sururuOlhosQueda 2.2s 0.4s both; }
+
+  /* Mouse chega nele: pulinho, fecha a casca e abre de novo. */
+  .sururu.is-pulinho .sururu-img { animation: sururuPulinho 1.2s ease-in-out; }
+  .sururu.is-pulinho :is(.sururu-mao, .sururu-brilho) { animation: sururuSomePulinho 1.2s linear both; }
+  .sururu.is-pulinho .sururu-olhos { animation: sururuOlhosPulinho 1.2s linear both; }
+
+  /* Clique/toque: fecha, gira no ar e abre de novo. */
+  .sururu.is-giro .sururu-img { animation: sururuGiro 1.1s ease-in-out; }
+  .sururu.is-giro :is(.sururu-mao, .sururu-brilho) { animation: sururuSomeGiro 1.1s linear both; }
+  .sururu.is-giro .sururu-olhos { animation: sururuOlhosGiro 1.1s linear both; }
+
+  /* Depois de abrir: acena com a mão e o sinal amarelo aparece. */
+  .sururu.is-aceno .sururu-mao { animation: sururuAceno 0.9s ease-in-out both; }
+  .sururu.is-aceno .sururu-brilho { animation: sururuBrilho 1.3s ease-out both; }
+}
+
+@keyframes sururuQueda {
+  0%   { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(-126px) rotate(-540deg); opacity: 0; animation-timing-function: ease-in; }
+  8%   { opacity: 1; }
+  40%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+  46%  { transform: translateY(0) scale(1.14, 0.84); animation-timing-function: ease-out; }
+  60%  { transform: translateY(-25px) rotate(8deg) scale(0.96, 1.05); animation-timing-function: ease-in; }
+  72%  { transform: translateY(0) rotate(0deg); animation-timing-function: ease-out; }
+  77%  { transform: translateY(0) scale(1.06, 0.94); }
+  84%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) scale(1); }
+  90%  { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1.08); }
+  100% { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes sururuPulinho {
+  0%   { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1); }
+  14%  { transform: translateY(0) scale(1.08, 0.9); animation-timing-function: ease-out; }
+  36%  { transform: translateY(-13px) scale(0.96, 1.05); animation-timing-function: ease-in; }
+  54%  { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1.04, 0.96); }
+  62%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) scale(1); }
+  84%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) scale(1); }
+  92%  { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1.06); }
+  100% { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) scale(1); }
+}
+
+/* Mão e sinal somem quando a casca fecha (a fechada não tem mão). */
+@keyframes sururuSomePulinho {
+  0%, 52%    { opacity: 1; }
+  58%, 100%  { opacity: 0; }
+}
+
+@keyframes sururuGiro {
+  0%   { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(0deg); }
+  12%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) scale(1.1, 0.88); animation-timing-function: ease-out; }
+  45%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(-38px) rotate(360deg); animation-timing-function: ease-in; }
+  70%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) rotate(360deg) scale(1.08, 0.92); }
+  82%  { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(360deg) scale(1.06); }
+  100% { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+@keyframes sururuSomeGiro {
+  0%, 6%     { opacity: 1; }
+  12%, 100%  { opacity: 0; }
+}
+
+/* Aceno: a mão aparece e balança duas vezes. */
+@keyframes sururuAceno {
+  0%   { opacity: 0; transform: rotate(-30deg); }
+  15%  { opacity: 1; transform: rotate(-30deg); }
+  35%  { transform: rotate(14deg); }
+  55%  { transform: rotate(-22deg); }
+  75%  { transform: rotate(10deg); }
+  100% { opacity: 1; transform: rotate(0deg); }
+}
+
+/* Sinal amarelo: espera o aceno e aparece com um "pop". */
+@keyframes sururuBrilho {
+  0%, 62% { opacity: 0; transform: scale(0.3); }
+  80%     { opacity: 1; transform: scale(1.25); }
+  100%    { opacity: 1; transform: scale(1); }
+}
+
+/* Os olhos somem enquanto a casca está fechada e voltam quando ela abre
+   (mesmos tempos das animações da casca). */
+@keyframes sururuOlhosQueda {
+  0%, 88%   { opacity: 0; }
+  90%, 100% { opacity: 1; }
+}
+
+@keyframes sururuOlhosPulinho {
+  0%, 56%   { opacity: 1; }
+  60%, 90%  { opacity: 0; }
+  92%, 100% { opacity: 1; }
+}
+
+@keyframes sururuOlhosGiro {
+  0%, 8%    { opacity: 1; }
+  12%, 80%  { opacity: 0; }
+  82%, 100% { opacity: 1; }
+}

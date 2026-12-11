@@ -2,6 +2,7 @@ import React from 'react';
 import { Linkedin, Github, Instagram, Mail, Network, Palette, Cpu, CircuitBoard, FileText } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import './TeamPage.css';
+import Sururu from '../../components/public/Sururu';
 
 // Redes de cada membro. Chave ausente/vazia = botão não aparece (nada de
 // link morto). linkedin/github/instagram: URL completa; email: só o endereço.
@@ -94,7 +95,7 @@ const TeamPage = () => {
   return (
     <div className="public-page-container">
       <div className="team-header page-hero text-center mb-5">
-        <h1 className="gradient-text page-title mb-3">Quem faz o <span className="page-hl">Sentinela</span></h1>
+        <h1 className="gradient-text page-title mb-3"><Sururu />Quem faz o <span className="page-hl">Sentinela</span></h1>
         <p className="subtitle mx-auto" style={{ maxWidth: '700px' }}>
           Estudantes da UMJ que unem eletrônica, software e design para monitorar a água das lagoas Mundaú e Manguaba.
         </p>

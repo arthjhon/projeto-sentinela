@@ -63,13 +63,17 @@
   -webkit-text-fill-color: #fff;
 }
 
+/* Filete branco acima do título, com folga em cima para o mascote (o
+   sururuzinho, componente Sururu, que senta no meio dele). */
+.page-hero .page-title { position: relative; }
+
 .page-hero .page-title::before {
   content: '';
   display: block;
   width: min(380px, 60%);
-  height: 2px;
+  height: 66px;                 /* 64px de mascote + 2px de linha */
   margin: 0 auto 26px;
-  background: #fff;
+  background: linear-gradient(#fff, #fff) center bottom / 100% 2px no-repeat;
 }
 
 .page-hero .page-hl {
@@ -79,7 +83,9 @@
 
 /* Analytics: cabeçalho alinhado à esquerda (há ações à direita). */
 .page-hero-left .page-title { font-size: clamp(1.6rem, 3.4vw, 40px); }
-.page-hero-left .page-title::before { margin-left: 0; width: min(220px, 60%); }
+/* Monitoramento: sem filete nem mascote, porque a tag de status ("Sem sinal",
+   "Ao vivo") já fica logo acima do título. */
+.page-hero-left .page-title::before { display: none; }
 
 .page-hero .subtitle,
 .page-hero .support-subtitle,
@@ -89,28 +95,6 @@
   font-weight: 500;
   line-height: 1.45;
   color: #fff;
-}
-
-/* Ícones redondos do topo (coração, sinal) em vidro. */
-
-/* Coração da página Apoie: amarelo, sem vidro; mantém a onda que se
-   expande em volta (o efeito original), agora em amarelo. */
-.page-hero .support-heart-wrap {
-  border: 0;
-  background: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  animation-name: pulsoCoracaoAmarelo;
-}
-
-.page-hero .support-heart-wrap svg {
-  width: 40px;
-  height: 40px;
-}
-
-@keyframes pulsoCoracaoAmarelo {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 198, 16, 0.35); }
-  50% { box-shadow: 0 0 0 14px rgba(245, 198, 16, 0); }
 }
 
 /* Foguete da Evolução: só o ícone (sem círculo de vidro). Voa na diagonal,
@@ -490,10 +474,18 @@
 }
 
 /* Números em destaque no ciano da Home. */
-.public-shell :is(.impact-number, .impact-value, .evolucao-counter-value) {
+.public-shell :is(.impact-number, .evolucao-counter-value) {
   color: var(--cyan);
   background: none;
   -webkit-text-fill-color: var(--cyan);
+}
+
+/* Números dos cards do /apoie (fase, boia, parâmetros, dias) em amarelo,
+   para contrastar com o fundo azul dos cards. */
+.public-shell .impact-value {
+  color: var(--yellow);
+  background: none;
+  -webkit-text-fill-color: var(--yellow);
 }
 
 /* ── Card "Um projeto nascido na Academia" (Equipe) ─────────────────
@@ -803,7 +795,7 @@
 /* Títulos de card em negrito (18–22px). */
 .public-shell :is(.area-card, .impact-icon-wrapper, .param-icon, .benefit-icon, .about-card, .mission-card) { --icone-traco: 2.25px; }
 /* Ícones grandes junto aos títulos de página (50px). */
-.page-hero :is(.foguete-wrap, .support-heart-wrap) { --icone-traco: 2.75px; }
+.page-hero .foguete-wrap { --icone-traco: 2.75px; }
 
 /* ── Profundidade no modo escuro ───────────────────────────────────────
    Sobre o índigo a sombra preta quase some; a profundidade vem de um
