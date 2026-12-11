@@ -198,25 +198,34 @@
   filter: brightness(1.12);
 }
 
-/* Detalhes em amarelo: filete no topo em degradê, traço sob o título,
-   destaque no subtítulo e foco dos campos. */
+/* Detalhes em degradê: cantos do card e traço sob o título (o filete no topo
+   e o nome em amarelo no subtítulo saíram; o nome já está na logo). */
 :root .login-card.glass:not(.reset-mode) {
   position: relative;
   overflow: hidden;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
+/* Cantos: traço fino em degradê, amarelo no canto passando ao ciano e
+   sumindo ao longo da borda (o mesmo do card "O que estes dados não dizem",
+   no /entenda). Anel do tamanho do card (a máscara deixa só a borda) pintado
+   por dois degradês radiais, um em cada canto. */
 :root .login-card.glass:not(.reset-mode)::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--yellow), var(--yellow) 30%, var(--cyan));
-  background: linear-gradient(90deg in oklch, var(--yellow), var(--yellow) 30%, var(--cyan));
-  box-shadow: 0 0 14px rgba(245, 198, 16, 0.45);
+  inset: 0;     /* o card corta o que passa da borda (overflow) */
+  padding: 2px;
+  border-radius: inherit;
   pointer-events: none;
+  background:
+    radial-gradient(circle 150px at 0 0, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%),
+    radial-gradient(circle 150px at 100% 100%, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%);
+  background:
+    radial-gradient(in oklch circle 150px at 0 0, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%),
+    radial-gradient(in oklch circle 150px at 100% 100%, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 :root .login-card .login-logo-contraste {
@@ -235,8 +244,6 @@
   background: linear-gradient(90deg, var(--yellow), var(--cyan));
   background: linear-gradient(90deg in oklch, var(--yellow), var(--cyan));
 }
-
-:root .login-card .login-hl { color: var(--yellow); white-space: nowrap; }
 
 :root .login-card:not(.reset-mode) .input-group input:focus {
   border-color: rgba(245, 198, 16, 0.75);

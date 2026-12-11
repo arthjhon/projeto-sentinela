@@ -194,8 +194,12 @@
   margin-top: 1.5rem;
 }
 
+/* Skeleton do botão: mesma altura e espaço do botão de entrar. */
+.login-skeleton-btn { margin-top: 1rem; }
+
 /* Celular: menos respiro lateral para o botão caber numa linha. */
 @media (max-width: 420px) {
   .login-card { padding: 2.5rem 1.5rem; }
   .login-btn { font-size: 1rem; padding-left: 0.75rem; padding-right: 0.75rem; white-space: nowrap; }
+  .login-skeleton-btn { height: 52px !important; }
 }
