@@ -179,48 +179,41 @@
   gap: 1.25rem;
 }
 
+/* Cards: fundo azul-marinho e contorno azul fino (mesmo visual dos cards do
+   /entenda). Ícone na cor do parâmetro, valor em branco, status na cor do
+   semáforo. */
 .metric-card {
-  border-radius: 14px;
-  padding: 1.5rem;
+  border-radius: 20px;
+  padding: 1.5rem 1.6rem;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  border-top: 2px solid var(--c, var(--primary));
+  gap: 0.7rem;
   position: relative;
   overflow: hidden;
-}
-
-.metric-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--c) 8%, transparent), transparent 70%);
-  pointer-events: none;
 }
 
 .metric-card-top {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  gap: 10px;
+  font-size: 1.05rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .metric-value {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
   font-weight: 700;
   font-family: var(--font-mono);
   line-height: 1;
+  color: #fff;
 }
 
 .metric-unit {
-  font-size: 1rem;
-  font-weight: 400;
-  margin-left: 4px;
-  opacity: 0.7;
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin-left: 6px;
+  color: rgba(170, 195, 255, 0.85);
 }
 
 .metric-hint {
@@ -233,15 +226,16 @@
 .metric-hint.has-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  font-size: 0.95rem;
   color: var(--s);
   font-weight: 600;
   opacity: 1;
 }
 
 .metric-status-dot {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: var(--s);
   box-shadow: 0 0 8px var(--s);
@@ -370,7 +364,8 @@
   .mqtt-status { align-self: flex-start; }
 
   .metric-grid { grid-template-columns: 1fr; gap: 0.75rem; }
-  .metric-card { flex-direction: row; align-items: center; padding: 1rem 1.25rem; border-top: none; border-left: 2px solid var(--c, var(--primary)); }
+  .metric-card { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.5rem 1rem; padding: 1rem 1.25rem; }
+  .metric-card-top { grid-column: 1 / -1; }
   .metric-value { font-size: 1.9rem; }
   .metric-hint { display: none; }
   /* no celular o status continua visível (a fileira repetida que o mostrava saiu) */

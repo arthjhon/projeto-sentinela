@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Brush, ResponsiveContainer } from 'recharts';
-import { Pause, Play } from 'lucide-react';
+import { Activity, Play } from 'lucide-react';
 import { WATER_PARAMS } from '../../config/waterQuality';
 import './monitoring.css';
 
@@ -11,21 +11,20 @@ export default function InteractiveChart({ history, paused, onTogglePause }) {
   return (
     <div className="mon-widget">
       <div className="mon-widget-title" style={{ justifyContent: 'space-between' }}>
-        <span style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+        <span className="mon-legend">
           {WATER_PARAMS.map(p => (
-            <button key={p.key} onClick={() => toggle(p.key)}
-              style={{ fontSize: 11, padding: '3px 10px', borderRadius: 20, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6,
-                border: `1px solid ${p.color}55`, background: 'transparent', color: visible[p.key] ? p.color : '#475569',
-                textDecoration: visible[p.key] ? 'none' : 'line-through' }}>
-              <span style={{ width: 9, height: 9, borderRadius: '50%', background: visible[p.key] ? p.color : '#475569' }} />
+            <button key={p.key} type="button" onClick={() => toggle(p.key)} aria-pressed={visible[p.key]}
+              className={`mon-legend-btn${visible[p.key] ? '' : ' is-off'}`} style={{ '--c': p.color }}>
+              <span className="dot" aria-hidden="true" />
               {p.label}
             </button>
           ))}
         </span>
-        <button onClick={onTogglePause} title={paused ? 'Retomar' : 'Pausar'}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 11, padding: '4px 10px', borderRadius: 6, cursor: 'pointer',
-            border: '1px solid rgba(255,255,255,.15)', background: paused ? '#eab30822' : 'transparent', color: paused ? '#eab308' : '#8aa0b6' }}>
-          {paused ? <Play size={13} /> : <Pause size={13} />}{paused ? 'Pausado' : 'Ao vivo'}
+        <button type="button" onClick={onTogglePause} title={paused ? 'Retomar' : 'Pausar'}
+          className={`mon-live-btn${paused ? ' is-paused' : ''}`}>
+          {paused ? <Play size={15} aria-hidden="true" /> : <Activity size={15} aria-hidden="true" />}
+          {paused ? 'Pausado' : 'Ao vivo'}
+          <span className="dot" aria-hidden="true" />
         </button>
       </div>
       {history.length === 0 ? (
@@ -33,16 +32,17 @@ export default function InteractiveChart({ history, paused, onTogglePause }) {
       ) : (
         <ResponsiveContainer width="100%" height={260}>
           <LineChart data={history} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
-            <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 11 }} tickLine={false} interval="preserveStartEnd" />
-            <YAxis tick={{ fill: '#94a3b8', fontSize: 11 }} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
-            <Tooltip contentStyle={{ background: '#0D141F', color: '#e6f0fa', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 8, fontSize: 12 }}
+            <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
+            <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false}
+              axisLine={{ stroke: 'rgba(120,160,255,0.25)' }} interval="preserveStartEnd" tickMargin={8} />
+            <YAxis tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} domain={['auto', 'auto']} />
+            <Tooltip contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 12 }}
               labelStyle={{ color: '#8aa0b6' }} />
             {WATER_PARAMS.filter(p => visible[p.key]).map(p => (
               <Line key={p.key} type="monotone" dataKey={p.key} name={p.label} stroke={p.color}
-                strokeWidth={2} dot={false} connectNulls isAnimationActive={false} />
+                strokeWidth={3} dot={false} connectNulls isAnimationActive={false} />
             ))}
-            <Brush dataKey="time" height={22} stroke="#00f0ff" fill="rgba(0,240,255,0.06)" travellerWidth={8} />
+            <Brush dataKey="time" height={22} stroke="rgba(42,216,255,0.55)" fill="rgba(15,26,74,0.6)" travellerWidth={8} />
           </LineChart>
         </ResponsiveContainer>
       )}

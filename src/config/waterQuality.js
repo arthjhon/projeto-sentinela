@@ -5,12 +5,14 @@ import { Thermometer, Droplet, Activity } from 'lucide-react';
 // águas salobras: 22–30 °C é critério do projeto e 40/100 NTU vêm das águas
 // doces classes 1/2 (Arts. 14/15). Fontes explicadas em /entenda.
 // ideal: [min, max] verde. warning: limites amarelos. abs: extremos do eixo p/ score.
+// Cores (ícone, valor no gráfico e linha): temperatura amarela, pH ciano,
+// turbidez verde-limão — as do layout do /monitoramento (dez/2026).
 export const WATER_PARAMS = [
-  { key: 'temperatura', label: 'Temperatura', unit: '°C', decimals: 1, icon: Thermometer, color: '#ff7043',
+  { key: 'temperatura', label: 'Temperatura', unit: '°C', decimals: 1, icon: Thermometer, color: '#f5c610',
     thresholds: { ideal: [22, 30], warning: [18, 32], abs: [10, 45] } },
-  { key: 'ph', label: 'pH', unit: '', decimals: 2, icon: Droplet, color: '#00f0ff',
+  { key: 'ph', label: 'pH', unit: '', decimals: 2, icon: Droplet, color: '#2ad8ff',
     thresholds: { ideal: [6.5, 8.5], warning: [6.0, 9.0], abs: [0, 14] } },
-  { key: 'turbidez', label: 'Turbidez', unit: 'NTU', decimals: 1, icon: Activity, color: '#b388ff',
+  { key: 'turbidez', label: 'Turbidez', unit: 'NTU', decimals: 1, icon: Activity, color: '#a3e635',
     thresholds: { ideal: [0, 40], warning: [0, 100], abs: [0, 400] } },
 ];
 
