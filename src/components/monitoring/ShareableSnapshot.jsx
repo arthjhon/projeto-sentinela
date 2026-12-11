@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { WATER_PARAMS, classifyParam, computeWQI } from '../../config/waterQuality';
+import { WATER_PARAMS, classifyParam, computeWQI, formatParam } from '../../config/waterQuality';
 
 // Card de snapshot compartilhável (5.5).
 //
@@ -66,7 +66,7 @@ const ShareableSnapshot = forwardRef(function ShareableSnapshot({ reading, boia,
             <div key={param.key} style={S.tile}>
               <div style={S.tileLabel}>{param.label}</div>
               <div style={{ ...S.tileValue, color: param.color }}>
-                {val != null ? val.toFixed(param.decimals) : '--'}
+                {val != null ? formatParam(param.key, val, { unidade: false }) : '--'}
                 {param.unit && <span style={S.tileUnit}>{param.unit}</span>}
               </div>
               <div style={{ ...S.tileHint, color: c ? c.color : '#64748b' }}>

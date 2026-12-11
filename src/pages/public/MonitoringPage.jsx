@@ -5,7 +5,7 @@ import { useMqtt } from '../../hooks/useMqtt';
 import { useBuoyRegistry } from '../../hooks/useBuoyRegistry';
 import { FLEET, getMqttTopics } from '../../config/fleet';
 import { topicsForRegistry, LAGOA_LABEL } from '../../services/buoyRegistry';
-import { WATER_PARAMS, classifyParam } from '../../config/waterQuality';
+import { WATER_PARAMS, classifyParam, formatParam } from '../../config/waterQuality';
 import { useMockMode, makeMockReading, makeMockStatus } from '../../config/mockData';
 import InteractiveMap from '../../components/public/InteractiveMap';
 import WaterQualityIndex from '../../components/monitoring/WaterQualityIndex';
@@ -205,7 +205,7 @@ const MonitoringPage = () => {
                   <span className="metric-label">{param.label}</span>
                 </div>
                 <div className="metric-value">
-                  {val != null ? val.toFixed(param.decimals) : '--'}
+                  {val != null ? formatParam(param.key, val, { unidade: false }) : '--'}
                   {param.unit && <span className="metric-unit">{param.unit}</span>}
                 </div>
                 {/* Status da leitura (ideal/atenção/crítico) com a cor do

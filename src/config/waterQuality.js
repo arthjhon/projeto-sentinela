@@ -5,11 +5,11 @@ import { Thermometer, Droplet, Activity } from 'lucide-react';
 // águas salobras: 22–30 °C é critério do projeto e 40/100 NTU vêm das águas
 // doces classes 1/2 (Arts. 14/15). Fontes explicadas em /entenda.
 // ideal: [min, max] verde. warning: limites amarelos. abs: extremos do eixo p/ score.
-// Cores (ícone, valor no gráfico e linha): temperatura rosa, pH ciano,
-// turbidez violeta. Ficam longe do verde/amarelo/vermelho de estado (COLOR,
+// Cores (ícone, valor no gráfico e linha): temperatura laranja (quente), pH
+// ciano, turbidez violeta. Ficam longe do verde/amarelo/vermelho de estado (COLOR,
 // abaixo) para uma linha de parâmetro nunca parecer "saudável" ou "atenção".
 export const WATER_PARAMS = [
-  { key: 'temperatura', label: 'Temperatura', unit: '°C', decimals: 1, icon: Thermometer, color: '#f472b6',
+  { key: 'temperatura', label: 'Temperatura', unit: '°C', decimals: 1, icon: Thermometer, color: '#fb923c',
     thresholds: { ideal: [22, 30], warning: [18, 32], abs: [10, 45] } },
   { key: 'ph', label: 'pH', unit: '', decimals: 2, icon: Droplet, color: '#2ad8ff',
     thresholds: { ideal: [6.5, 8.5], warning: [6.0, 9.0], abs: [0, 14] } },
