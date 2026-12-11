@@ -98,7 +98,7 @@ const LoginPage = () => {
                 <img src="/home/logo-contraste.png" alt="Projeto Sentinela" className="login-logo-img login-logo-contraste" />
               </div>
               <h2>Acesso Restrito</h2>
-              <p>Painel de Controle · <span className="login-hl">Projeto Sentinela</span></p>
+              <p>Painel de Controle</p>
             </div>
 
             {error && <div className="login-error">{error}</div>}
