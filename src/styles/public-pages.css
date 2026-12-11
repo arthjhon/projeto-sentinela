@@ -463,10 +463,18 @@
 }
 
 /* Números em destaque no ciano da Home. */
-.public-shell :is(.impact-number, .impact-value, .evolucao-counter-value) {
+.public-shell :is(.impact-number, .evolucao-counter-value) {
   color: var(--cyan);
   background: none;
   -webkit-text-fill-color: var(--cyan);
+}
+
+/* Números dos cards do /apoie (fase, boia, parâmetros, dias) em amarelo,
+   para contrastar com o fundo azul dos cards. */
+.public-shell .impact-value {
+  color: var(--yellow);
+  background: none;
+  -webkit-text-fill-color: var(--yellow);
 }
 
 /* ── Card "Um projeto nascido na Academia" (Equipe) ─────────────────
