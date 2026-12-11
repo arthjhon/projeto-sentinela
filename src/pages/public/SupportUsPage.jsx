@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, Mail, Instagram, TrendingUp, Cpu, Cloud, Wrench, Wifi, Building2, ArrowRight, Handshake, FlaskConical, Users, Megaphone } from 'lucide-react';
+import { Mail, Instagram, TrendingUp, Cpu, Cloud, Wrench, Wifi, Building2, ArrowRight, Handshake, FlaskConical, Users, Megaphone } from 'lucide-react';
 import { CONTACT_EMAIL, INSTAGRAM } from '../../config/contact';
 import { getSetting, FUNDING_GOAL_KEY } from '../../services/settings';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import './SupportUsPage.css';
 import { Skeleton } from '../../components/Skeleton';
+import Sururu from '../../components/public/Sururu';
 
 const IMPACT_STATS = [
   { value: 'P&D',  label: 'Fase Atual' },
@@ -92,10 +93,7 @@ const SupportUsPage = () => {
 
       {/* ── Hero ─────────────────────────────── */}
       <div className="support-hero page-hero text-center animate-fade-in">
-        <div className="support-heart-wrap">
-          <Heart size={36} fill="rgba(245,198,16,0.25)" color="var(--yellow)" />
-        </div>
-        <h1 className="gradient-text page-title">Apoie a <span className="page-hl">Proteção</span> das Lagoas</h1>
+        <h1 className="gradient-text page-title"><Sururu />Apoie a <span className="page-hl">Proteção</span> das Lagoas</h1>
         <p className="support-subtitle">
           O Projeto Sentinela é feito por estudantes da UMJ, com apoio do Programa Centelha 3 Alagoas.
           Parcerias com empresas, instituições e comunidades do estuário ajudam a levar mais sensores e mais presença às lagoas Mundaú e Manguaba.

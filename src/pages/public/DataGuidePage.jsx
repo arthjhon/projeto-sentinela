@@ -5,6 +5,7 @@ import { WATER_PARAMS } from '../../config/waterQuality';
 import { INSTAGRAM } from '../../config/contact';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import './DataGuidePage.css';
+import Sururu from '../../components/public/Sururu';
 
 // "Entenda os dados": de onde vêm as faixas de referência, o que os dados não
 // dizem e perguntas frequentes. As faixas medidas saem de WATER_PARAMS
@@ -138,7 +139,7 @@ const DataGuidePage = () => {
   return (
     <div className="public-page-container guide-page">
       <header className="guide-header page-hero text-center">
-        <h1 className="gradient-text page-title">Entenda os <span className="page-hl">dados</span></h1>
+        <h1 className="gradient-text page-title"><Sururu />Entenda os <span className="page-hl">dados</span></h1>
         <p className="subtitle mx-auto">
           O que a boia mede, de onde vêm as faixas de referência e o que esses números não dizem.
         </p>

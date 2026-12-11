@@ -1,8 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Compass } from 'lucide-react';
 import { usePageMeta } from '../../hooks/usePageMeta';
 import { useNoIndex } from '../../hooks/useNoIndex';
+import Sururu from '../../components/public/Sururu';
 import '../../components/Hero.css'; // .hero-btn
 import './PublicNotFoundPage.css';
 
@@ -15,12 +15,16 @@ const PublicNotFoundPage = () => {
   useNoIndex('noindex');
 
   return (
-    // Tela cheia com a ilustração do farol ao fundo, como o hero da Home
-    // (sem parallax nem animação).
+    // Tela cheia com a ilustração do farol ao fundo, como o hero da Home.
+    // No centro, o "404" grande com o sururuzinho no lugar do zero.
     <section className="not-found-public">
       <div className="not-found-content">
-        <span className="not-found-icon" aria-hidden="true"><Compass size={40} /></span>
-        <p className="not-found-code">404</p>
+        <p className="not-found-code">Erro 404</p>
+        <div className="not-found-cena" aria-hidden="true">
+          <span className="not-found-digito">4</span>
+          <span className="not-found-palco"><Sururu className="sururu-404" /></span>
+          <span className="not-found-digito">4</span>
+        </div>
         <h1>Página não encontrada</h1>
         <p className="not-found-text">
           O endereço <code>{pathname}</code> não existe ou mudou de lugar.

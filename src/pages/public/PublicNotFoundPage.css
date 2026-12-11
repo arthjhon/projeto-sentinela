@@ -38,8 +38,57 @@
   text-align: center;
 }
 
-.not-found-icon {
-  color: var(--cyan);
+/* "4 · sururu · 4": os dígitos grandes e apagados, o mascote no lugar do
+   zero, sentado numa sombra oval (como uma ilustração de 404). */
+.not-found-cena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 1.5rem);
+  margin: 0.25rem 0 0.75rem;
+  user-select: none;
+}
+
+.not-found-digito {
+  font-family: var(--font-mono);
+  font-size: clamp(8rem, 27vw, 17rem);
+  font-weight: 800;
+  line-height: 0.8;
+  background: linear-gradient(in oklch to bottom, rgba(205, 222, 255, 0.62), rgba(205, 222, 255, 0.14));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.not-found-palco {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: clamp(150px, 24vw, 230px);
+  padding-bottom: 0.5rem;
+}
+
+/* sombra/chão oval embaixo do mascote */
+.not-found-palco::before {
+  content: '';
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: 0;
+  height: 30%;
+  border-radius: 50%;
+  background: radial-gradient(in oklch closest-side, rgba(150, 190, 255, 0.34), rgba(42, 216, 255, 0.12) 65%, transparent);
+}
+
+/* O mascote grande: deixa de ficar preso ao filete do título. */
+.sururu.sururu-404 {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  height: clamp(120px, 19vw, 190px);
+  aspect-ratio: 92 / 96;
 }
 
 .not-found-code {

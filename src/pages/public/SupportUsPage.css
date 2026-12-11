@@ -19,21 +19,6 @@
   gap: 1.25rem;
 }
 
-.support-heart-wrap {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(239, 68, 68, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: pulse-heart 2.4s ease-in-out infinite;
-}
-
-@keyframes pulse-heart {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
-  50%       { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
-}
 
 .support-subtitle {
   font-size: 1rem;
