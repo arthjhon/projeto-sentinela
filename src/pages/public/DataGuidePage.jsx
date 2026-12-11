@@ -227,7 +227,7 @@ const DataGuidePage = () => {
       </section>
 
       <section className="guide-section" aria-labelledby="guide-faq">
-        <h2 id="guide-faq" className="guide-title guide-faq-title">Perguntas <span className="guide-destaque">frequentes</span></h2>
+        <h2 id="guide-faq" className="guide-title guide-faq-title">Perguntas frequentes</h2>
         <div className="guide-faq">
           {FAQ.map((item) => (
             <details key={item.q} className="guide-faq-item">

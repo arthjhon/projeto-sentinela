@@ -246,32 +246,25 @@
   background: linear-gradient(160deg, #0f1a4a 0%, #0b1238 60%, #0a0c2e 100%);
   background: linear-gradient(160deg in oklch, #0f1a4a 0%, #0b1238 60%, #0a0c2e 100%);
 }
-.guide-limits::before,
-.guide-limits::after {
+/* Cantos: traço fino em degradê, amarelo no canto passando ao ciano e
+   sumindo ao longo da borda. Um anel do tamanho do card (máscara deixa só
+   a borda) pintado por dois degradês radiais, um em cada canto. */
+.guide-limits::before {
   content: '';
   position: absolute;
-  width: 64px;
-  height: 64px;
+  inset: -1px;
+  padding: 2px;
+  border-radius: inherit;
   pointer-events: none;
-  border: 5px solid rgba(245, 198, 16, 0.95);
-}
-.guide-limits::before {
-  top: -1px;
-  left: -1px;
-  border-right: 0;
-  border-bottom: 0;
-  border-top-left-radius: var(--gl-raio);
-  -webkit-mask: radial-gradient(circle 66px at 0 0, #000 35%, transparent 100%);
-  mask: radial-gradient(circle 66px at 0 0, #000 35%, transparent 100%);
-}
-.guide-limits::after {
-  right: -1px;
-  bottom: -1px;
-  border-left: 0;
-  border-top: 0;
-  border-bottom-right-radius: var(--gl-raio);
-  -webkit-mask: radial-gradient(circle 66px at 100% 100%, #000 35%, transparent 100%);
-  mask: radial-gradient(circle 66px at 100% 100%, #000 35%, transparent 100%);
+  background:
+    radial-gradient(circle 150px at 0 0, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%),
+    radial-gradient(circle 150px at 100% 100%, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%);
+  background:
+    radial-gradient(in oklch circle 150px at 0 0, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%),
+    radial-gradient(in oklch circle 150px at 100% 100%, rgba(245, 198, 16, 1) 0%, rgba(245, 198, 16, 1) 22%, rgba(42, 216, 255, 0.95) 58%, rgba(42, 216, 255, 0) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 
 .guide-limits .guide-title {
@@ -303,17 +296,19 @@
 }
 
 /* ── Perguntas frequentes ───────────────────── */
-/* Título com sublinhado em degradê do ciano para o amarelo. */
+/* Título em branco 70%, com sublinhado em degradê do ciano para o amarelo
+   com metade da largura do texto (display: table encolhe o h2 ao texto). */
 .guide-title.guide-faq-title {
-  display: block;
-  margin-bottom: 2rem;
+  display: table;
+  margin: 0 auto 2rem;
   font-size: clamp(1.4rem, 3vw, 2rem);
   text-align: center;
+  color: rgba(255, 255, 255, 0.7);
 }
 .guide-faq-title::after {
   content: '';
   display: block;
-  width: 96px;
+  width: 50%;
   height: 4px;
   margin: 0.85rem auto 0;
   border-radius: 4px;
