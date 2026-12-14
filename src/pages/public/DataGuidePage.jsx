@@ -104,7 +104,7 @@ const FAQ = [
     q: 'Os dados são abertos?',
     a: (
       <>
-        As leituras ao vivo são públicas no <Link to="/monitoramento">Monitoramento</Link>, e o código do projeto é aberto no
+        As leituras ao vivo são públicas no <Link to="/monitoramento">Monitoramento</Link>, e o código do projeto é público no
         GitHub. O download do histórico está nos planos.
       </>
     ),
