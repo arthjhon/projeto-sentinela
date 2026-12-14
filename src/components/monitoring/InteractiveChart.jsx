@@ -42,7 +42,8 @@ export default function InteractiveChart({ history, paused, onTogglePause }) {
               formatter={(v, nome, item) => [formatParam(item.dataKey, v), nome]} />
             {WATER_PARAMS.filter(p => visible[p.key]).map(p => (
               <Line key={p.key} type="monotone" dataKey={p.key} name={p.label} stroke={p.color}
-                strokeWidth={3} dot={false} connectNulls isAnimationActive={false} />
+                strokeWidth={3} dot={false} connectNulls isAnimationActive={false}
+                style={{ filter: `drop-shadow(0 0 5px ${p.color})` }} /* brilho neon */ />
             ))}
             <Brush dataKey="time" height={22} stroke="rgba(42,216,255,0.55)" fill="rgba(15,26,74,0.6)" travellerWidth={8} />
           </LineChart>

@@ -46,7 +46,8 @@ export default function ThresholdLineChart({ history }) {
             <Tooltip labelStyle={{ color: '#8aa0b6' }}
               contentStyle={{ background: '#0b1238', color: '#e6f0fa', border: '1px solid rgba(70,120,255,0.35)', borderRadius: 10, fontSize: 13 }}
               separator=": " formatter={v => [formatParam(key, v), p.label]} />
-            <Area type="monotone" dataKey={key} stroke={p.color} strokeWidth={3} fill={`url(#faixa-${key})`} fillOpacity={1} dot={false} connectNulls />
+            <Area type="monotone" dataKey={key} stroke={p.color} strokeWidth={3} fill={`url(#faixa-${key})`} fillOpacity={1} dot={false} connectNulls
+              style={{ filter: `drop-shadow(0 0 5px ${p.color})` }} /* brilho neon */ />
           </AreaChart>
         </ResponsiveContainer>
       )}
