@@ -1,6 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, Instagram, TrendingUp, Cpu, Cloud, Wrench, Wifi, Building2, ArrowRight, Handshake, FlaskConical, Users, Megaphone } from 'lucide-react';
-import { CONTACT_EMAIL, INSTAGRAM } from '../../config/contact';
+import {
+  Mail, Instagram, Cpu, Cloud, Wrench, Wifi, Building2, ArrowRight, Handshake, FlaskConical, Users, Megaphone,
+  MapPin, Anchor, Sun, MessageCircle, FileText, CheckCircle2, Share2, BookOpen, Activity, Github,
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CONTACT_EMAIL, INSTAGRAM, GITHUB_URL } from '../../config/contact';
 import { getSetting, FUNDING_GOAL_KEY } from '../../services/settings';
 import { useDiasMonitorados } from '../../hooks/useDiasMonitorados';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -8,10 +12,14 @@ import './SupportUsPage.css';
 import { Skeleton } from '../../components/Skeleton';
 import Sururu from '../../components/public/Sururu';
 
+// Página Apoie (revisão dez/2026). Regras de comunicação do projeto: estágio
+// real (protótipo em bancada, sem instalação em campo), nada de falar pelos
+// parceiros, nada de prometer contrapartida que ainda não existe.
+
 const IMPACT_STATS = [
-  { value: 'P&D',  label: 'Fase Atual' },
-  { value: '1',    label: 'Boia Protótipo' },
-  { value: '5',    label: 'Parâmetros Planejados' },
+  { value: 'P&D', label: 'Fase atual' },
+  { value: '1', label: 'Boia protótipo' },
+  { value: '3 + 2', label: 'Parâmetros medidos + a caminho' },
 ];
 
 // Sem canal oficial de doação (conta da empresa), a barra de meta não aparece,
@@ -21,42 +29,104 @@ const DOACOES_ABERTAS = false;
 
 const brl = (n) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 
+// Do que o projeto precisa agora, em ordem de importância. O primeiro é o
+// gargalo real: sem análises de referência não há calibração rastreável.
+const NECESSIDADES = [
+  {
+    icon: <FlaskConical size={22} />,
+    color: 'var(--primary)',
+    title: 'Laboratório parceiro',
+    desc: 'Análises de referência de pH, turbidez e oxigênio dissolvido para calibrar os sensores e validar as leituras da boia.',
+    prioridade: true,
+  },
+  {
+    icon: <MapPin size={22} />,
+    color: 'var(--success)',
+    title: 'Ponto de instalação na Mundaú',
+    desc: 'Píer, marina, cooperativa ou propriedade às margens da lagoa, com acesso e segurança para instalar e visitar a boia.',
+  },
+  {
+    icon: <Anchor size={22} />,
+    color: '#38bdf8',
+    title: 'Apoio em campo',
+    desc: 'Barco e acompanhamento de quem conhece a lagoa nos dias de instalação, coleta e manutenção.',
+  },
+  {
+    icon: <Sun size={22} />,
+    color: 'var(--warning)',
+    title: 'Componentes',
+    desc: 'Sensores próprios para ficar dentro d’água, energia solar e baterias para as próximas boias.',
+  },
+];
+
 const FUNDING_ITEMS = [
   {
     icon: <Cpu size={22} />,
     color: 'var(--warning)',
     title: 'Equipamentos e sensores',
-    desc: 'ESP32, sensores de pH, turbidez, temperatura, oxigênio dissolvido e componentes eletrônicos.',
+    desc: 'Placas eletrônicas e sensores de temperatura, pH e turbidez, e os próximos: oxigênio dissolvido e salinidade.',
   },
   {
     icon: <Wifi size={22} />,
     color: 'var(--primary)',
     title: 'Conexão das boias',
-    desc: 'Chips 4G/LTE (SIM7600) e planos de dados para transmissão contínua das boias em campo.',
+    desc: 'Modem 4G e plano de dados para a boia enviar as leituras de dentro da lagoa.',
   },
   {
     icon: <Cloud size={22} />,
     color: '#818cf8',
-    title: 'Servidores e dados na nuvem',
-    desc: 'Hospedagem, banco de dados em nuvem (Supabase / InfluxDB) e broker MQTT.',
+    title: 'Servidor e dados',
+    desc: 'Servidor e armazenamento do histórico das leituras, que ficam públicas no site.',
   },
   {
     icon: <Wrench size={22} />,
     color: 'var(--success)',
     title: 'Manutenção em campo',
-    desc: 'Baterias, case IP67, deslocamentos para instalação e substituição de componentes nas lagoas.',
+    desc: 'Baterias, caixa estanque e flutuador, deslocamentos para instalar e trocar componentes nas lagoas.',
   },
 ];
+
+const PASSOS = [
+  { icon: <MessageCircle size={20} />, title: 'Conversa', desc: 'Você conta como quer apoiar; a gente explica o estágio do projeto e o que faz sentido agora.' },
+  { icon: <FileText size={20} />, title: 'Proposta por escrito', desc: 'O que cada lado oferece e o que espera, inclusive como o apoio será citado.' },
+  { icon: <CheckCircle2 size={20} />, title: 'Acordo registrado', desc: 'Só depois disso o apoio aparece nos canais do projeto.' },
+];
+
+/** Compartilhar a página: menu nativo do celular, ou copia o link. */
+function BotaoCompartilhar() {
+  const [copiado, setCopiado] = useState(false);
+  async function compartilhar() {
+    const url = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Apoie o Projeto Sentinela', url });
+        return;
+      }
+      await navigator.clipboard.writeText(url);
+      setCopiado(true);
+      setTimeout(() => setCopiado(false), 2500);
+    } catch {
+      // compartilhamento cancelado ou sem permissão: nada a fazer
+    }
+  }
+  return (
+    <button type="button" className="contact-cta contact-cta-secundario" onClick={compartilhar}>
+      <Share2 size={16} aria-hidden="true" />
+      {copiado ? 'Link copiado' : 'Compartilhar esta página'}
+    </button>
+  );
+}
 
 const SupportUsPage = () => {
   usePageMeta(
     'Apoie — Projeto Sentinela',
-    'Como empresas, laboratórios, comunidades e órgãos públicos podem apoiar o monitoramento das lagoas Mundaú e Manguaba.',
+    'Como laboratórios, empresas, comunidades e órgãos públicos podem apoiar o monitoramento das lagoas Mundaú e Manguaba.',
   );
-  // 5.3 — dias monitorados (sempre dado real do Influx)
+
+  // dias desde a primeira leitura gravada (testes em bancada; a boia ainda não foi instalada na lagoa)
   const { dias, carregando: carregandoDias } = useDiasMonitorados();
 
-  // 5.4 — meta de financiamento, configurada no painel admin
+  // meta de financiamento, configurada no painel admin
   const [funding, setFunding] = useState(null);
   useEffect(() => {
     if (!DOACOES_ABERTAS) return undefined;
@@ -77,14 +147,13 @@ const SupportUsPage = () => {
     ? Math.min(100, Math.round((funding.arrecadado / funding.meta) * 100))
     : 0;
 
-  // dias entra como stat dinâmica junto das fixas
   const stats = [
     ...IMPACT_STATS,
     {
       value: carregandoDias
         ? <Skeleton className="skeleton-inline" w="2.4ch" h="0.9em" />
         : dias == null ? '—' : dias.toLocaleString('pt-BR'),
-      label: 'Dias Monitorados',
+      label: 'Dias de testes em bancada',
     },
   ];
 
@@ -96,7 +165,8 @@ const SupportUsPage = () => {
         <h1 className="gradient-text page-title"><Sururu />Apoie a <span className="page-hl">Proteção</span> das Lagoas</h1>
         <p className="support-subtitle">
           O Projeto Sentinela é feito por estudantes da UMJ, com apoio do Programa Centelha 3 Alagoas.
-          Parcerias com empresas, instituições e comunidades do estuário ajudam a levar mais sensores e mais presença às lagoas Mundaú e Manguaba.
+          Hoje temos uma boia protótipo em testes. Parcerias com laboratórios, empresas, comunidades e órgãos públicos
+          ajudam a levá-la para a lagoa e a colocar mais sensores na Mundaú e na Manguaba.
         </p>
 
         <div className="impact-stats">
@@ -108,7 +178,7 @@ const SupportUsPage = () => {
           ))}
         </div>
 
-        {/* 5.4 — barra de meta: com doações abertas e meta > 0 definida no painel */}
+        {/* barra de meta: com doações abertas e meta > 0 definida no painel */}
         {DOACOES_ABERTAS && funding?.meta > 0 && (
           <div className="funding-goal glass">
             <div className="funding-goal-head">
@@ -123,25 +193,46 @@ const SupportUsPage = () => {
         )}
       </div>
 
-      {/* ── O que financia ───────────────────── */}
-      <div className="funding-section animate-fade-in">
-        <h2 className="section-subtitle text-center">O que seu apoio viabiliza</h2>
+      {/* ── Do que precisamos agora ──────────── */}
+      <section className="funding-section" aria-labelledby="apoie-precisamos">
+        <h2 id="apoie-precisamos" className="section-subtitle text-center">Do que precisamos agora</h2>
         <div className="funding-grid">
-          {FUNDING_ITEMS.map((item, i) => (
-            <div key={i} className="funding-card glass">
+          {NECESSIDADES.map((item) => (
+            <div key={item.title} className={`funding-card glass${item.prioridade ? ' is-prioridade' : ''}`}>
+              <div className="funding-icon" style={{ color: item.color, background: `color-mix(in srgb, ${item.color} 10%, transparent)` }}>
+                {item.icon}
+              </div>
+              <div>
+                <h3 className="funding-card-titulo">
+                  {item.title}
+                  {item.prioridade && <span className="apoie-prioridade">prioridade</span>}
+                </h3>
+                <p>{item.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── O que financia ───────────────────── */}
+      <section className="funding-section" aria-labelledby="apoie-viabiliza">
+        <h2 id="apoie-viabiliza" className="section-subtitle text-center">O que seu apoio viabiliza</h2>
+        <div className="funding-grid">
+          {FUNDING_ITEMS.map((item) => (
+            <div key={item.title} className="funding-card glass">
               {/* color-mix: "var(--warning)18" não é cor válida, e só o ícone com
                   cor fixa (#818cf8) ganhava fundo */}
               <div className="funding-icon" style={{ color: item.color, background: `color-mix(in srgb, ${item.color} 10%, transparent)` }}>
                 {item.icon}
               </div>
               <div>
-                <h4>{item.title}</h4>
+                <h3 className="funding-card-titulo">{item.title}</h3>
                 <p>{item.desc}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
       {/* ── Formas de apoiar ─────────────────── */}
       <div className="support-ways">
@@ -185,57 +276,91 @@ const SupportUsPage = () => {
             </li>
           </ul>
 
-          <p className="support-note">
-            O projeto ainda não recebe doações em dinheiro. Quando houver um canal oficial, ele será publicado aqui.
-          </p>
+          <a href="#contato" className="apoie-ir-contato">Fale com a gente <ArrowRight size={15} aria-hidden="true" /></a>
         </div>
 
-        {/* Parceria */}
+        {/* Empresas: apoio em equipamentos, serviços e conhecimento */}
         <div className="support-panel glass">
-          <div className="panel-badge corp-badge">Patrocínio</div>
+          <div className="panel-badge corp-badge">Empresas</div>
           <Building2 size={32} color="var(--warning)" style={{ marginBottom: '1rem' }} />
-          <h2>Parceria com empresas</h2>
+          <h2>Apoio de empresas</h2>
           <p className="panel-desc">
-            Empresas parceiras têm visibilidade na plataforma, nos materiais acadêmicos e nos relatórios técnicos publicados pela UMJ.
+            Empresas podem apoiar com equipamentos, serviços ou conhecimento técnico. Como o apoio é citado nos canais
+            do projeto é combinado caso a caso, por escrito.
           </p>
 
           <ul className="benefits-list">
-            <li>
-              <div className="benefit-icon" style={{ color: 'var(--success)', background: 'rgba(16,185,129,0.1)' }}>
-                <TrendingUp size={18} />
-              </div>
-              <div>
-                <strong>Logo no site do projeto</strong>
-                <p>Visibilidade permanente na plataforma pública do projeto.</p>
-              </div>
-            </li>
             <li>
               <div className="benefit-icon" style={{ color: 'var(--warning)', background: 'rgba(245,158,11,0.1)' }}>
                 <Cpu size={18} />
               </div>
               <div>
-                <strong>Doação de equipamentos</strong>
-                <p>Empresas de IoT, energia solar ou eletrônica podem apoiar fornecendo componentes.</p>
+                <strong>Equipamentos e componentes</strong>
+                <p>Sensores, eletrônica, energia solar e baterias para as próximas boias.</p>
+              </div>
+            </li>
+            <li>
+              <div className="benefit-icon" style={{ color: 'var(--success)', background: 'rgba(16,185,129,0.1)' }}>
+                <Wrench size={18} />
+              </div>
+              <div>
+                <strong>Serviços</strong>
+                <p>Conectividade, fabricação de peças, transporte e apoio logístico nas lagoas.</p>
               </div>
             </li>
           </ul>
 
-          {CONTACT_EMAIL ? (
-            <a href={`mailto:${CONTACT_EMAIL}`} className="contact-cta">
+          <a href="#contato" className="apoie-ir-contato">Fale com a gente <ArrowRight size={15} aria-hidden="true" /></a>
+        </div>
+      </div>
+
+      <p className="support-note apoie-nota-doacao">
+        O projeto ainda não recebe doações em dinheiro. Quando houver um canal oficial, ele será publicado aqui.
+      </p>
+
+      {/* ── Como funciona uma parceria ───────── */}
+      <section className="funding-section" aria-labelledby="apoie-como">
+        <h2 id="apoie-como" className="section-subtitle text-center">Como funciona uma parceria</h2>
+        <ol className="apoie-passos">
+          {PASSOS.map((p, i) => (
+            <li key={p.title} className="apoie-passo glass">
+              <span className="apoie-passo-num" aria-hidden="true">{i + 1}</span>
+              <span className="apoie-passo-icone" aria-hidden="true">{p.icon}</span>
+              <h3>{p.title}</h3>
+              <p>{p.desc}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* ── Contato ──────────────────────────── */}
+      <section id="contato" className="apoie-contato glass" aria-labelledby="apoie-contato-titulo">
+        <h2 id="apoie-contato-titulo">Vamos conversar?</h2>
+        <p className="apoie-contato-texto">
+          Conte quem você é, como gostaria de apoiar e, se for o caso, de qual lugar das lagoas está falando.
+        </p>
+        <div className="apoie-contato-botoes">
+          {CONTACT_EMAIL && (
+            <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Apoio ao Projeto Sentinela')}`} className="contact-cta">
               <Mail size={16} aria-hidden="true" />
               {CONTACT_EMAIL}
-              <ArrowRight size={15} aria-hidden="true" />
-            </a>
-          ) : (
-            <a href={INSTAGRAM.url} className="contact-cta" target="_blank" rel="noopener noreferrer">
-              <Instagram size={16} aria-hidden="true" />
-              Fale com a gente no Instagram
-              <ArrowRight size={15} aria-hidden="true" />
             </a>
           )}
+          <a href={INSTAGRAM.url} className="contact-cta" target="_blank" rel="noopener noreferrer">
+            <Instagram size={16} aria-hidden="true" />
+            Seguir {INSTAGRAM.handle}
+          </a>
+          <BotaoCompartilhar />
         </div>
 
-      </div>
+        <div className="apoie-transparencia">
+          <span>Quer conferir antes?</span>
+          <Link to="/monitoramento"><Activity size={14} aria-hidden="true" /> Dados ao vivo</Link>
+          <Link to="/entenda"><BookOpen size={14} aria-hidden="true" /> Entenda os dados</Link>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"><Github size={14} aria-hidden="true" /> Código no GitHub</a>
+        </div>
+      </section>
+
     </div>
   );
 };

@@ -42,9 +42,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1.25rem 2rem;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem 0.9rem;
   border-radius: 14px;
-  min-width: 130px;
+  min-width: 0;
   border: 1px solid rgba(0, 240, 255, 0.12);
 }
 
@@ -57,12 +59,18 @@
 }
 
 .impact-label {
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   color: var(--text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin-top: 0.4rem;
+  letter-spacing: 0.5px;
+  line-height: 1.45;
   text-align: center;
+  text-wrap: balance;
+  /* Espaço fixo de 2 linhas: os números ficam na mesma altura em todos os cards */
+  min-height: calc(2 * 1.45em);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ── What it funds ────────────────────────── */
@@ -102,7 +110,12 @@
   justify-content: center;
 }
 
-.funding-card h4 {
+.funding-card h4,
+.funding-card-titulo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 0.3rem;
@@ -301,3 +314,112 @@
   font-weight: 600;
   color: var(--text-muted);
 }
+
+
+/* ── Revisão dez/2026: necessidades, parceria e contato ──────────────── */
+/* Gargalo atual em destaque: contorno ciano e selo "prioridade". */
+.funding-card.is-prioridade { border-color: rgba(42, 216, 255, 0.45); }
+.apoie-prioridade {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  border: 1px solid rgba(42, 216, 255, 0.45);
+  background: rgba(42, 216, 255, 0.08);
+}
+
+/* Link dos painéis para a seção de contato */
+.apoie-ir-contato {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+}
+.apoie-ir-contato:hover { text-decoration: underline; text-shadow: none; }
+
+/* Aviso de doação, agora fora dos painéis e valendo para os dois */
+.apoie-nota-doacao { margin: -2.5rem auto 0; max-width: 620px; text-align: center; }
+
+/* Como funciona uma parceria: três passos numerados */
+.apoie-passos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.apoie-passo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: 14px;
+}
+.apoie-passo-num {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: rgba(245, 198, 16, 0.35);
+}
+.apoie-passo-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--cyan);
+  background: rgba(42, 216, 255, 0.1);
+}
+.apoie-passo h3 { margin: 0; font-size: 0.95rem; font-weight: 600; color: #fff; }
+.apoie-passo p { margin: 0; font-size: 0.83rem; line-height: 1.55; color: var(--text-muted); }
+
+/* Contato final */
+.apoie-contato {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.75rem;
+  border-radius: 20px;
+  text-align: center;
+  scroll-margin-top: 110px;
+}
+.apoie-contato h2 { margin: 0; font-size: 1.3rem; color: #fff; }
+.apoie-contato-texto { margin: 0; max-width: 560px; font-size: 0.9rem; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
+.apoie-contato-botoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+.apoie-contato-botoes .contact-cta { min-height: 44px; cursor: pointer; font-family: inherit; }
+.contact-cta-secundario { color: rgba(255, 255, 255, 0.85); border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.04); }
+.apoie-transparencia {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.apoie-transparencia a { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--primary); text-decoration: none; }
+.apoie-transparencia a:hover { text-decoration: underline; text-shadow: none; }
+
+@media (max-width: 700px) {
+  .apoie-passos { grid-template-columns: 1fr; }
+  .apoie-nota-doacao { margin-top: -1.75rem; }
+}
+
+/* "3 + 2" não pode quebrar no meio */
+.impact-value { white-space: nowrap; }
