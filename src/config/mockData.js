@@ -61,6 +61,14 @@ let cached = null;   // último resultado de estadoMockMode (null = ainda não l
 let pending = null;
 
 function loadMockMode() {
+  // Só no servidor de desenvolvimento: VITE_MOCK_MODE=1 no .env.local liga os
+  // dados simulados sem ler o banco (para ver o painel cheio no localhost sem
+  // Supabase rodando). No build de produção import.meta.env.DEV é false.
+  if (import.meta.env.DEV && import.meta.env.VITE_MOCK_MODE === '1') {
+    cached = estadoMockMode({ ok: true, value: { ativo: true } });
+    pending = Promise.resolve(cached);
+    return pending;
+  }
   if (!pending) {
     pending = getSetting(MOCK_MODE_KEY, { ativo: false })
       .then(value => { cached = estadoMockMode({ ok: true, value }); return cached; })
