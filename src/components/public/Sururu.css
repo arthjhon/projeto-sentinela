@@ -1,7 +1,7 @@
 /* Sururuzinho sentado no filete do título (ver Sururu.jsx).
    .sururu         posição no filete + inclinação para o cursor
    .sururu-img     corpo e casca (aberta) ou casca fechada; nela rodam a
-                   queda, o pulinho e o giro
+                   queda, o pulinho, o fechar e o abrir
    .sururu-mao     a mão que acena (camada própria, gira no ombro)
    .sururu-brilho  o sinal amarelo ao lado da mão
    .sururu-olhos   recorte no formato dos olhos (máscara); dentro dele a
@@ -22,8 +22,66 @@
   cursor: pointer;
   transform: rotate(var(--sururu-inclina));
   transform-origin: 50% 90%;
-  transition: transform 0.35s ease-out;
+  /* deslocamento do arrasto (--sururu-x no filete, --sururu-y para cima) */
+  translate: var(--sururu-x, 0px) var(--sururu-y, 0px);
+  transition: transform 0.35s ease-out, translate 0.2s ease-out;
 }
+
+/* Arrastável (nos títulos): mãozinha de pegar; no toque, o dedo sobre ele
+   o arrasta (em volta, a página rola normal). */
+.sururu.sururu-arrasta { cursor: grab; touch-action: none; user-select: none; }
+/* Sendo carregado: segue o ponteiro (sem atraso) e a inclinação responde
+   rápido. */
+.sururu.is-arrastando {
+  cursor: grabbing;
+  translate: var(--sururu-x, 0px) calc(var(--sururu-y, 0px) - 6px);
+  transition: transform 0.12s ease-out;
+}
+/* Solto no ar: cai de volta no filete acelerando (como a gravidade), no
+   tempo de queda livre calculado no Sururu.jsx. */
+.sururu.is-caindo {
+  transition: transform 0.35s ease-out, translate var(--sururu-queda, 300ms) cubic-bezier(0.45, 0, 1, 0.55);
+}
+
+/* Casca fechada pelo clique (fica assim até outro clique ou 5 s) ou na
+   soneca. Também vale para quem pediu menos movimento, sem a animação. */
+.sururu:is(.is-fechado, .is-dormindo, .is-protegido) .sururu-img {
+  background-image: url('/mascote/sururu-fechado.png');
+  background-image: image-set(url('/mascote/sururu-fechado.webp') type('image/webp'), url('/mascote/sururu-fechado.png') type('image/png'));
+}
+.sururu:is(.is-fechado, .is-dormindo, .is-protegido, .is-abrindo) :is(.sururu-mao, .sururu-brilho),
+.sururu:is(.is-fechado, .is-dormindo, .is-protegido) .sururu-olhos { opacity: 0; }
+
+/* Bolhinhas (sobem ao abrir a casca) e "z z z" (soneca): escondidos fora
+   desses momentos. Ficam fora da .sururu-img para não girar com a casca. */
+.sururu-bolhas, .sururu-zzz { position: absolute; inset: 0; pointer-events: none; }
+.sururu-bolhas i {
+  position: absolute;
+  bottom: 52%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(170, 225, 255, 0.85);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 18%, rgba(42, 216, 255, 0.12) 45%, transparent 70%);
+  opacity: 0;
+}
+.sururu-bolhas i:nth-child(2) { width: 5px; height: 5px; left: 38%; }
+.sururu-bolhas i:nth-child(3) { width: 9px; height: 9px; left: 60%; }
+.sururu-zzz i {
+  position: absolute;
+  top: 18%;
+  left: 74%;
+  font: 700 11px/1 var(--font-mono);
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 6px rgba(42, 216, 255, 0.6);
+  opacity: 0;
+}
+.sururu-zzz i:nth-child(2) { font-size: 14px; }
+.sururu-zzz i:nth-child(3) { font-size: 17px; }
+/* menos movimento: um "z" parado basta para dizer que está dormindo */
+.sururu.is-dormindo .sururu-zzz i:nth-child(3) { opacity: 1; }
 
 .sururu-img,
 .sururu-mao,
@@ -94,10 +152,31 @@
   .sururu.is-pulinho :is(.sururu-mao, .sururu-brilho) { animation: sururuSomePulinho 1.2s linear both; }
   .sururu.is-pulinho .sururu-olhos { animation: sururuOlhosPulinho 1.2s linear both; }
 
-  /* Clique/toque: fecha, gira no ar e abre de novo. */
-  .sururu.is-giro .sururu-img { animation: sururuGiro 1.1s ease-in-out; }
-  .sururu.is-giro :is(.sururu-mao, .sururu-brilho) { animation: sururuSomeGiro 1.1s linear both; }
-  .sururu.is-giro .sururu-olhos { animation: sururuOlhosGiro 1.1s linear both; }
+  /* Clique/toque: fecha a casca com um apertão e fica fechado; ao abrir,
+     dá um pop e segue para o aceno. */
+  .sururu.is-fechado .sururu-img { animation: sururuFecha 0.4s ease-out both; }
+  .sururu.is-fechado .sururu-olhos { animation: sururuOlhosFecha 0.4s linear both; }
+  .sururu.is-abrindo .sururu-img { animation: sururuAbre 0.5s ease-out; }
+  .sururu.is-abrindo .sururu-olhos { animation: sururuOlhosAbre 0.5s linear both; }
+
+  /* Soneca: fecha devagar e solta "z" subindo, um atrás do outro. */
+  .sururu.is-dormindo .sururu-img { animation: sururuFecha 0.7s ease-in-out both; }
+  .sururu.is-dormindo .sururu-olhos { animation: sururuOlhosFecha 0.7s linear both; }
+  .sururu.is-dormindo .sururu-zzz i { animation: sururuZzz 2.4s ease-out infinite; }
+  .sururu.is-dormindo .sururu-zzz i:nth-child(2) { animation-delay: 0.8s; }
+  .sururu.is-dormindo .sururu-zzz i:nth-child(3) { animation-delay: 1.6s; }
+
+  /* Ao abrir a casca (o aceno vem logo depois de abrir), bolhinhas sobem. */
+  .sururu.is-aceno .sururu-bolhas i { animation: sururuBolha 1.4s ease-out both; }
+  .sururu.is-aceno .sururu-bolhas i:nth-child(2) { animation-delay: 0.18s; }
+  .sururu.is-aceno .sururu-bolhas i:nth-child(3) { animation-delay: 0.32s; }
+
+  /* Solto no ar: fecha a casca rapidinho e cai fechado (abre ao pousar). */
+  .sururu.is-protegido .sururu-img { animation: sururuFecha 0.2s ease-out both; }
+  .sururu.is-protegido .sururu-olhos { animation: sururuOlhosFecha 0.2s linear both; }
+
+  /* Solto depois do arrasto: assenta na linha com um quique. */
+  .sururu.is-pousando { animation: sururuPouso 0.45s ease-out; }
 
   /* Depois de abrir: acena com a mão e o sinal amarelo aparece. */
   .sururu.is-aceno .sururu-mao { animation: sururuAceno 0.9s ease-in-out both; }
@@ -134,18 +213,41 @@
   58%, 100%  { opacity: 0; }
 }
 
-@keyframes sururuGiro {
-  0%   { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(0deg); }
-  12%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) scale(1.1, 0.88); animation-timing-function: ease-out; }
-  45%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(-38px) rotate(360deg); animation-timing-function: ease-in; }
-  70%  { background-image: url('/mascote/sururu-fechado.webp'); transform: translateY(0) rotate(360deg) scale(1.08, 0.92); }
-  82%  { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(360deg) scale(1.06); }
-  100% { background-image: url('/mascote/sururu-base.webp'); transform: translateY(0) rotate(360deg) scale(1); }
+@keyframes sururuFecha {
+  0%   { background-image: url('/mascote/sururu-base.webp'); transform: scale(1); }
+  40%  { background-image: url('/mascote/sururu-base.webp'); transform: scale(1.08, 0.9); }
+  50%  { background-image: url('/mascote/sururu-fechado.webp'); transform: scale(0.94, 1.06); }
+  100% { background-image: url('/mascote/sururu-fechado.webp'); transform: scale(1); }
 }
 
-@keyframes sururuSomeGiro {
-  0%, 6%     { opacity: 1; }
-  12%, 100%  { opacity: 0; }
+@keyframes sururuAbre {
+  0%   { background-image: url('/mascote/sururu-fechado.webp'); transform: scale(1); }
+  40%  { background-image: url('/mascote/sururu-fechado.webp'); transform: scale(1.08, 0.9); }
+  55%  { background-image: url('/mascote/sururu-base.webp'); transform: scale(1.1); }
+  100% { background-image: url('/mascote/sururu-base.webp'); transform: scale(1); }
+}
+
+/* Bolhinha: nasce na casca, sobe balançando e some. */
+@keyframes sururuBolha {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  15%  { opacity: 1; transform: translate(-2px, -6px) scale(1); }
+  50%  { transform: translate(3px, -22px) scale(1); }
+  85%  { opacity: 0.8; }
+  100% { opacity: 0; transform: translate(-2px, -40px) scale(1.15); }
+}
+
+/* "z" da soneca: sobe na diagonal e some. */
+@keyframes sururuZzz {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  20%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(14px, -26px) scale(1.1); }
+}
+
+/* Quique ao pousar no filete (no próprio mascote, sem mexer na casca). */
+@keyframes sururuPouso {
+  0%   { scale: 1.1 0.86; }
+  45%  { scale: 0.95 1.06; }
+  100% { scale: 1 1; }
 }
 
 /* Aceno: a mão aparece e balança duas vezes. */
@@ -178,8 +280,12 @@
   92%, 100% { opacity: 1; }
 }
 
-@keyframes sururuOlhosGiro {
-  0%, 8%    { opacity: 1; }
-  12%, 80%  { opacity: 0; }
-  82%, 100% { opacity: 1; }
+@keyframes sururuOlhosFecha {
+  0%, 44%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes sururuOlhosAbre {
+  0%, 52%   { opacity: 0; }
+  56%, 100% { opacity: 1; }
 }
