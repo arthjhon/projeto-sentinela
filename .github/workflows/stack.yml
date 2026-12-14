@@ -2,7 +2,7 @@ name: Data stack
 
 # Valida a stack de dados (infra/stack) e a publica na VM da UMJ via
 # rsync (chave 1, rrsync -wo) + ssh (chave 2, forced command stack-deploy.sh).
-# Runbook: infra/README.md ("Stack de dados na VM"). Os segredos de deploy
+# Runbook de operação: privado, fora do repositório (seção "Stack de dados na VM"). Os segredos de deploy
 # vivem só no environment `production` (restrito a main, com aprovação).
 
 on:
@@ -23,7 +23,6 @@ permissions:
   contents: read
 
 env:
-  UMJ_HOST: 100.120.149.19
   ACTIONLINT_IMAGE: rhysd/actionlint:1.7.12
 
 jobs:
@@ -172,11 +171,14 @@ jobs:
           SSH_KEY_RSYNC: ${{ secrets.SSH_KEY_UMJ_STACK_RSYNC }}
           SSH_KEY_DEPLOY: ${{ secrets.SSH_KEY_UMJ_STACK_DEPLOY }}
           KNOWN_HOSTS: ${{ secrets.UMJ_KNOWN_HOSTS }}
+          # Endereço da VM na tailnet: segredo (o repo é público e os logs também).
+          UMJ_HOST: ${{ secrets.UMJ_HOST }}
         run: |
           set -euo pipefail
           umask 077
           mkdir -p "$HOME/.ssh"
           [ -n "$KNOWN_HOSTS" ] || { echo "UMJ_KNOWN_HOSTS is empty" >&2; exit 1; }
+          [ -n "$UMJ_HOST" ] || { echo "UMJ_HOST is empty" >&2; exit 1; }
           printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           printf '%s\n' "$SSH_KEY_RSYNC" > "$HOME/.ssh/id_stack_rsync"
           printf '%s\n' "$SSH_KEY_DEPLOY" > "$HOME/.ssh/id_stack_deploy"

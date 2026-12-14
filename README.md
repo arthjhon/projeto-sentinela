@@ -148,8 +148,9 @@ senha MQTT própria, gravados por USB com `infra/bin/provision-board.py`.
   `mqtt.sentinela.eco.br`. O domínio antigo `sentinela.arthlabs.dev` redireciona para o novo;
   `supabase.arthlabs.dev` e `mqtt.arthlabs.dev` continuam no ar porque o firmware usa esses hosts.
 
-Os procedimentos de operação (stack de dados, broker, backup, rotação de segredos) estão em
-[`infra/README.md`](infra/README.md).
+Os procedimentos de operação da produção (instalação na VM, backup, rotação de segredos) são
+mantidos pela equipe fora deste repositório público. O [`infra/README.md`](infra/README.md) descreve a
+infraestrutura como código e o que é preciso para desenvolver localmente.
 
 <br/>
 
@@ -194,8 +195,8 @@ Depois crie o primeiro usuário em *Authentication → Add User* e promova-o:
 
 ### Stack de dados (InfluxDB, Telegraf, broker, worker)
 
-A composição está em `infra/stack/compose.yml` (e `compose.dev.yml` para desenvolvimento). Passo a
-passo, criação de tokens e backfill da ANA em [`infra/README.md`](infra/README.md).
+A composição está em `infra/stack/compose.yml` (e `compose.dev.yml` para desenvolvimento). Testes
+locais e o backfill da ANA no ambiente de desenvolvimento estão em [`infra/README.md`](infra/README.md).
 
 <br/>
 

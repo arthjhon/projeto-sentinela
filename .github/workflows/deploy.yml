@@ -13,8 +13,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # TAILSCALE_AUTHKEY, SSH_KEY_UMJ_RSYNC e UMJ_KNOWN_HOSTS vivem no
-    # environment `production` (só main, com aprovação). Ver infra/README.md.
+    # TAILSCALE_AUTHKEY, SSH_KEY_UMJ_RSYNC, UMJ_KNOWN_HOSTS e UMJ_HOST vivem no
+    # environment `production` (só main, com aprovação). Runbook de operação: privado, fora do repositório.
     environment: production
     steps:
       - name: Checkout
@@ -50,16 +50,19 @@ jobs:
         env:
           SSH_KEY: ${{ secrets.SSH_KEY_UMJ_RSYNC }}
           KNOWN_HOSTS: ${{ secrets.UMJ_KNOWN_HOSTS }}
+          # Endereço da VM na tailnet: segredo (o repo é público e os logs também).
+          UMJ_HOST: ${{ secrets.UMJ_HOST }}
         run: |
           set -euo pipefail
           umask 077
           mkdir -p "$HOME/.ssh"
           [ -n "$KNOWN_HOSTS" ] || { echo "UMJ_KNOWN_HOSTS is empty" >&2; exit 1; }
+          [ -n "$UMJ_HOST" ] || { echo "UMJ_HOST is empty" >&2; exit 1; }
           printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
           printf '%s\n' "$SSH_KEY" > "$HOME/.ssh/id_ed25519"
           cat > "$HOME/.ssh/config" <<EOF
           Host umj-sentinela-deploy
-            HostName 100.120.149.19
+            HostName $UMJ_HOST
             User sentinela
             IdentityFile $HOME/.ssh/id_ed25519
             IdentitiesOnly yes
