@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { ChartColumnIncreasing } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { WATER_PARAMS, histogramBins, formatParam } from '../../config/waterQuality';
 import './monitoring.css';
@@ -9,9 +10,12 @@ export default function Histogram({ history }) {
   const bins = histogramBins(history, key, 8);
 
   return (
-    <div className="mon-widget">
+    <div className="mon-widget mon-widget-param" style={{ '--c': p.color }}>
       <div className="mon-widget-title" style={{ justifyContent: 'space-between' }}>
-        <span>Distribuição das leituras</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+          <ChartColumnIncreasing className="mon-widget-title-icon" size={22} aria-hidden="true" />
+          Distribuição das leituras
+        </span>
         <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {WATER_PARAMS.map(x => (
             <button key={x.key} type="button" onClick={() => setKey(x.key)} aria-pressed={key === x.key}
@@ -24,6 +28,13 @@ export default function Histogram({ history }) {
       {bins.length === 0 ? <div className="mon-empty">Sem leituras ainda…</div> : (
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={bins} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+            <defs>
+              {/* Barras em degradê vertical na cor do parâmetro, como a área da série temporal. */}
+              <linearGradient id={`barras-${key}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={p.color} stopOpacity={0.95} />
+                <stop offset="100%" stopColor={p.color} stopOpacity={0.18} />
+              </linearGradient>
+            </defs>
             <CartesianGrid vertical={false} stroke="rgba(120,160,255,0.12)" />
             <XAxis dataKey="label" tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} />
             <YAxis allowDecimals={false} tick={{ fill: 'rgba(255,255,255,0.75)', fontSize: 12 }} tickLine={false} axisLine={false} />
@@ -37,7 +48,8 @@ export default function Histogram({ history }) {
                 return b ? `${formatParam(key, b.inicio, { unidade: false })} a ${formatParam(key, b.fim)}` : '';
               }}
               formatter={v => [v === 1 ? '1 leitura' : `${v} leituras`, 'Leituras']} />
-            <Bar dataKey="count" fill={p.color} fillOpacity={0.7} radius={[4, 4, 0, 0]} />
+            <Bar dataKey="count" fill={`url(#barras-${key})`} radius={[6, 6, 0, 0]}
+              style={{ filter: `drop-shadow(0 0 6px ${p.color}66)` }} /* brilho neon leve */ />
           </BarChart>
         </ResponsiveContainer>
       )}

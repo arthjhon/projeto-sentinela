@@ -15,7 +15,10 @@
 .mon-pill:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 /* Nos dois cards lado a lado (mín/méd/máx e distribuição), pílulas menores. */
 .mon-two-col .mon-pill { padding: 4px 10px; font-size: 0.78rem; }
-.mon-two-col .mon-widget-title { flex-wrap: wrap; }
+/* Mín/Média/Máx e Distribuição: título em cima e botões embaixo, igual nos
+   dois cards (lado a lado, um título longo jogava os botões para baixo só
+   num deles). */
+.mon-two-col .mon-widget-title { flex-direction: column; align-items: flex-start; gap: 12px; }
 .mon-two-col .mon-widget-title > span:first-child { white-space: nowrap; }
 
 /* Legenda do gráfico ao vivo: bolinha na cor da linha + nome em branco.
@@ -137,15 +140,11 @@
 .mmr-valores .is-media dd { font-size: 1.4rem; color: var(--c); }
 
 .mmr-regua { position: relative; height: 30px; margin: 6px 8px 0; }
-.mmr-trilho, .mmr-atencao, .mmr-ideal { position: absolute; top: 9px; height: 12px; border-radius: 999px; }
-.mmr-trilho { left: 0; right: 0; background: rgba(255,255,255,0.08); }
-/* Faixas nas cores vivas do site: atenção no amarelo, saudável no degradê
-   verde → ciano do "Boa" do índice de qualidade. */
-.mmr-atencao { background: rgba(245,198,16,0.85);
-  background: linear-gradient(90deg in oklch, rgba(245,198,16,0.9), rgba(255,214,74,0.75) 50%, rgba(245,198,16,0.9)); }
-.mmr-ideal { background: #3fe0a0;
-  background: linear-gradient(90deg in oklch, #84e04a, #3fe0a0 55%, #2ad8ff);
-  box-shadow: 0 0 10px rgba(63,224,160,0.25); }
+/* Linha da régua: um degradê só (montado no MinMaxAvgBars.jsx) com amarelo
+   na atenção e verde → ciano no saudável, transições suaves e brilho leve. */
+.mmr-faixa { position: absolute; top: 10px; left: 0; right: 0; height: 10px; border-radius: 999px;
+  background: var(--faixa-srgb); background: var(--faixa);
+  box-shadow: 0 0 12px rgba(63, 224, 160, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
 .mmr-variacao { position: absolute; top: 13px; height: 4px; border-radius: 999px; background: var(--c); }
 .mmr-ponto { position: absolute; top: 8px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
   background: #0b1238; border: 3px solid var(--c); }
@@ -159,6 +158,19 @@
 .mmr-legenda { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; font-size: 0.75rem; color: rgba(255,255,255,0.65); }
 .mmr-legenda span { display: inline-flex; align-items: center; gap: 6px; }
 .mmr-legenda i { display: inline-block; width: 12px; height: 8px; border-radius: 999px; }
-.mmr-leg-ideal { background: #3fe0a0; background: linear-gradient(90deg in oklch, #84e04a, #2ad8ff); }
-.mmr-leg-atencao { background: rgba(245,198,16,0.9); }
+.mmr-leg-ideal { background: #3fe0a0; background: linear-gradient(90deg in oklch, #84e04a, #2ad8ff, #84e04a); }
+.mmr-leg-atencao { background: #f5c610; }
 .mmr-leg-var { background: var(--c); }
+
+/* Cards com botões de parâmetro (Mín/Média/Máx, Distribuição): contorno
+   com um toque da cor do parâmetro escolhido (--c) no canto de cima, mais
+   discreto que nos cards de indicador. */
+.public-shell .monitoring-page .mon-widget.mon-widget-param {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, #0f1a4a 0%, #0b1238 100%) padding-box,
+    linear-gradient(135deg, rgba(120, 160, 255, 0.4), rgba(70, 120, 255, 0.18) 50%) border-box;
+  background:
+    linear-gradient(160deg in oklch, #0f1a4a 0%, #0b1238 100%) padding-box,
+    linear-gradient(135deg in oklch, color-mix(in oklch, var(--c) 70%, transparent), rgba(70, 120, 255, 0.18) 45%) border-box;
+}
