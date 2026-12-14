@@ -248,6 +248,11 @@ Estudantes do **Centro Universitário Mário Pontes Jucá (UMJ)**, no **Kode.Lab
 Apoio: **Programa Centelha 3 Alagoas** (FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP, CNPq, CONFAP e
 Fundação CERTI).
 
+<p align="center">
+  <img src="public/assinatura/apoio-centelha-v1.png" width="880"
+       alt="Apoio: Programa Centelha 3 Alagoas · FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP, CNPq, CONFAP e Fundação CERTI" />
+</p>
+
 <br/>
 
 ## Licença
