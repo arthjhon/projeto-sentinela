@@ -77,18 +77,10 @@ Mário Pontes Jucá (UMJ), no Kode.Lab, com apoio do Programa Centelha 3 Alagoas
 
 ## Arquitetura
 
-```
-Boia (ESP32-S3) ──MQTT/WSS──► Broker Mosquitto ──► Telegraf ──► InfluxDB
-                                    │                               │
-                  ao vivo (anônimo, │                               │ histórico (consultas
-                      só leitura)   ▼                               ▼ nomeadas, só leitura)
-                               Navegador ◄──── site (nginx + proxy /influx/q)
-                                    │
-                                    ▼
-             Supabase self-hosted (auth, banco, storage, Edge Functions)
-
-Worker (Python): Open-Meteo, ANA, detector de falhas, status ──► InfluxDB e Supabase
-```
+<p align="center">
+  <img src=".github/assets/arquitetura.svg" width="900"
+       alt="Arquitetura: a boia envia as medições por MQTT ao Mosquitto, que repassa ao Telegraf e ao InfluxDB. O navegador recebe os dados ao vivo do broker, o site e o histórico pelo nginx, e usa o Supabase para login e cadastros. O worker em Python busca clima e rios em APIs públicas e grava no InfluxDB e no Supabase. O tráfego passa pela Cloudflare, que serve uma cópia do site no GitHub Pages se o servidor cair." />
+</p>
 
 | Camada | Tecnologia |
 |---|---|
