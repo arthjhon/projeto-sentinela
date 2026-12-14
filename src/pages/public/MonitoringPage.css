@@ -192,6 +192,25 @@
   overflow: hidden;
 }
 
+/* Cada card na cor neon do seu parâmetro (--c): contorno forte no canto de
+   cima, sumindo ao longo da borda; brilho leve da cor no canto; ícone e
+   unidade em neon. O número segue em branco para leitura. Seletor mais
+   forte que o do azul-marinho comum (public-pages.css). */
+.public-shell .monitoring-page .metric-card.glass {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 90% at 0% 0%, rgba(255, 255, 255, 0.04), transparent 60%) padding-box,
+    linear-gradient(160deg, #111a4a 0%, #0b1238 100%) padding-box,
+    linear-gradient(135deg, var(--c), rgba(70, 120, 255, 0.18) 55%) border-box;
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in oklch, var(--c) 18%, transparent), transparent 60%) padding-box,
+    linear-gradient(160deg in oklch, #111a4a 0%, #0b1238 100%) padding-box,
+    linear-gradient(135deg in oklch, var(--c), color-mix(in oklch, var(--c) 25%, transparent) 40%, rgba(70, 120, 255, 0.18) 75%) border-box;
+  box-shadow: var(--profundidade), 0 0 28px -10px var(--c);
+}
+
+.metric-card-top svg { filter: drop-shadow(0 0 6px var(--c)); }
+
 .metric-card-top {
   display: flex;
   align-items: center;
@@ -211,9 +230,10 @@
 
 .metric-unit {
   font-size: 1.15rem;
-  font-weight: 500;
+  font-weight: 600;
   margin-left: 6px;
-  color: rgba(170, 195, 255, 0.85);
+  color: var(--c);
+  text-shadow: 0 0 10px var(--c);
 }
 
 .metric-hint {
