@@ -249,7 +249,7 @@ Apoio: **Programa Centelha 3 Alagoas** (FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP
 Fundação CERTI).
 
 <p align="center">
-  <img src="public/assinatura/apoio-centelha-v1.png" width="880"
+  <img src="public/assinatura/apoio-centelha-v1.png" width="520"
        alt="Apoio: Programa Centelha 3 Alagoas · FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP, CNPq, CONFAP e Fundação CERTI" />
 </p>
 
