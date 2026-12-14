@@ -36,7 +36,7 @@ const TeamPage = () => {
       bio: 'Desenha e desenvolve a interface da plataforma, testa o software e define a identidade visual do projeto.',
       image: '/team/maryana-raphaely.jpg',
       width: 400, height: 400,
-      tag: 'DESIGN',
+      tag: 'DESIGN\u2009/\u2009QA', // espaços finos em volta da barra
       Icon: Palette,
       socials: { linkedin: 'https://www.linkedin.com/in/maryanaraphaely6870/', github: 'https://github.com/mraphaely', instagram: 'https://www.instagram.com/mraphaely_/', email: '' }
     },
