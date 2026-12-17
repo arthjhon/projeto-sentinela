@@ -227,15 +227,10 @@ Commits e código em inglês; textos da interface em português.
 
 Estudantes do **Centro Universitário Mário Pontes Jucá (UMJ)**, no **Kode.Lab**.
 
-| Membro | Papel |
-|---|---|
-| **Arthur Jhonathas** | Coordenação, infraestrutura e IoT |
-| **Maryana Raphaely** | UI/UX, front-end e identidade visual |
-| **Maycon Vinicius** | Firmware |
-| **Anwar Quirino** | Firmware e testes em campo |
-| **Luiz Henrique** | Eletrônica e sensores |
-| **Pedro Henrique** | Montagem e validação |
-| **Marcos Paulo** | Documentação técnica |
+<p align="center">
+  <img src=".github/assets/equipe.png" width="860"
+       alt="Equipe: Arthur Jhonathas, coordenação, infraestrutura e IoT; Maryana Raphaely, UI/UX, front-end e identidade visual; Maycon Vinicius, firmware; Anwar Quirino, firmware e testes em campo; Luiz Henrique, eletrônica e sensores; Pedro Henrique, montagem e validação; Marcos Paulo, documentação técnica." />
+</p>
 
 Apoio: **Programa Centelha 3 Alagoas** (FAPEAL, SECTI-AL, SEBRAE-AL, MCTI, FINEP, CNPq, CONFAP e
 Fundação CERTI).
