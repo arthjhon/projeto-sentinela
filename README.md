@@ -190,21 +190,10 @@ locais e o backfill da ANA no ambiente de desenvolvimento estão em [`infra/READ
 
 ## Roadmap
 
-**Feito**
-- Site público com monitoramento ao vivo, histórico, faixas de referência e página "Entenda os dados"
-- Painel com acesso por papel, ficha por boia, auditoria e conta de demonstração só leitura
-- Broker MQTT próprio, identidade por placa e OTA pelo servidor com volta automática
-- Stack de dados em produção (InfluxDB, Telegraf, worker com Open-Meteo, ANA e detector de falhas)
-- Deploy automático com aprovação, failover no GitHub Pages e domínio `sentinela.eco.br`
-
-**Próximos passos**
-- Calibração rastreável dos sensores de pH e turbidez
-- Sensores de oxigênio dissolvido (óptico) e condutividade/salinidade, de imersão contínua (RS485)
-- Conectividade 4G e energia solar nas boias; nova case em tubo de PVC com flutuador
-- Novas boias na Mundaú e na Manguaba
-- Alertas automáticos para a equipe quando um parâmetro sai da faixa
-- Download público do histórico
-- Suporte a viveiros de aquicultura
+<p align="center">
+  <img src=".github/assets/roadmap.svg" width="860"
+       alt="Roadmap. Feito: site público com monitoramento ao vivo, histórico, faixas de referência e página Entenda os dados; painel com acesso por papel, ficha por boia, auditoria e conta de demonstração só leitura; broker MQTT próprio, identidade por placa e OTA pelo servidor com volta automática; stack de dados em produção (InfluxDB, Telegraf, worker com Open-Meteo, ANA e detector de falhas); deploy automático com aprovação, failover no GitHub Pages e domínio sentinela.eco.br. Próximos passos: calibração rastreável dos sensores de pH e turbidez; sensores de oxigênio dissolvido (óptico) e condutividade/salinidade, de imersão contínua (RS485); 4G e energia solar nas boias, nova case em tubo de PVC com flutuador; novas boias na Mundaú e na Manguaba; alertas automáticos para a equipe quando um parâmetro sai da faixa; download público do histórico; suporte a viveiros de aquicultura." />
+</p>
 
 <br/>
 

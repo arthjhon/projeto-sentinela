@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="624" viewBox="0 0 1100 624" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Roadmap do Projeto Sentinela</title>
+  <desc id="d">Feito: Site público: monitoramento ao vivo, histórico, faixas de referência e página “Entenda os dados”; Painel: acesso por papel, ficha por boia, auditoria e conta de demonstração só leitura; Broker MQTT próprio: identidade por placa e OTA pelo servidor com volta automática; Stack de dados em produção: InfluxDB, Telegraf, worker com Open-Meteo, ANA e detector de falhas; Deploy automático: com aprovação, failover no GitHub Pages e domínio sentinela.eco.br. Próximos passos: Calibração rastreável: dos sensores de pH e turbidez; Novos sensores: oxigênio dissolvido (óptico) e condutividade/salinidade, de imersão contínua (RS485); 4G e energia solar nas boias: nova case em tubo de PVC com flutuador; Novas boias: na Mundaú e na Manguaba; Alertas automáticos: para a equipe quando um parâmetro sai da faixa; Download público: do histórico; Aquicultura: suporte a viveiros.</desc>
+  <defs>
+    <style>
+      .h { fill: #f1f5ff; font-size: 17px; font-weight: 700; }
+      .s { fill: #9aa6c8; font-size: 14.5px; }
+      .mono { font-family: Consolas, Menlo, monospace; fill: #c9d4f0; }
+    </style>
+  </defs>
+  <rect width="1100" height="624" rx="18" fill="#0a0f2c"/>
+  <rect x="40" y="40" width="496" height="544" rx="14" fill="#141a3f" stroke="#2ad8ff" stroke-opacity=".35" stroke-width="1.2"/>
+  <text x="68" y="80" fill="#2ad8ff" font-size="14" font-weight="700" letter-spacing="1.2">FEITO</text>
+  <text x="508" y="80" fill="#9aa6c8" font-size="13" text-anchor="end">5 itens</text>
+  <text class="h" x="110" y="122">Site público</text>
+  <text class="s" x="110" y="144">monitoramento ao vivo, histórico, faixas de</text>
+  <text class="s" x="110" y="164">referência e página “Entenda os dados”</text>
+  <text class="h" x="110" y="206">Painel</text>
+  <text class="s" x="110" y="228">acesso por papel, ficha por boia, auditoria e</text>
+  <text class="s" x="110" y="248">conta de demonstração só leitura</text>
+  <text class="h" x="110" y="290">Broker MQTT próprio</text>
+  <text class="s" x="110" y="312">identidade por placa e OTA pelo servidor</text>
+  <text class="s" x="110" y="332">com volta automática</text>
+  <text class="h" x="110" y="374">Stack de dados em produção</text>
+  <text class="s" x="110" y="396">InfluxDB, Telegraf, worker com Open-Meteo,</text>
+  <text class="s" x="110" y="416">ANA e detector de falhas</text>
+  <text class="h" x="110" y="458">Deploy automático</text>
+  <text class="s" x="110" y="480">com aprovação, failover no GitHub Pages e</text>
+  <text class="s" x="110" y="500">domínio <tspan class="mono">sentinela.eco.br</tspan></text>
+  <line x1="80" y1="116" x2="80" y2="452" stroke="#2ad8ff" stroke-opacity=".3" stroke-width="2"/>
+  <circle cx="80" cy="116" r="11" fill="#2ad8ff"/>
+  <path d="M75,116 l3.5,3.6 l6.5,-7" fill="none" stroke="#0a0f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="200" r="11" fill="#2ad8ff"/>
+  <path d="M75,200 l3.5,3.6 l6.5,-7" fill="none" stroke="#0a0f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="284" r="11" fill="#2ad8ff"/>
+  <path d="M75,284 l3.5,3.6 l6.5,-7" fill="none" stroke="#0a0f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="368" r="11" fill="#2ad8ff"/>
+  <path d="M75,368 l3.5,3.6 l6.5,-7" fill="none" stroke="#0a0f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="80" cy="452" r="11" fill="#2ad8ff"/>
+  <path d="M75,452 l3.5,3.6 l6.5,-7" fill="none" stroke="#0a0f2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="564" y="40" width="496" height="544" rx="14" fill="#0e1436" stroke="#facc15" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="592" y="80" fill="#facc15" font-size="14" font-weight="700" letter-spacing="1.2">PRÓXIMOS PASSOS</text>
+  <text x="1032" y="80" fill="#9aa6c8" font-size="13" text-anchor="end">7 itens</text>
+  <text class="h" x="634" y="122">Calibração rastreável</text>
+  <text class="s" x="634" y="144">dos sensores de pH e turbidez</text>
+  <text class="h" x="634" y="186">Novos sensores</text>
+  <text class="s" x="634" y="208">oxigênio dissolvido (óptico) e condutividade/</text>
+  <text class="s" x="634" y="228">salinidade, de imersão contínua (RS485)</text>
+  <text class="h" x="634" y="270">4G e energia solar nas boias</text>
+  <text class="s" x="634" y="292">nova case em tubo de PVC com flutuador</text>
+  <text class="h" x="634" y="334">Novas boias</text>
+  <text class="s" x="634" y="356">na Mundaú e na Manguaba</text>
+  <text class="h" x="634" y="398">Alertas automáticos</text>
+  <text class="s" x="634" y="420">para a equipe quando um parâmetro sai da faixa</text>
+  <text class="h" x="634" y="462">Download público</text>
+  <text class="s" x="634" y="484">do histórico</text>
+  <text class="h" x="634" y="526">Aquicultura</text>
+  <text class="s" x="634" y="548">suporte a viveiros</text>
+  <line x1="604" y1="116" x2="604" y2="520" stroke="#facc15" stroke-opacity=".3" stroke-width="2" stroke-dasharray="3 5"/>
+  <circle cx="604" cy="116" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="116" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="180" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="180" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="264" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="264" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="328" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="328" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="392" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="392" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="456" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="456" r="3.2" fill="#facc15"/>
+  <circle cx="604" cy="520" r="10" fill="#0e1436" stroke="#facc15" stroke-width="2"/>
+  <circle cx="604" cy="520" r="3.2" fill="#facc15"/>
+</svg>
