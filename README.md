@@ -229,9 +229,21 @@ Fundação CERTI).
 
 ## Licença
 
-**A licença deste repositório está em definição.** Até lá, o código é público para consulta, com
-todos os direitos reservados aos autores: ver, estudar e sugerir mudanças por Pull Request são
-bem-vindos, mas o uso, a cópia e a redistribuição dependem de autorização.
+O código deste repositório (site, painel, migrations e functions do Supabase, worker e
+infraestrutura como código) é software livre sob a **GNU Affero General Public License v3.0**,
+somente a versão 3 (`AGPL-3.0-only`). O texto está em [LICENSE](LICENSE).
 
-A marca **Sentinela**, o logotipo, o mascote Sururuzinho e as demais peças de identidade visual
-não fazem parte de nenhuma licença de código e não podem ser usados sem autorização.
+Você pode usar, estudar, modificar e redistribuir o código. Quem distribuir uma versão
+modificada, ou oferecê-la a outras pessoas pela rede, precisa disponibilizar o código-fonte dela
+sob a mesma licença.
+
+Ficam fora da licença, com os detalhes em [NOTICE](NOTICE):
+
+- a marca **Sentinela**, o logotipo, o escudo, o mascote Sururuzinho e as demais peças de
+  identidade visual;
+- as fotografias, inclusive as da equipe;
+- os logotipos de terceiros (UMJ, Kode.Lab, Programa Centelha e instituições apoiadoras, redes
+  sociais).
+
+Um fork pode usar o código, mas precisa trocar o nome e a identidade visual. A fonte Intel One
+Mono segue a SIL Open Font License, e cada dependência segue a sua própria licença.

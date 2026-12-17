@@ -1,0 +1,49 @@
+Projeto Sentinela
+Copyright (C) 2026 Arthur Jhonathas, Maryana Raphaely e demais contribuidores
+(ver o histórico do git).
+
+O código deste repositório é software livre: você pode redistribuí-lo e/ou
+modificá-lo nos termos da GNU Affero General Public License, versão 3
+(AGPL-3.0-only), publicada pela Free Software Foundation. O texto integral
+está no arquivo LICENSE.
+
+Este programa é distribuído na esperança de que seja útil, mas SEM QUALQUER
+GARANTIA, nem mesmo a garantia implícita de COMERCIABILIDADE ou ADEQUAÇÃO A
+UM FIM ESPECÍFICO. Veja a GNU Affero General Public License para detalhes.
+
+FICAM FORA DA LICENÇA DE CÓDIGO
+--------------------------------
+
+Os itens abaixo não são licenciados pela AGPL-3.0 nem por nenhuma outra
+licença deste repositório. Não podem ser usados, copiados ou redistribuídos
+sem autorização dos titulares.
+
+1. Marca e identidade visual do Projeto Sentinela: o nome "Sentinela" como
+   marca, o logotipo, o escudo, o mascote Sururuzinho, os ícones, os favicons,
+   a imagem de compartilhamento e as demais peças gráficas. Inclui, entre
+   outros:
+     public/Sentinela.png, public/sentinela-*, public/favicon*,
+     public/apple-touch-icon.png, public/og-sentinela.jpg, public/mascote/,
+     public/home/logo-contraste.png, public/home/icone-farol.png,
+     public/home/onda-lateral.png
+
+2. Fotografias, inclusive as da equipe:
+     public/team/, public/login-background.*, public/home/cta-ondas.jpg,
+     .github/assets/equipe.png
+
+3. Logotipos e marcas de terceiros (Centro Universitário Mário Pontes Jucá,
+   Kode.Lab, Programa Centelha e instituições apoiadoras, redes sociais),
+   que pertencem aos respectivos titulares:
+     public/UMJ.svg, public/kodelab-*, public/assinatura/apoio-centelha-v1.png,
+     public/home/contato/
+
+Um fork pode usar o código, mas precisa trocar o nome e a identidade visual
+e não pode se apresentar como o Projeto Sentinela.
+
+COMPONENTES DE TERCEIROS
+------------------------
+
+- Fonte Intel One Mono (public/fonts/): SIL Open Font License 1.1, texto em
+  public/fonts/OFL.txt.
+- Dependências npm e Python: cada uma sob a sua própria licença, conforme
+  declarada no respectivo pacote.

@@ -1,6 +1,7 @@
 {
   "name": "site-sururu",
   "private": true,
+  "license": "AGPL-3.0-only",
   "version": "0.2.0",
   "type": "module",
   "scripts": {
