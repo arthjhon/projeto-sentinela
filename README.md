@@ -112,14 +112,10 @@ As faixas ficam em `src/config/waterQuality.js` e são as mesmas do site e do pa
 
 ## Atualização remota (OTA)
 
-```
-Admin envia o .bin no painel → Storage privado (SHA-256 calculado no navegador)
-  → Edge Function ota-command (confere no servidor que quem chamou é admin)
-  → publica <serial>/ota/command { url assinada, versão, sha256 }
-  → a placa baixa, confere o SHA-256, grava no outro slot e reinicia
-  → a imagem nova só é confirmada depois de conversar com o broker;
-    senão a placa volta sozinha à anterior
-```
+<p align="center">
+  <img src=".github/assets/ota.svg" width="860"
+       alt="Atualização remota: o admin envia o .bin pelo painel ao Storage privado, com SHA-256 calculado no navegador; a Edge Function ota-command confere no servidor que quem chamou é admin e publica em serial/ota/command a url assinada, a versão e o sha256; a placa baixa, confere o SHA-256, grava no outro slot e reinicia; a imagem nova só é confirmada depois de falar com o broker, senão a placa volta sozinha à anterior." />
+</p>
 
 O navegador nunca publica no broker. Cada placa tem número de série permanente (`snt-NNNN`) e
 senha MQTT própria, gravados por USB com `infra/bin/provision-board.py`.
