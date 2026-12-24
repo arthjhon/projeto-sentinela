@@ -136,7 +136,7 @@ status() {
   [ "$c" = "$want" ] && pass "$name -> $want" || fail "$name -> $c (want $want)"
 }
 alive() { [ "$(docker inspect -f '{{.State.Running}} {{.State.OOMKilled}}' "$influx_ctr")" = 'true false' ] \
-  && [ "$(code "$U/health")" = 200 ]; }
+  && [ "$(code "$U/health")" = 204 ]; }
 
 # ---- each named endpoint returns the expected values on seeded data ---------------------
 check "history ph 1h: mean series, epoch ms" \
@@ -163,7 +163,11 @@ check "export esp_x 1h: columns, ~720 rows, newest first (ORDER BY time DESC)" \
 check "export esp_x 30d: ~518k rows (the seed spans exactly 30 d)" '.results[0].series[0].values | length | . >= 518000 and . <= 518400' export --data-urlencode device=esp_x --data-urlencode periodo=30d
 check "export esp_y: only its 2 rows" '.results[0].series[0].values | length == 2' export --data-urlencode device=esp_y --data-urlencode periodo=24h
 check "export unknown device: empty result, not an error" '.results[0] | has("error") | not' export --data-urlencode device=nao_existe --data-urlencode periodo=24h
-status 200 "/influx/health" "$U/health"
+status 204 "/influx/health" "$U/health"
+# the health answer must not disclose the InfluxDB version (body or headers)
+hb=$(req -i "$U/health")
+grep -qiE 'version|commit|x-influxdb' <<<"$hb" && fail "/influx/health discloses the version" \
+  || pass "/influx/health: no version in body or headers"
 check "ana 39770000 7d: 15m buckets from T03:00Z, other station excluded" \
   '.results[0].series[0] | .columns == ["time","chuva","vazao","nivel"] and .values == [[1777604400000,1.5,10,2],[1777605300000,2.5,20,4]]' \
   ana --data-urlencode estacao=39770000 --data-urlencode inicio=2026-05-01 --data-urlencode duracao=7d
@@ -347,8 +351,8 @@ alive && pass "InfluxDB alive, not OOM-killed, after the 180d window" || fail "I
 # Last on purpose: the burst empties the zone's bucket; nothing else runs after it.
 sleep 3
 codes=$(docker exec "$nginx_ctr" sh -c 'for _ in $(seq 30); do curl -s -o /dev/null -w "%{http_code}\n" -H "$0" "$1"; done' "$H" "$U/health")
-n200=$(grep -c '^200$' <<<"$codes"); n429=$(grep -c '^429$' <<<"$codes")
-[ "$n200" -ge 5 ] && [ "$n429" -ge 1 ] && [ $((n200 + n429)) -eq 30 ] && pass "limit_req: 30 rapid GETs -> $n200 x 200, $n429 x 429" || fail "limit_req burst: $(sort <<<"$codes" | uniq -c | tr '\n' ' ')"
+n204=$(grep -c '^204$' <<<"$codes"); n429=$(grep -c '^429$' <<<"$codes")
+[ "$n204" -ge 5 ] && [ "$n429" -ge 1 ] && [ $((n204 + n429)) -eq 30 ] && pass "limit_req: 30 rapid GETs -> $n204 x 204, $n429 x 429" || fail "limit_req burst: $(sort <<<"$codes" | uniq -c | tr '\n' ' ')"
 
 docker exec "$nginx_ctr" nginx -t >/dev/null 2>&1 && pass "nginx -t" || fail "nginx -t"
 
