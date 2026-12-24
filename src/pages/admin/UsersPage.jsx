@@ -112,8 +112,10 @@ const UsersPage = () => {
     const res = await deleteAdminUser(userToDelete);
     if(res.success) {
       addToast("Operador excluído: a conta foi removida e não consegue mais entrar.", "success");
-      logAcao(AUDIT.USUARIO_REMOVER, alvo?.username ?? userToDelete, {
-        nome: alvo?.name, role: alvo?.role,
+      // Alvo pelo nome de exibição, nunca pelo username: o username é metade da
+      // credencial e o operador lê o log de auditoria.
+      logAcao(AUDIT.USUARIO_REMOVER, alvo?.name ?? userToDelete, {
+        id: userToDelete, role: alvo?.role,
       });
     } else {
       addToast("Falha ao excluir: " + res.error, "error");
@@ -176,8 +178,8 @@ const UsersPage = () => {
         return;
       }
 
-      logAcao(AUDIT.USUARIO_EDITAR, formData.username, {
-        nome: formData.name, role: formData.role,
+      logAcao(AUDIT.USUARIO_EDITAR, formData.name, {
+        id: editingUser.id, role: formData.role,
       });
 
       // Senha só é trocada se o admin de fato preencheu/gerou uma — campo em
@@ -185,7 +187,7 @@ const UsersPage = () => {
       if (passToSave) {
         const pwRes = await resetUserPassword(editingUser.id, passToSave);
         if (pwRes.success) {
-          logAcao(AUDIT.USUARIO_RESET_SENHA, formData.username, {});
+          logAcao(AUDIT.USUARIO_RESET_SENHA, formData.name, { id: editingUser.id });
           addToast("Operador atualizado! Copie a nova senha provisória e repasse.", "password", passToSave, 30000);
         } else {
           addToast("Operador atualizado, mas a senha NÃO foi trocada: " + pwRes.error, "error");
@@ -204,10 +206,8 @@ const UsersPage = () => {
       const res = await createAdminUser(formData, passToSave);
       
       if(res.success) {
-        // detalhes NUNCA levam a senha — o log é lido por qualquer autenticado
-        logAcao(AUDIT.USUARIO_CRIAR, formData.username, {
-          nome: formData.name, role: formData.role,
-        });
+        // detalhes NUNCA levam a senha nem o username: operadores leem o log
+        logAcao(AUDIT.USUARIO_CRIAR, formData.name, { role: formData.role });
         if (passwordType === 'random' || generatedPassword) {
             addToast("Conta Criada na Nuvem! Copie a senha provisória e repasse.", "password", passToSave, 30000);
         } else {

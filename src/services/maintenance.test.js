@@ -115,11 +115,11 @@ describe('cancelarManutencao', () => {
     chain.result.data = null;
     await expect(cancelarManutencao('SM-01')).rejects.toMatchObject({ code: SEM_MANUTENCAO_ABERTA });
   });
-  it('grava as notas e registra a ação própria "cancelar"', async () => {
+  it('grava as notas no motivo; a auditoria fica com o trigger do banco, não com o navegador', async () => {
     chain.result.data = { id: 7, motivo: 'x' };
     await cancelarManutencao('SM-01', 'limpei o sensor');
     expect(chain.calls.find((c) => c[0] === 'update')[1].motivo).toMatch(/Notas: limpei o sensor/);
-    expect(logAcao).toHaveBeenCalledWith('m.cancel', 'SM-01', expect.objectContaining({ cancelada: true }));
+    expect(logAcao).not.toHaveBeenCalled();
   });
   it('sem manutenção aberta lança erro e não escreve', async () => {
     chain.result.data = null;

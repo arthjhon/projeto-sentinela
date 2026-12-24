@@ -1,6 +1,5 @@
 import { useReducer, useEffect, useRef, useState, useCallback } from 'react';
 import { supabase } from '../lib/supabase';
-import { logAcao, AUDIT } from '../services/auditLog';
 import {
   buildDeployRow, requestOtaCommand, removeFirmwareFile, deveRemoverBin,
 } from '../services/otaCommand';
@@ -137,7 +136,7 @@ export function useOtaDeploy({ messages, receivedAt, onSettled }) {
       log(`Comando OTA enviado → ${target.deviceId}/ota/command`);
       log(`Versão alvo: ${version}`);
       log('Aguardando resposta do dispositivo (até 120 s)...');
-      logAcao(AUDIT.FIRMWARE_DEPLOY, target.id, { versao: version, sha256, arquivo: file.name });
+      // firmware.deploy é gravado pelo ota-command depois de publicar o comando.
       dispatch({ type: 'command_sent' });
     } catch (err) {
       if (stale()) return;

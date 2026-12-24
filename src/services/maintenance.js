@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
-import { logAcao, AUDIT } from './auditLog';
+// A auditoria de manutenção e calibração é gravada por trigger no banco
+// (migrations/20261224_audit_hardening.sql), na mesma transação da escrita.
 
 // Manutenção (3.1) e calibração (3.2).
 //
@@ -66,7 +67,6 @@ export async function iniciarManutencao(boiaId, motivo) {
     throw new Error(error.message);
   }
 
-  logAcao(AUDIT.MANUTENCAO_INICIO, boiaId, { motivo: motivo.trim() });
   return data;
 }
 
@@ -107,7 +107,6 @@ export async function finalizarManutencao(boiaId, observacao) {
       ? `${aberta.motivo}\n— Conclusão: ${observacao.trim()}`
       : aberta.motivo,
   });
-  logAcao(AUDIT.MANUTENCAO_FIM, boiaId, { observacao: observacao?.trim() || null });
   return data;
 }
 
@@ -125,7 +124,6 @@ export function montarCancelamento(aberta, fimIso, notas) {
 export async function cancelarManutencao(boiaId, notas) {
   const aberta = await buscarAberta(boiaId);
   const data = await fecharRegistro(aberta.id, montarCancelamento(aberta, new Date().toISOString(), notas));
-  logAcao(AUDIT.MANUTENCAO_CANCELAR, boiaId, { cancelada: true, notas: notas?.trim() || null });
   return data;
 }
 
@@ -202,7 +200,6 @@ export async function registrarCalibracao(boiaId, sensorKey, observacao) {
     .single();
   if (error) throw new Error(error.message);
 
-  logAcao(AUDIT.SENSOR_CALIBRAR, boiaId, { sensor: sensorKey, observacao: valida.texto });
   return data;
 }
 

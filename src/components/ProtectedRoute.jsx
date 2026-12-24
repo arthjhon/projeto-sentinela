@@ -3,9 +3,10 @@ import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { PageSkeleton } from './Skeleton';
 import { useNoIndex } from '../hooks/useNoIndex';
+import { exigeTrocaDeSenha } from '../utils/passwordGate';
 
 const ProtectedRoute = () => {
-  const { isAuthenticated, isLoading, authError } = useAuth();
+  const { isAuthenticated, isLoading, authError, currentUser } = useAuth();
   useNoIndex(); // painel fora dos buscadores
 
   if (isLoading) {
@@ -21,6 +22,12 @@ const ProtectedRoute = () => {
         <a href="/login" style={{ color: '#00f0ff', fontSize: '0.9rem' }}>Voltar ao login</a>
       </div>
     );
+  }
+
+  // Senha temporária ainda não trocada: o painel não abre (a tela de login mostra
+  // o formulário de troca enquanto o perfil tiver must_change_password).
+  if (exigeTrocaDeSenha(isAuthenticated, currentUser)) {
+    return <Navigate to="/login" replace />;
   }
 
   return isAuthenticated ? <Outlet /> : <Navigate to="/login" replace />;

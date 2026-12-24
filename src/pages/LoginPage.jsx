@@ -7,6 +7,7 @@ import './LoginPage.css';
 import '../styles/glass.css';
 import LoginSkeleton from './LoginSkeleton';
 import { useNoIndex } from '../hooks/useNoIndex';
+import { exigeTrocaDeSenha } from '../utils/passwordGate';
 
 const LoginPage = () => {
   const [username, setUsername] = useState('');
@@ -21,8 +22,15 @@ const LoginPage = () => {
   const [successMsg, setSuccessMsg] = useState('');
 
   const navigate = useNavigate();
-  const { login, updatePassword, isAuthenticated, isLoading } = useAuth();
+  const { login, updatePassword, isAuthenticated, isLoading, currentUser } = useAuth();
   useNoIndex(); // tela de login fora dos buscadores
+
+  // A troca obrigatória vem do perfil salvo, não só do estado local: depois de um
+  // reload (ou entrando direto em /admin) o formulário volta enquanto
+  // must_change_password continuar true no banco.
+  const mustChange = exigeTrocaDeSenha(isAuthenticated, currentUser);
+  const resetting = isResetting || mustChange;
+  const resetUser = tempUser ?? (mustChange ? currentUser : null);
 
   // AuthProvider só existe neste subtree de rotas (login/admin) — toda vez
   // que se entra vindo de uma página pública ele remonta e reconfirma a
@@ -34,7 +42,7 @@ const LoginPage = () => {
     );
   }
 
-  if (isAuthenticated && !isResetting) {
+  if (isAuthenticated && !resetting) {
     return <Navigate to="/admin/dashboard" replace />;
   }
 
@@ -74,7 +82,7 @@ const LoginPage = () => {
       return;
     }
 
-    const updated = await updatePassword(tempUser.id, newPassword);
+    const updated = await updatePassword(resetUser.id, newPassword);
     if (updated) {
       setSuccessMsg('Senha alterada com sucesso! Redirecionando...');
       setTimeout(() => {
@@ -89,9 +97,9 @@ const LoginPage = () => {
     <div className="login-container">
       <div className="login-bg-image"></div>
 
-      <div className={`login-card glass ${isResetting ? 'reset-mode' : ''} animate-fade-in`}>
+      <div className={`login-card glass ${resetting ? 'reset-mode' : ''} animate-fade-in`}>
         
-        {!isResetting ? (
+        {!resetting ? (
           <>
             <div className="login-header">
               <div className="login-logo">
@@ -154,7 +162,7 @@ const LoginPage = () => {
                 <KeyRound size={32} color="var(--warning)" />
               </div>
               <h2>Senha Temporária</h2>
-              <p>Olá, {tempUser?.name}. Para sua segurança, defina uma senha definitiva antes de entrar no painel.</p>
+              <p>Olá, {resetUser?.name}. Para sua segurança, defina uma senha definitiva antes de entrar no painel.</p>
             </div>
 
             {error && <div className="login-error">{error}</div>}
