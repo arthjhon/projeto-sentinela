@@ -207,14 +207,9 @@ export const AuthProvider = ({ children }) => {
     const { error: authError } = await supabase.auth.updateUser({ password: newPassword });
     if (authError) return false;
 
-    const { error: profileError } = await supabase
-      .from('profiles')
-      .update({ must_change_password: false })
-      .eq('id', userId);
-
-    if (profileError) return false;
-
-    fetchUserProfile({ id: userId });
+    // must_change_password é limpo pelo banco quando a senha muda de fato (trigger
+    // profiles_clear_must_change); o cliente não escreve mais o flag.
+    await fetchUserProfile({ id: userId });
     return true;
   };
 

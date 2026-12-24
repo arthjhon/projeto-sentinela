@@ -7,8 +7,10 @@
 --   1. current_user_role() returns NULL while profiles.must_change_password is true, and every
 --      policy that checked the role by reading profiles directly now uses current_user_role()
 --      (TO authenticated). A temporary password that was never changed gives no data access
---      and no admin action; the user can still read and update the own profile row to clear
---      the flag after changing the password.
+--      and no admin action. The flag is cleared only by the database, when the password in
+--      auth.users really changes (trigger profiles_clear_must_change); a client can no longer
+--      write it on its own row (users_update_own_profile pins it). admin-reset-password sets it
+--      again after its password update, so a reset still ends with the flag on.
 --   2. firmware_deploys: INSERT and UPDATE only for admin. A BEFORE UPDATE trigger refuses
 --      client changes to boia_id, versao, sha256, arquivo_path, notas_release and data_deploy, so a row
 --      that ota-command trusts cannot be redirected between the insert and the command.
@@ -26,8 +28,8 @@
 --      users that still exist are backfilled (not reversible: take a dump of audit_logs first
 --      if you want the old values back).
 --   7. Shared accounts: profiles.conta_compartilhada (default false). A trigger on auth.users
---      refuses a password change for such an account, from the user (PUT /auth/v1/user) and
---      from the admin API alike. The owner changes it by SQL only, see "Shared account" below.
+--      refuses a password or e-mail change for such an account, from the user (PUT
+--      /auth/v1/user) and from the admin API alike. The owner changes it by SQL only, see "Shared account" below.
 --      users_update_own_profile also pins the new column.
 --   8. Storage bucket 'changelog': listing objects is admin only. The bucket stays public, so
 --      the public URLs of published images keep working; draft images (random names) can no
@@ -335,7 +337,32 @@ CREATE POLICY "users_update_own_profile" ON public.profiles
     AND name = (SELECT p.name FROM public.profiles p WHERE p.id = auth.uid())
     AND username = (SELECT p.username FROM public.profiles p WHERE p.id = auth.uid())
     AND conta_compartilhada = (SELECT p.conta_compartilhada FROM public.profiles p WHERE p.id = auth.uid())
+    AND must_change_password IS NOT DISTINCT FROM
+        (SELECT p.must_change_password FROM public.profiles p WHERE p.id = auth.uid())
   );
+
+-- 1. The temporary-password flag is cleared by the real password change, never by a client
+--    write. Runs after shared_account_password_guard (a refused change never gets here).
+CREATE OR REPLACE FUNCTION public.profiles_clear_must_change()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  IF NEW.encrypted_password IS DISTINCT FROM OLD.encrypted_password THEN
+    UPDATE public.profiles SET must_change_password = false
+      WHERE id = NEW.id AND must_change_password;
+  END IF;
+  RETURN NULL;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.profiles_clear_must_change() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS profiles_clear_must_change ON auth.users;
+CREATE TRIGGER profiles_clear_must_change
+  AFTER UPDATE OF encrypted_password ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.profiles_clear_must_change();
 
 CREATE OR REPLACE FUNCTION public.shared_account_password_guard()
 RETURNS trigger
@@ -344,10 +371,11 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF NEW.encrypted_password IS DISTINCT FROM OLD.encrypted_password
+  IF (NEW.encrypted_password IS DISTINCT FROM OLD.encrypted_password
+       OR NEW.email IS DISTINCT FROM OLD.email)
      AND coalesce(current_setting('sentinela.permitir_troca_senha_compartilhada', true), '') <> 'on'
      AND EXISTS (SELECT 1 FROM public.profiles WHERE id = NEW.id AND conta_compartilhada) THEN
-    RAISE EXCEPTION 'A senha de uma conta compartilhada só é trocada pelo responsável.'
+    RAISE EXCEPTION 'Senha e e-mail de uma conta compartilhada só são trocados pelo responsável.'
       USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
@@ -357,7 +385,7 @@ REVOKE ALL ON FUNCTION public.shared_account_password_guard() FROM PUBLIC, anon,
 
 DROP TRIGGER IF EXISTS shared_account_password_guard ON auth.users;
 CREATE TRIGGER shared_account_password_guard
-  BEFORE UPDATE OF encrypted_password ON auth.users
+  BEFORE UPDATE OF encrypted_password, email ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.shared_account_password_guard();
 
 COMMIT;

@@ -24,6 +24,8 @@ GRANT EXECUTE ON FUNCTION public.current_user_role() TO authenticated;
 
 -- triggers and functions added by the migration
 DROP TRIGGER IF EXISTS shared_account_password_guard ON auth.users;
+DROP TRIGGER IF EXISTS profiles_clear_must_change ON auth.users;
+DROP FUNCTION IF EXISTS public.profiles_clear_must_change();
 DROP FUNCTION IF EXISTS public.shared_account_password_guard();
 DROP TRIGGER IF EXISTS sensor_calibrations_audit ON public.sensor_calibrations;
 DROP FUNCTION IF EXISTS public.audit_calibration();
