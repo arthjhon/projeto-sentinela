@@ -76,12 +76,17 @@ Deno.serve(async (req: Request) => {
 
   const { data: callerProfile, error: profileError } = await admin
     .from('profiles')
-    .select('role')
+    .select('role, must_change_password')
     .eq('id', caller.id)
     .single();
 
   if (profileError || callerProfile?.role !== 'admin') {
     return json({ error: 'Apenas administradores podem criar novos usuários.' }, 403);
+  }
+  // Mesma regra do banco (current_user_role): com a senha temporária ainda não
+  // trocada, a sessão não age como admin.
+  if (callerProfile.must_change_password) {
+    return json({ error: 'Troque a sua senha temporária antes de usar o painel.' }, 403);
   }
 
   // Mesmo domínio do login (src/utils/loginEmail.js). O endereço não recebe e-mail.

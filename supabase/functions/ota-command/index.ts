@@ -115,10 +115,13 @@ async function authenticateAdmin(
 
   const { data: profile, error: profileError } = await admin
     .from('profiles')
-    .select('role')
+    .select('role, must_change_password')
     .eq('id', caller.id)
     .single();
   if (profileError || profile?.role !== 'admin') return { response: json({ error: 'forbidden' }, 403) };
+  // Same rule as the database (current_user_role): a temporary password not yet changed
+  // gives no admin action.
+  if (profile.must_change_password) return { response: json({ error: 'forbidden' }, 403) };
   return { admin, callerId: caller.id };
 }
 
@@ -284,6 +287,16 @@ Deno.serve(async (req: Request) => {
     if (markError) console.error('ota-command: could not mark deploy as falha', markError.message);
     return json({ error: 'broker_unavailable' }, 502);
   }
+
+  // Audit entry written here, after the publish, with the caller's id (the BEFORE INSERT
+  // trigger fills operador_nome). The browser no longer writes firmware.deploy rows.
+  const { error: auditError } = await admin.from('audit_logs').insert({
+    operador_id: auth.callerId,
+    acao: 'firmware.deploy',
+    entidade_afetada: deploy.boia_id,
+    detalhes: { versao: deploy.versao, sha256: deploy.sha256 ?? null, arquivo: deploy.arquivo_path },
+  });
+  if (auditError) console.error('ota-command: could not write the audit entry', auditError.message);
 
   return json({ ok: true });
 });
