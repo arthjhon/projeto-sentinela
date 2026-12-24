@@ -2,11 +2,17 @@ name: Deploy to GitHub Pages (failover)
 
 # Publica o build estático no GitHub Pages para servir de failover
 # (via Cloudflare Worker) quando a VM de produção estiver indisponível.
+#
+# Roda só depois que "Deploy to Production" terminou com sucesso na main, isto é,
+# depois da aprovação do environment `production`, e publica exatamente o commit
+# aprovado (head_sha). O workflow_dispatch fica para republicar à mão e só roda
+# quando quem dispara é o dono do repositório.
 
 on:
-  push:
-    branches:
-      - main
+  workflow_run:
+    workflows: ["Deploy to Production"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,12 +26,22 @@ concurrency:
 
 jobs:
   build-deploy:
+    if: >-
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref == 'refs/heads/main' &&
+       github.actor == github.repository_owner)
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 20

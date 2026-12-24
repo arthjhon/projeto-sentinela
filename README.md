@@ -129,7 +129,8 @@ senha MQTT própria, gravados por USB com `infra/bin/provision-board.py`.
   `dist/` para a VM, com aprovação manual no environment `production`.
 - **Stack de dados:** mudanças em `worker/` ou `infra/` passam por teste e são implantadas pelo
   workflow `stack.yml`, também com aprovação.
-- **Failover:** uma cópia estática do site é publicada no GitHub Pages (`pages.yml`). Um Worker
+- **Failover:** depois de cada deploy aprovado em produção, uma cópia estática do mesmo commit é
+  publicada no GitHub Pages (`pages.yml`). Um Worker
   da Cloudflare serve essa cópia, com um aviso de "modo limitado", se a VM cair. Nesse modo
   ficam no ar só as páginas públicas; login, painel e dados ao vivo voltam com a VM.
 - **Domínios:** `sentinela.eco.br` (site), `links.sentinela.eco.br`, `api.sentinela.eco.br` e
