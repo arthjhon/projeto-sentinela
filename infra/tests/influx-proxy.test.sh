@@ -168,6 +168,9 @@ status 204 "/influx/health" "$U/health"
 hb=$(req -i "$U/health")
 grep -qiE 'version|commit|x-influxdb' <<<"$hb" && fail "/influx/health discloses the version" \
   || pass "/influx/health: no version in body or headers"
+hb=$(req -i "$U/health?verbose=true")
+grep -qiE 'version|commit|x-influxdb' <<<"$hb" && fail "/influx/health?verbose=true discloses the version" \
+  || pass "/influx/health?verbose=true: no version in body or headers"
 check "ana 39770000 7d: 15m buckets from T03:00Z, other station excluded" \
   '.results[0].series[0] | .columns == ["time","chuva","vazao","nivel"] and .values == [[1777604400000,1.5,10,2],[1777605300000,2.5,20,4]]' \
   ana --data-urlencode estacao=39770000 --data-urlencode inicio=2026-05-01 --data-urlencode duracao=7d
