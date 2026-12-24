@@ -4,6 +4,7 @@ Forecasts are stored by lead time (`antecedencia_h`), not by issue time: the poi
 `_time` is the forecast hour, so re-fetching the same lead overwrites itself.
 """
 import calendar
+import json
 import time
 from datetime import date, datetime, timedelta, timezone
 from importlib.metadata import PackageNotFoundError, version
@@ -40,6 +41,8 @@ MODEL = "best_match"
 MAX_LEAD_H = 168
 BACKFILL_SLEEP_S = 1.0
 TIMEOUT = httpx.Timeout(30.0, connect=10.0)
+# A 7-day hourly forecast is ~100 KB; previous-runs backfill months stay well under 1 MB.
+MAX_BODY_BYTES = 5 * 1024 * 1024
 
 try:
     _VERSION = version("sentinela-worker")
@@ -53,9 +56,16 @@ def make_client() -> httpx.Client:
 
 
 def _get(client: httpx.Client, url: str, params: dict) -> dict:
-    resp = client.get(url, params=params, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT)
-    resp.raise_for_status()
-    return resp.json()
+    # Streamed with a size cap, like the ANA collectors: an oversized or endless body
+    # would otherwise exhaust the memory of the shared worker process.
+    buf = bytearray()
+    with client.stream("GET", url, params=params, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT) as resp:
+        resp.raise_for_status()
+        for chunk in resp.iter_bytes():
+            buf += chunk
+            if len(buf) > MAX_BODY_BYTES:
+                raise ValueError("Open-Meteo response too large")
+    return json.loads(bytes(buf))
 
 
 def fetch_forecast(client: httpx.Client, lat: float, lon: float) -> dict:

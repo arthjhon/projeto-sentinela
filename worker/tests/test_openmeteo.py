@@ -125,6 +125,21 @@ def test_fetch_forecast_request_params_and_user_agent():
     assert req.headers["user-agent"].startswith("sentinela-worker/")
 
 
+@respx.mock
+def test_response_too_large_raises(monkeypatch):
+    monkeypatch.setattr(om, "MAX_BODY_BYTES", 100)
+    respx.get(FORECAST_URL).respond(200, json=load("openmeteo_forecast.json"))
+    with httpx.Client() as c, pytest.raises(ValueError, match="too large"):
+        om.fetch_forecast(c, -9.6559, -35.7701)
+
+
+@respx.mock
+def test_http_error_still_raises_http_status_error():
+    respx.get(FORECAST_URL).respond(503, text="down")
+    with httpx.Client() as c, pytest.raises(httpx.HTTPStatusError):
+        om.fetch_forecast(c, -9.6559, -35.7701)
+
+
 def test_current_points_have_no_lead_tag_and_measurement_previsao_atual():
     pts = om.current_points(load("openmeteo_forecast.json"), utc(2026, 11, 17, 10, 37), "bacia_mundau")
     assert pts

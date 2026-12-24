@@ -33,6 +33,7 @@ QUALIDADE_MEASUREMENT = "qualidade_dado"
 RECENT = timedelta(minutes=10)            # a per-sample flag drives the state for 2 runs
 WRITE_LOOKBACK = timedelta(minutes=30)    # minimum rewrite window of per-sample flags (6 runs)
 MAX_UNREGISTERED = 20                     # R26: unregistered devices given a state per run
+RAW_MIN_INTERVAL_S = 3                    # raw query cap: one sample per 3 s per device and sensor
 WRITE_CHUNK = 5000                        # flag points per Influx write call
 PICO_WINDOW = timedelta(minutes=60)       # R23: pico_min_count picos within this window
 PRUNE_SILENCE = timedelta(hours=24)       # unregistered device silent longer than this is pruned
@@ -69,8 +70,12 @@ def _source(start: datetime, stop: datetime, keep: str) -> str:
 
 
 def raw_query(start: datetime, stop: datetime) -> str:
-    """Raw samples of every device, one row per payload (fields pivoted)."""
+    """Raw samples of every device, one row per payload (fields pivoted). Each device and
+    sensor keeps at most its newest window / RAW_MIN_INTERVAL_S samples, so one device that
+    floods its topic cannot make the query (and the whole cycle) run out of time or memory."""
+    cap = max(1, int((stop - start).total_seconds() // RAW_MIN_INTERVAL_S))
     return (_source(start, stop, '"_time", "_value", "_field", "device_id"')
+            + f"  |> tail(n: {cap})\n"
             + '  |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")\n')
 
 

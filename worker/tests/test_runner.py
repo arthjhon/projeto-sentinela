@@ -543,6 +543,17 @@ def test_queries():
     assert "createEmpty: false" in hist and "pivot(" in hist
 
 
+def test_raw_query_caps_samples_per_device_and_sensor_before_pivot():
+    now = at(days=7)
+    raw = runner.raw_query(now - CFG.janela, now)
+    n = int(CFG.janela.total_seconds() // runner.RAW_MIN_INTERVAL_S)
+    cap = f"tail(n: {n})"
+    assert cap in raw and raw.index(cap) < raw.index("pivot(")
+    assert runner.RAW_MIN_INTERVAL_S <= 3      # a board publishing every 3 s is never truncated
+    assert f"tail(n: {int(timedelta(days=1).total_seconds() // runner.RAW_MIN_INTERVAL_S)})" in \
+        runner.raw_query(now - timedelta(days=1), now)
+
+
 def test_run_cycle_issues_two_queries_and_historico_starts_at_earliest_reset():
     raw = pd.concat([frame("dev1", **week(4, seed=312)),
                      frame("ghost", ph=clean_series("ph", 0.1, start=at(days=3, hours=10)))],
