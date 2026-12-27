@@ -13,7 +13,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # TAILSCALE_AUTHKEY, SSH_KEY_UMJ_RSYNC, UMJ_KNOWN_HOSTS e UMJ_HOST vivem no
+    # TS_OAUTH_CLIENT_ID, TS_OAUTH_SECRET, UMJ_KNOWN_HOSTS e UMJ_HOST vivem no
     # environment `production` (só main, com aprovação). Runbook de operação: privado, fora do repositório.
     environment: production
     steps:
@@ -44,7 +44,10 @@ jobs:
       - name: Connect to Tailscale
         uses: tailscale/github-action@6cae46e2d796f265265cfcf628b72a32b4d7cade # v3.3.0
         with:
-          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+          # OAuth client (escopo auth_keys, tag:ci-sentinela): não vence como a auth key.
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci-sentinela
 
       - name: Setup SSH (pinned host key)
         env:
